@@ -1,0 +1,50 @@
+6023	Marchand
+6024	La diligence de l’aube
+6025	 : « Que peut bien jouer un homme qui n’a jamais vu la cour de France ? »
+6026	Une joute avec le virtuose français Louis Marchand. Au matin convenu, dit la tradition, Marchand avait déjà quitté la ville par la première diligence. Bach joua seul.
+6027	la cour de Vienne
+6028	Le déchiffrage de l’Empereur
+6029	 : « Les doigts ne mentent pas. Permettez-moi de vous montrer mes tierces. »
+6030	Veille de Noël 1781, devant l’empereur Joseph II. La joute se serait achevée sans vainqueur net. Dans une lettre, Mozart traita Clementi de « simple mechanicus ».
+6031	Vienne, chez le comte Fries
+6032	Steibelt
+6033	La partie à l’envers
+6034	 : « Après mon quintette, vous comptez encore jouer ? »
+6035	Beethoven aurait posé à l’envers la partie de violoncelle d’une œuvre de Steibelt et improvisé sur ses motifs. Steibelt aurait quitté la pièce avant la fin et ne serait jamais revenu à Vienne.
+6036	Milan, la Scala
+6037	Lafont
+6038	Le tempo du diable
+6039	 : « Laissez-moi vous montrer l’élégance de l’école française. »
+6040	Le concert où le virtuose français Lafont défia Paganini. Le vainqueur dépend de qui raconte ; Paganini, lui, s’attribuait l’avantage.
+6041	Paris, le salon de la princesse Belgiojoso
+6042	 : « Et qui a décidé que deux mains suffisaient ? »
+6043	Le duel de deux idoles qui divisaient Paris. Le verdict, selon la tradition : « Thalberg est le premier pianiste du monde ; Liszt est le seul. »
+6044	si vous menez à ce moment-là, votre rival prend la fuite
+6045	les notes restent cachées jusqu’à l’approche de la ligne
+6046	les colonnes sont inversées de gauche à droite
+6047	les notes tombent plus vite
+6048	vous jouez toutes les notes de la mélodie
+6053	<div class="plrow lock"><div class="pln"><b>🔒 ⟦0⟧</b><small>Remportez le duel précédent pour débloquer</small></div></div>
+6054	<button class="plrow duel" data-du="⟦0⟧"><div class="pln"><b>⟦1⟧ contre ⟦2⟧</b><small>⟦3⟧ · ⟦4⟧</small></div><div class="pls"><span class="st">⟦5⟧</span><small>⟦6⟧</small></div></button>
+6055	Gagné
+6056	Pas encore gagné
+6057	<div class="plwrap">\n   <div class="plhead"><div><b>🎹 Jouer les classiques</b><small>Frappez à l’instant où la note touche la ligne. La mélodie naît sous vos doigts</small></div><button class="btn" id="plX">✕ Retour</button></div>\n   <div class="pltot"><span>★ ⟦0⟧<small> / ⟦1⟧</small></span><span>🔥 Série : ⟦2⟧ j</span></div>\n   ⟦3⟧\n   <button class="pldaily⟦4⟧" data-pl="⟦5⟧" data-daily="1"><span>Pièce du jour⟦6⟧</span><b>⟦7⟧</b><small>⟦8⟧　Jouez-la une fois par jour pour prolonger votre série. Jouable même si la pièce est verrouillée</small></button>\n   <div class="plsec">⚔ Duels de l’histoire<small>De vraies joutes entre vrais musiciens. Jouez la même pièce et disputez-vous le public</small></div>\n   <div class="pllist">⟦9⟧</div>\n   <div class="plsec">♪ Jouer en solo</div>\n   <div class="pldiff">⟦10⟧</div>\n   <div class="pldnote">La difficulté vaut aussi pour les duels. ⟦11⟧</div>\n   <div class="pllist">⟦12⟧</div>\n   <div class="plfoot">Obtenez ★4 ou plus et la pièce devient maîtrisée : elle est un peu mieux reçue aux concerts du jeu principal.</div></div>
+6063	<div class="plwrap plres plvs"><div class="plrt"><small>⟦0⟧ · ⟦1⟧</small><b>⟦2⟧ <i>contre</i> ⟦3⟧</b></div>\n   <div class="plvsq">⟦4⟧⟦5⟧</div>\n   <div class="plrx">Vous jouez le rôle de <b>⟦6⟧</b>. La pièce : ⟦7⟧ (⟦8⟧)</div>\n   <div class="plrx">Votre rival joue la même partition. À la fin, celui qui a le plus de points emporte le public</div>\n   <div class="plrx new">★ Morceau de bravoure « ⟦9⟧ » : ⟦10⟧. ⟦11⟧</div>\n   <button class="btn gold" id="plGo">Commencer le duel</button><button class="btn" id="plBack">Retour</button></div>
+6064	Les points sont doublés pendant ce temps
+6065	<div class="plgame"><div class="plbar"><div class="plt"><b>⟦0⟧</b><small>⟦1⟧ · ⟦2⟧</small></div><div class="plsc"><b id="plScore">0</b><small>pts</small></div><button class="btn" id="plQ">✕</button></div>\n   <div class="plfev"><i id="plFev"></i><span>Ferveur du public</span></div>⟦3⟧<canvas id="plCv"></canvas></div>
+6066	⟦0⟧ contre ⟦1⟧
+6067	Bravoure : 
+6068	 (points ×2)
+6069	 a fui en diligence !
+6070	 ne bouge pas. Rattrapez-le !
+6071	Fin de la bravoure
+6086	<div class="plwrap plres"><div class="plrt"><small>⟦0⟧ · ⟦1⟧ · ⟦2⟧</small><b>⟦3⟧ <i>contre</i> ⟦4⟧</b></div>\n   <div class="plrs ⟦5⟧">⟦6⟧</div>\n   <div class="plrl">⟦7⟧</div>\n   <div class="plvsn"><span><small>⟦8⟧</small><b>⟦9⟧</b></span><i>—</i><span><small>⟦10⟧</small><b>⟦11⟧</b></span></div>\n   <div class="plrc"><span>PERFECT <b>⟦12⟧</b></span><span>GOOD <b>⟦13⟧</b></span><span>MISS <b>⟦14⟧</b></span><span>Combo max <b>⟦15⟧</b></span></div>\n   ⟦16⟧\n   ⟦17⟧\n   <div class="plrx fact"><b>Ce que dit l’histoire</b>⟦18⟧</div>\n   ⟦19⟧\n   <button class="btn⟦20⟧" id="plAgain">⟦21⟧</button><button class="btn" id="plBack">Retour</button></div>
+6087	Victoire
+6088	Défaite
+6089	⟦0⟧ a fui, et le public est à vous
+6090	Le public a choisi ⟦0⟧
+6091	Ce soir, le public appartenait à ⟦0⟧
+6092	<div class="plrx new">🏆 Les cinq duels remportés (⟦0⟧)</div>
+6093	<button class="btn gold" id="plNext">Duel suivant : ⟦0⟧, ⟦1⟧ contre ⟦2⟧</button>
+6094	Rejouer
+6095	<span class="pb1">🎹 Jouer les classiques</span><span class="pb2">Frappez les notes qui tombent : la mélodie sonne à l’instant. Avec des duels tirés de l’histoire</span><span class="pb3">⟦0⟧</span>

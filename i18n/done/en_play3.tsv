@@ -1,0 +1,50 @@
+6023	Marchand
+6024	The Dawn Coach
+6025	: “What can a man play who has never seen the court of France?”
+6026	A contest with the French virtuoso Louis Marchand. On the appointed morning, tradition has it, Marchand had already left town by the early coach. Bach played alone.
+6027	the Viennese court
+6028	The Emperor’s Sight-Reading
+6029	: “Fingers do not lie. Allow me to show you my thirds.”
+6030	Christmas Eve 1781, before Emperor Joseph II. The contest is usually said to have ended without a clear winner. In a letter, Mozart called Clementi “a mere mechanicus.”
+6031	Vienna, at Count Fries’s
+6032	Steibelt
+6033	The Upside-Down Part
+6034	: “After my quintet, you still mean to play?”
+6035	Beethoven is said to have set the cello part of Steibelt’s piece upside down on the stand and improvised on its figures. Steibelt reportedly left the room before the end and never returned to Vienna.
+6036	Milan, La Scala
+6037	Lafont
+6038	The Devil’s Tempo
+6039	: “Let me show you the elegance of the French school.”
+6040	The concert at which the French virtuoso Lafont challenged Paganini. Who won depends on who tells the story; Paganini himself said the advantage was his.
+6041	Paris, the salon of Princess Belgiojoso
+6042	: “And who decided that two hands were enough?”
+6043	The duel of two idols who had split Paris in two. The verdict, as tradition reports it: “Thalberg is the first pianist in the world; Liszt is the only one.”
+6044	if you are ahead at this point, your rival flees
+6045	notes stay hidden until they are close to the line
+6046	the lanes are mirrored left to right
+6047	the notes fall faster
+6048	you play every note of the melody
+6053	<div class="plrow lock"><div class="pln"><b>🔒 ⟦0⟧</b><small>Win the previous duel to unlock</small></div></div>
+6054	<button class="plrow duel" data-du="⟦0⟧"><div class="pln"><b>⟦1⟧ vs ⟦2⟧</b><small>⟦3⟧ · ⟦4⟧</small></div><div class="pls"><span class="st">⟦5⟧</span><small>⟦6⟧</small></div></button>
+6055	Won
+6056	Not won yet
+6057	<div class="plwrap">\n   <div class="plhead"><div><b>🎹 Play the Classics</b><small>Tap the moment a note meets the line. The melody sounds under your fingers</small></div><button class="btn" id="plX">✕ Back</button></div>\n   <div class="pltot"><span>★ ⟦0⟧<small> / ⟦1⟧</small></span><span>🔥 ⟦2⟧-day streak</span></div>\n   ⟦3⟧\n   <button class="pldaily⟦4⟧" data-pl="⟦5⟧" data-daily="1"><span>Piece of the day⟦6⟧</span><b>⟦7⟧</b><small>⟦8⟧　Play it once a day to extend your streak. Playable even if the piece is still locked</small></button>\n   <div class="plsec">⚔ Duels of History<small>Real contests between real musicians. Play the same piece and fight for the audience</small></div>\n   <div class="pllist">⟦9⟧</div>\n   <div class="plsec">♪ Play solo</div>\n   <div class="pldiff">⟦10⟧</div>\n   <div class="pldnote">Difficulty also applies to duels. ⟦11⟧</div>\n   <div class="pllist">⟦12⟧</div>\n   <div class="plfoot">Earn ★4 or more and the piece becomes one you have mastered: it is received a little better at concerts in the main game.</div></div>
+6063	<div class="plwrap plres plvs"><div class="plrt"><small>⟦0⟧ · ⟦1⟧</small><b>⟦2⟧ <i>vs</i> ⟦3⟧</b></div>\n   <div class="plvsq">⟦4⟧⟦5⟧</div>\n   <div class="plrx">You play as <b>⟦6⟧</b>. The piece: ⟦7⟧ (⟦8⟧)</div>\n   <div class="plrx">Your rival plays the same score. Whoever has more points when the piece ends wins the audience</div>\n   <div class="plrx new">★ Showpiece “⟦9⟧”: ⟦10⟧. ⟦11⟧</div>\n   <button class="btn gold" id="plGo">Begin the duel</button><button class="btn" id="plBack">Back</button></div>
+6064	Points are doubled meanwhile
+6065	<div class="plgame"><div class="plbar"><div class="plt"><b>⟦0⟧</b><small>⟦1⟧ · ⟦2⟧</small></div><div class="plsc"><b id="plScore">0</b><small>pts</small></div><button class="btn" id="plQ">✕</button></div>\n   <div class="plfev"><i id="plFev"></i><span>Audience heat</span></div>⟦3⟧<canvas id="plCv"></canvas></div>
+6066	⟦0⟧ vs ⟦1⟧
+6067	Showpiece: 
+6068	 (points ×2)
+6069	 has fled by coach!
+6070	 stands his ground. Catch up!
+6071	Showpiece over
+6086	<div class="plwrap plres"><div class="plrt"><small>⟦0⟧ · ⟦1⟧ · ⟦2⟧</small><b>⟦3⟧ <i>vs</i> ⟦4⟧</b></div>\n   <div class="plrs ⟦5⟧">⟦6⟧</div>\n   <div class="plrl">⟦7⟧</div>\n   <div class="plvsn"><span><small>⟦8⟧</small><b>⟦9⟧</b></span><i>—</i><span><small>⟦10⟧</small><b>⟦11⟧</b></span></div>\n   <div class="plrc"><span>PERFECT <b>⟦12⟧</b></span><span>GOOD <b>⟦13⟧</b></span><span>MISS <b>⟦14⟧</b></span><span>Max combo <b>⟦15⟧</b></span></div>\n   ⟦16⟧\n   ⟦17⟧\n   <div class="plrx fact"><b>What history says</b>⟦18⟧</div>\n   ⟦19⟧\n   <button class="btn⟦20⟧" id="plAgain">⟦21⟧</button><button class="btn" id="plBack">Back</button></div>
+6087	Victory
+6088	Defeat
+6089	⟦0⟧ fled, and the audience is yours
+6090	The audience chose ⟦0⟧
+6091	Tonight the audience belonged to ⟦0⟧
+6092	<div class="plrx new">🏆 All five duels won (⟦0⟧)</div>
+6093	<button class="btn gold" id="plNext">Next duel: ⟦0⟧, ⟦1⟧ vs ⟦2⟧</button>
+6094	Play again
+6095	<span class="pb1">🎹 Play the Classics</span><span class="pb2">Tap the falling notes and the melody sounds at that instant. Now with duels drawn from history</span><span class="pb3">⟦0⟧</span>

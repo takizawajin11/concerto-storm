@@ -115,3 +115,9 @@ git add -A && git commit && git push
 - 本編とのつながり：★4以上の曲は `evalLineup` で評判 +0.5（`plMastered`）。演目の一覧に「🎹 弾き込んだ曲」の印
 - 曲を足すとき：190_live.js に `lvDef` で譜面を足し、`PLAY_META` と `PLAY_ORDER` に1行ずつ足す
 - 確認：`python3 tests/play.py`（`window.PLAY_AUTO=1` で全部ぴったり叩く）
+
+### 歴史の競演（同じファイル）
+
+`PLAY_DUELS` に史実の弾き比べを1件1行で持つ。相手は同じ音符を確率（`rp`）で弾き、曲の終わりに点の多いほうが勝ち。
+曲の45〜80%が「見せ場」で、`g` の仕掛け（flee／late／flip／fast／dense）が効き、得点が2倍になる。勝ちは `concertoStormPlay.duel[id][難しさ]`。
+史実の説明（`fact`）は「〜と伝えられる」の範囲で書く。断定できない逸話を断定しない。
