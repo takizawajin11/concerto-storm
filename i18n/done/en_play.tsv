@@ -1,0 +1,40 @@
+6011	Gymnopédie No. 1
+6012	“Surprise” Symphony
+6013	Beethoven
+6014	Symphony No. 9, “Ode to Joy”
+6015	Nocturne No. 2
+6016	Orpheus in the Underworld (Can-can)
+6017	J. Strauss II
+6018	The Four Seasons, “Spring”
+6019	Caprice No. 24
+6020	Easy
+6021	Virtuoso
+6022	<div class="plrow lock"><div class="pln"><b>🔒 ???</b><small>⟦0⟧</small></div><div class="pls">★ needed: ⟦1⟧</div></div>
+6023	<button class="plrow" data-pl="⟦0⟧"><div class="pln"><b>⟦1⟧</b><small>⟦2⟧ · ⟦3⟧ s</small></div><div class="pls">⟦4⟧</div></button>
+6024	<span class="st">⟦0⟧</span><small>⟦1⟧ pts⟦2⟧</small>
+6025	<small>Not played yet</small>
+6026	<div class="plwrap">\n   <div class="plhead"><div><b>🎹 Play the Classics</b><small>Tap the moment a note meets the line. The melody sounds under your fingers</small></div><button class="btn" id="plX">✕ Back</button></div>\n   <div class="pltot"><span>★ ⟦0⟧<small> / ⟦1⟧</small></span><span>🔥 ⟦2⟧-day streak</span></div>\n   ⟦3⟧\n   <button class="pldaily⟦4⟧" data-pl="⟦5⟧" data-daily="1"><span>Piece of the day⟦6⟧</span><b>⟦7⟧</b><small>⟦8⟧　Play it once a day to extend your streak. Playable even if the piece is still locked</small></button>\n   <div class="pldiff">⟦9⟧</div>\n   <div class="pldnote">⟦10⟧</div>\n   <div class="pllist">⟦11⟧</div>\n   <div class="plfoot">Earn ★4 or more and the piece becomes one you have mastered: it is received a little better at concerts in the main game.</div></div>
+6027	<button class="btn gold" id="plSnd">♪ Sound is off. Tap here to turn it on</button>
+6028	 (done)
+6029	Easy: you play only the main beats. The orchestra fills in the notes between
+6030	Normal: you play everything except the fastest notes
+6031	Virtuoso: you play every note of the melody
+6032	<div class="plgame"><div class="plbar"><div class="plt"><b>⟦0⟧</b><small>⟦1⟧ · ⟦2⟧</small></div><div class="plsc"><b id="plScore">0</b><small>pts</small></div><button class="btn" id="plQ">✕</button></div>\n   <div class="plfev"><i id="plFev"></i><span>Audience heat</span></div><canvas id="plCv"></canvas></div>
+6033	Tap the lane the moment a note meets the line
+6034	“Still negotiating with the score.”
+6035	“The tune was recognisable.”
+6036	“A solid reading, start to finish.”
+6037	“A sigh went through the hall.”
+6038	“These fingers were made for this piece.”
+6039	<div class="plwrap plres"><div class="plrt"><small>⟦0⟧ · ⟦1⟧</small><b>⟦2⟧</b></div>\n   <div class="plrs" id="plRS">⟦3⟧</div><div class="plrl">⟦4⟧</div>\n   <div class="plrn"><b>⟦5⟧</b> pts⟦6⟧</div>\n   <div class="plrc"><span>PERFECT <b>⟦7⟧</b></span><span>GOOD <b>⟦8⟧</b></span><span>MISS <b>⟦9⟧</b></span><span>Max combo <b>⟦10⟧</b></span></div>\n   ⟦11⟧\n   ⟦12⟧\n   ⟦13⟧\n   ⟦14⟧\n   <button class="btn gold" id="plAgain">Play again</button>\n   ⟦15⟧\n   <button class="btn" id="plBack">Choose a piece</button><button class="btn" id="plShare">Share the result</button></div>
+6040	<span class="rec">New best!</span>
+6041	<div class="plrx">👑 Not a single note dropped</div>
+6042	<div class="plrx">🎹 You have mastered this piece. It will be better received at concerts in the main game</div>
+6043	<div class="plrx">🔥 Piece of the day: ⟦0⟧-day streak</div>
+6044	<div class="plrx new">🔓 New piece: ⟦0⟧</div>
+6045	<button class="btn" id="plNext">Next: ⟦0⟧</button>
+6046	I played ⟦0⟧’s ⟦1⟧ in Concerto Storm ⟦2⟧ ⟦3⟧ pts (⟦4⟧) ⟦5⟧
+6047	<span class="pb1">🎹 Play the Classics</span><span class="pb2">Tap the falling notes and the melody sounds at that instant. 30 seconds a piece</span><span class="pb3">⟦0⟧</span>
+6048	Sound on
+6049	A piece you have mastered yourself (+0.5)
+6050	🎹 Mastered

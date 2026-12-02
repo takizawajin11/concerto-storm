@@ -1,0 +1,40 @@
+6011	Gymnopédie n° 1
+6012	Symphonie « La Surprise »
+6013	Beethoven
+6014	Symphonie n° 9, « Ode à la joie »
+6015	Nocturne n° 2
+6016	Orphée aux Enfers (Cancan)
+6017	J. Strauss fils
+6018	Les Quatre Saisons, « Le Printemps »
+6019	Caprice n° 24
+6020	Facile
+6021	Virtuose
+6022	<div class="plrow lock"><div class="pln"><b>🔒 ???</b><small>⟦0⟧</small></div><div class="pls">★ requises : ⟦1⟧</div></div>
+6023	<button class="plrow" data-pl="⟦0⟧"><div class="pln"><b>⟦1⟧</b><small>⟦2⟧ · ⟦3⟧ s</small></div><div class="pls">⟦4⟧</div></button>
+6024	<span class="st">⟦0⟧</span><small>⟦1⟧ pts⟦2⟧</small>
+6025	<small>Pas encore jouée</small>
+6026	<div class="plwrap">\n   <div class="plhead"><div><b>🎹 Jouer les classiques</b><small>Frappez à l’instant où la note touche la ligne. La mélodie naît sous vos doigts</small></div><button class="btn" id="plX">✕ Retour</button></div>\n   <div class="pltot"><span>★ ⟦0⟧<small> / ⟦1⟧</small></span><span>🔥 Série : ⟦2⟧ j</span></div>\n   ⟦3⟧\n   <button class="pldaily⟦4⟧" data-pl="⟦5⟧" data-daily="1"><span>Pièce du jour⟦6⟧</span><b>⟦7⟧</b><small>⟦8⟧　Jouez-la une fois par jour pour prolonger votre série. Jouable même si la pièce est verrouillée</small></button>\n   <div class="pldiff">⟦9⟧</div>\n   <div class="pldnote">⟦10⟧</div>\n   <div class="pllist">⟦11⟧</div>\n   <div class="plfoot">Obtenez ★4 ou plus et la pièce devient maîtrisée : elle est un peu mieux reçue aux concerts du jeu principal.</div></div>
+6027	<button class="btn gold" id="plSnd">♪ Le son est coupé. Touchez ici pour l’activer</button>
+6028	 (jouée)
+6029	Facile : vous ne jouez que les temps forts. L’orchestre joue les notes intermédiaires
+6030	Normal : vous jouez tout, sauf les notes les plus rapides
+6031	Virtuose : vous jouez toutes les notes de la mélodie
+6032	<div class="plgame"><div class="plbar"><div class="plt"><b>⟦0⟧</b><small>⟦1⟧ · ⟦2⟧</small></div><div class="plsc"><b id="plScore">0</b><small>pts</small></div><button class="btn" id="plQ">✕</button></div>\n   <div class="plfev"><i id="plFev"></i><span>Ferveur du public</span></div><canvas id="plCv"></canvas></div>
+6033	Frappez la colonne à l’instant où la note touche la ligne
+6034	« Encore en pourparlers avec la partition. »
+6035	« On a reconnu l’air. »
+6036	« Une lecture solide, du début à la fin. »
+6037	« Un soupir a parcouru la salle. »
+6038	« Ces doigts sont faits pour cette pièce. »
+6039	<div class="plwrap plres"><div class="plrt"><small>⟦0⟧ · ⟦1⟧</small><b>⟦2⟧</b></div>\n   <div class="plrs" id="plRS">⟦3⟧</div><div class="plrl">⟦4⟧</div>\n   <div class="plrn"><b>⟦5⟧</b> pts⟦6⟧</div>\n   <div class="plrc"><span>PERFECT <b>⟦7⟧</b></span><span>GOOD <b>⟦8⟧</b></span><span>MISS <b>⟦9⟧</b></span><span>Combo max <b>⟦10⟧</b></span></div>\n   ⟦11⟧\n   ⟦12⟧\n   ⟦13⟧\n   ⟦14⟧\n   <button class="btn gold" id="plAgain">Rejouer</button>\n   ⟦15⟧\n   <button class="btn" id="plBack">Choisir une pièce</button><button class="btn" id="plShare">Partager le résultat</button></div>
+6040	<span class="rec">Record personnel !</span>
+6041	<div class="plrx">👑 Pas une note manquée</div>
+6042	<div class="plrx">🎹 Pièce maîtrisée. Elle sera mieux reçue aux concerts du jeu principal</div>
+6043	<div class="plrx">🔥 Pièce du jour : série de ⟦0⟧ j</div>
+6044	<div class="plrx new">🔓 Nouvelle pièce : ⟦0⟧</div>
+6045	<button class="btn" id="plNext">Suivante : ⟦0⟧</button>
+6046	J’ai joué ⟦1⟧ de ⟦0⟧ dans Concerto Storm ⟦2⟧ ⟦3⟧ pts (⟦4⟧) ⟦5⟧
+6047	<span class="pb1">🎹 Jouer les classiques</span><span class="pb2">Frappez les notes qui tombent : la mélodie sonne à l’instant. 30 secondes par pièce</span><span class="pb3">⟦0⟧</span>
+6048	Avec le son
+6049	Une pièce que vous maîtrisez vous-même (+0,5)
+6050	🎹 Maîtrisée

@@ -103,3 +103,15 @@ git add -A && git commit && git push
 - はじめての人（セーブ・殿堂・各種記録がない）のタイトルは「はじめての方はここから」を先頭にし、ほかは `details.moreplay` に折りたたむ。テストで挑戦シナリオなどを押すときは evaluate の click を使う（見えていない要素は pg.click できない）
 - firstStart → 1781年・モーツァルト・入門で開始 → firstConcert がトルコ行進曲の布陣画面を開く
 - UNL に street（2か月目）と odai（3か月目）を追加。閉じている間は body に `lk-street` / `lk-odai` が付き、CSSで隠す
+
+## 名曲を弾く（src/mods/220_play.js・src/css/090_play.css）
+
+タイトルの「🎹 名曲を弾く」から入る演奏モード。生演奏（190_live.js）の `LIVE[曲id]` の譜面をそのまま使う。
+
+- 旋律（mel）の音符が落ちてくる。線に重なった瞬間にその列を叩くと、その音がその瞬間に鳴る。外すと音が抜ける。伴奏（mid・bass）は一定のテンポで先に予約して鳴らす
+- 難しさ（`PLAY_DIFF`）は「自分で弾く音どうしの最小の間隔（秒）」で決まる。弾かない音は楽団が鳴らす
+- 列は音の高さの順位で4つに割る（`plChart`）。判定の幅は `PLAY_WIN`
+- 記録は localStorage の `concertoStormPlay`（言語ごと）。★の合計で曲が開く（`plNeed`）。「今日の一曲」は日付から決まり、連続日数を数える
+- 本編とのつながり：★4以上の曲は `evalLineup` で評判 +0.5（`plMastered`）。演目の一覧に「🎹 弾き込んだ曲」の印
+- 曲を足すとき：190_live.js に `lvDef` で譜面を足し、`PLAY_META` と `PLAY_ORDER` に1行ずつ足す
+- 確認：`python3 tests/play.py`（`window.PLAY_AUTO=1` で全部ぴったり叩く）
