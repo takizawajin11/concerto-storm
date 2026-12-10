@@ -631,6 +631,16 @@ button.plrow:active{background:rgba(240,213,138,.18)}
 .plrx.dare img{display:block;width:100%;max-width:320px;margin:0 auto 6px;border-radius:6px}
 .plrx.dare .btn{margin-top:6px}
 .plrx.name input{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:9px;border-radius:6px;border:1px solid #cfa84f;background:#fff;color:#222;font-size:16px}
+.plach{margin:0 0 10px;padding:8px 10px;border:1px solid rgba(240,213,138,.35);border-radius:10px;background:rgba(255,255,255,.04);font-size:13px}
+.plach summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.plach summary b{color:#f0d58a;font-size:15px}
+.plach summary small{opacity:.75}
+.plach>div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.07);opacity:.55}
+.plach>div.ok{opacity:1}
+.plach>div small{text-align:right;font-size:11px;opacity:.8}
+.plrx.ach{background:rgba(240,213,138,.22);animation:plpop .5s ease-out}
+.plrx.ach small{display:block;font-size:11px;opacity:.8}
+.plrx.ach.rank b{color:#f0d58a;font-size:16px}
 
 #tabs button{font-size:13px;padding:9px 0}
 .rkrow{display:flex;align-items:center;gap:8px;width:100%;margin:5px 0;padding:6px 8px}.rkrow.mine{border:2px solid #e6c56f}.rkno{width:34px;text-align:center;font-size:15px;flex:none}.rank{font-size:40px!important;margin:6px 0}.rank.rS{color:#c07a00!important;text-shadow:0 0 10px #ffd27a!important}.rank.rA{color:#b0404a!important}.rank.rB{color:#3f63a8!important}.rank.rC,.rank.rD{color:#777!important}
@@ -7808,9 +7818,18 @@ const PLAY_DUELS=[
   {id:'d1717',y:1717,at:'Dresden',me:'Bach',rv:'Marchand',piece:'bwv147',tim:'piano',g:'flee',gn:'The Dawn Coach',
    say:': “What can a man play who has never seen the court of France?”',
    fact:'A contest with the French virtuoso Louis Marchand. On the appointed morning, tradition has it, Marchand had already left town by the early coach. Bach played alone.'},
+  {id:'d1722',y:1722,at:'a theatre in Rome',me:'Farinelli',rv:'the Trumpeter',piece:'seasons',tim:'voice',g:'dense',gn:'A Contest of Breath',
+   say:': “A singer’s breath, outlast a trumpet?”',
+   fact:'At seventeen, the story goes, Farinelli vied on stage with a trumpeter in an opera by Porpora, each holding and ornamenting a note; he went on singing after his rival ran out of breath, and the house erupted.'},
   {id:'d1781',y:1781,at:'the Viennese court',me:'Mozart',rv:'Clementi',piece:'k331',tim:'piano',g:'late',gn:'The Emperor’s Sight-Reading',
    say:': “Fingers do not lie. Allow me to show you my thirds.”',
    fact:'Christmas Eve 1781, before Emperor Joseph II. The contest is usually said to have ended without a clear winner. In a letter, Mozart called Clementi “a mere mechanicus.”'},
+  {id:'d1789',y:1789,at:'Dresden, at the Russian ambassador’s',me:'Mozart',rv:'Hässler',piece:'sym40',tim:'piano',g:'fast',gn:'From Organ to Keyboard',
+   say:': “I am a pupil of old Bach’s pupil. On the pedals, no one beats me.”',
+   fact:'On his travels, Mozart measured himself against the organ virtuoso Hässler, on the organ and then at the keyboard. In a letter, Mozart wrote tartly that Hässler had merely learned old Bach’s harmony by heart.'},
+  {id:'d1799',y:1799,at:'Vienna, at Baron Wetzlar’s',me:'Beethoven',rv:'Wölfl',piece:'elise',tim:'piano',g:'late',gn:'Trading Improvisations',
+   say:': “My hands are large, you see. Now, give me your theme.”',
+   fact:'A contest of improvisation with Wölfl, a pianist famous for his large hands. Each set the other themes, and critics of the day judged the two nearly equal.'},
   {id:'d1800',y:1800,at:'Vienna, at Count Fries’s',me:'Beethoven',rv:'Steibelt',piece:'b5',tim:'piano',g:'flip',gn:'The Upside-Down Part',
    say:': “After my quintet, you still mean to play?”',
    fact:'Beethoven is said to have set the cello part of Steibelt’s piece upside down on the stand and improvised on its figures. Steibelt reportedly left the room before the end and never returned to Vienna.'},
@@ -7821,6 +7840,7 @@ const PLAY_DUELS=[
    say:': “And who decided that two hands were enough?”',
    fact:'The duel of two idols who had split Paris in two. The verdict, as tradition reports it: “Thalberg is the first pianist in the world; Liszt is the only one.”'}];
 const PLAY_GTXT={flee:'if you are ahead at this point, your rival flees',late:'notes stay hidden until they are close to the line',flip:'the lanes are mirrored left to right',fast:'the notes fall faster',dense:'you play every note of the melody'};
+const PLAY_RP=[.55,.58,.62,.66,.7,.73,.78,.82];
 const plPts=(kind,combo,fever,x2)=>Math.round((kind==='p'?100:60)*(1+Math.min(combo,50)/50)*(fever?2:1)*(x2?2:1));
 let PLY=null;
 function plLoad(){try{const o=JSON.parse(localStorage.getItem(PLAY_KEY)||'{}');o.best=o.best||{};o.daily=o.daily||{};o.duel=o.duel||{};return o;}catch(e){return{best:{},daily:{},duel:{}};}}
@@ -7832,6 +7852,33 @@ const plNeed=i=>i<3?0:(i-2)*3;
 function plToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function plDailyId(day){let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%100003;const ids=plIds();return ids[h%ids.length];}
 function plYesterday(){const d=new Date(Date.now()-864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+const plPlayed=o=>plIds().filter(id=>o.best[id]&&Object.keys(o.best[id]).length).length;
+const plFcH=o=>plIds().filter(id=>((o.best[id]||{}).h||{}).fc).length;
+const plDuelWon=(o,k)=>PLAY_DUELS.filter(d=>{const w=o.duel[d.id]||{};return k?w[k]:(w.e||w.n||w.h);}).length;
+const PLAY_ACH=[
+  {k:'first',n:'First Piece',d:'Play one piece',f:o=>[plPlayed(o),1]},
+  {k:'rep10',n:'Repertoire',d:'Play ten pieces',f:o=>[plPlayed(o),10]},
+  {k:'repall',n:'Complete Works',d:'Play every piece',f:o=>[plPlayed(o),plIds().length]},
+  {k:'st30',n:'Star Collector',d:'Collect 30 ★ in total',f:o=>[plTotal(o),30]},
+  {k:'st70',n:'Hall of Stars',d:'Collect 70 ★ in total',f:o=>[plTotal(o),70]},
+  {k:'five5',n:'Perfectionism',d:'Earn ★5 on five pieces',f:o=>[plIds().filter(id=>plBest(o,id)>=5).length,5]},
+  {k:'fc1',n:'Not a Note Dropped',d:'Play one piece on Virtuoso without a miss',f:o=>[plFcH(o),1]},
+  {k:'fc5',n:'Fingers of Iron',d:'Play five pieces on Virtuoso without a miss',f:o=>[plFcH(o),5]},
+  {k:'day3',n:'Daily Practice',d:'Play the piece of the day three days running',f:o=>[o.daily.max||o.daily.streak||0,3]},
+  {k:'day7',n:'Discipline',d:'Play the piece of the day seven days running',f:o=>[o.daily.max||o.daily.streak||0,7]},
+  {k:'duel1',n:'Duellist',d:'Win one Duel of History',f:o=>[plDuelWon(o),1]},
+  {k:'duelall',n:'Rewriting History',d:'Win every Duel of History',f:o=>[plDuelWon(o),PLAY_DUELS.length]},
+  {k:'duelh',n:'Grand Master',d:'Win every Duel of History on Virtuoso',f:o=>[plDuelWon(o,'h'),PLAY_DUELS.length]},
+  {k:'vs1',n:'Accept',d:'Win one challenge',f:o=>[(o.vs||{}).w||0,1]},
+  {k:'vs5',n:'Worthy rivals',d:'Win five challenges',f:o=>[(o.vs||{}).w||0,5]},
+  {k:'sent',n:'Gauntlet Thrown',d:'Create and send a challenge',f:o=>[o.sent||0,1]},
+  {k:'con1',n:'On Stage',d:'Play a concert yourself in the main game',f:o=>[(o.con||{}).n||0,1]},
+  {k:'con5',n:'Ovation',d:'Earn ★5 playing a concert yourself in the main game',f:o=>[(o.con||{}).best>=5?1:0,1]}];
+const PLAY_RANK=[[0,'Apprentice'],[2,'Musician'],[5,'Principal'],[9,'Virtuoso'],[13,'Maestro'],[17,'Immortal of music']];
+const plAchSet=o=>PLAY_ACH.filter(a=>{const [c,g]=a.f(o);return c>=g;}).map(a=>a.k);
+const plRank=o=>{const n=plAchSet(o).length;let r=PLAY_RANK[0][1];for(const [m,t] of PLAY_RANK)if(n>=m)r=t;return r;};
+function plAchNew(a0,o){const r0=PLAY_RANK.filter(x=>a0.length>=x[0]).pop()[1],a1=plAchSet(o),nw=PLAY_ACH.filter(a=>a1.includes(a.k)&&!a0.includes(a.k)),r1=plRank(o);
+  return nw.map(a=>`<div class="plrx ach">🎖 Medal: ${a.n}<small>${a.d}</small></div>`).join('')+(r1!==r0?`<div class="plrx ach rank">New title: <b>${r1}</b></div>`:'');}
 const plStars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 /* 譜面 → 時刻つきの音符の列 */
 function plChart(id,gap,g){
@@ -7854,7 +7901,7 @@ function plClose(){plStop();const r=document.getElementById('play');if(r)r.remov
 function plOpen(){try{ac();}catch(e){}plList();}
 function plList(){
   plStop();const r=plRoot(),o=plLoad(),tot=plTotal(o),ids=plIds(),day=plToday(),did=plDailyId(day),dk=o.diff||'e';
-  const dDone=o.daily.last===day,streak=(o.daily.last===day||o.daily.last===plYesterday())?(o.daily.streak||0):0;
+  const ach=plAchSet(o),dDone=o.daily.last===day,streak=(o.daily.last===day||o.daily.last===plYesterday())?(o.daily.streak||0):0;
   const row=(id,i)=>{const m=PLAY_META[id],need=plNeed(i),open=tot>=need,b=(o.best[id]||{})[dk];
     if(!open)return`<div class="plrow lock"><div class="pln"><b>🔒 ???</b><small>${m.by}</small></div><div class="pls">★ needed: ${need-tot}</div></div>`;
     return`<button class="plrow" data-pl="${id}"><div class="pln"><b>${m.w}</b><small>${m.by} · ${Math.round(plChart(id,9).len)} s</small></div><div class="pls">${b?`<span class="st">${plStars(b.st)}</span><small>${b.s.toLocaleString()} pts${b.fc?' 👑':''}</small>`:'<small>Not played yet</small>'}</div></button>`;};
@@ -7866,6 +7913,7 @@ function plList(){
   r.innerHTML=`<div class="plwrap">
    <div class="plhead"><div><b>🎹 Play the Classics</b><small>Tap the moment a note meets the line. The melody sounds under your fingers</small></div><button class="btn" id="plX">✕ Back</button></div>
    <div class="pltot"><span>★ ${tot}<small> / ${ids.length*5}</small></span><span>🔥 ${streak}-day streak</span></div>
+   <details class="plach"><summary>Title: <b>${plRank(o)}</b><small>Medals ${ach.length} / ${PLAY_ACH.length}</small></summary>${PLAY_ACH.map(a=>{const [c,g]=a.f(o),ok=c>=g;return`<div class="${ok?'ok':''}"><span>${ok?'🎖':' ·'} ${a.n}</span><small>${a.d}${ok?'':` (${Math.min(c,g)}/${g})`}</small></div>`;}).join('')}</details>
    ${soundOn?'':'<button class="btn gold" id="plSnd">♪ Sound is off. Tap here to turn it on</button>'}
    <button class="pldaily${dDone?' done':''}" data-pl="${did}" data-daily="1"><span>Piece of the day${dDone?' (done)':''}</span><b>${dm.w}</b><small>${dm.by}　Play it once a day to extend your streak. Playable even if the piece is still locked</small></button>
    <div class="plsec">⚔ Duels of History<small>Real contests between real musicians. Play the same piece and fight for the audience</small></div>
@@ -7907,7 +7955,7 @@ function plStart(id,dk,daily,duel,con){
    <div class="plfev"><i id="plFev"></i><span>Audience heat</span></div>${duel?`<div class="pldu"><span>${duel.me}</span><div><i id="plDu"></i></div><span>${duel.rv}</span></div>`:''}<canvas id="plCv"></canvas></div>`;
   const cv=r.querySelector('#plCv'),lead=2.4,now0=performance.now()/1000;
   PLY={id,dk,daily,ch,m,cv,cx:cv.getContext('2d'),t0:now0+lead,score:0,combo:0,maxc:0,np:0,ng:0,nm:0,fev:0,fever:false,fx:[],flash:[0,0,0,0],over:false,tim:(duel&&duel.tim)||(LIVE[id].tim&&LIVE[id].tim.mel)||m.tim,bus:null,a0:0,duel:duel||null,con:con||null,dts:[],off:(plLoad().off||0)/1000,rs:0,rc:0,fled:false,gst:0,
-    rp:duel?[.55,.62,.7,.76,.82][PLAY_DUELS.indexOf(duel)]+({e:0,n:.04,h:.08})[dk]:0};
+    rp:duel?(PLAY_RP[PLAY_DUELS.indexOf(duel)]||.6)+({e:0,n:.04,h:.08})[dk]:0};
   const myInst=plLoad().inst||'auto';PLY.inst='auto';
   if(!con&&!(duel&&!duel.ghost)&&myInst!=='auto'){PLY.inst=myInst;PLY.tim=myInst;if(myInst==='cello'){const av=ch.mel.reduce((a,n)=>a+n.m[0],0)/Math.max(1,ch.mel.length);if(av>62)for(const n of ch.mel)n.m=n.m.map(x=>x-12);}}
   const c=ac();
@@ -8010,10 +8058,10 @@ function plEnd(){
   if(P_.con){plConEnd(st,fc);return;}
   if(P_.duel&&P_.duel.ghost){plGhostEnd(st,fc);return;}
   if(P_.duel){plDuelEnd(st,fc);return;}
-  const o=plLoad(),tot0=plTotal(o),b=o.best[P_.id]=o.best[P_.id]||{},old=b[P_.dk],rec=!old||P_.score>old.s;
+  const o=plLoad(),a0=plAchSet(o),tot0=plTotal(o),b=o.best[P_.id]=o.best[P_.id]||{},old=b[P_.dk],rec=!old||P_.score>old.s;
   b[P_.dk]={s:Math.max(P_.score,old?old.s:0),st:Math.max(st,old?old.st:0),fc:fc||(old&&old.fc)||false};
   let streakUp=0;
-  if(P_.daily){const day=plToday();if(o.daily.last!==day){o.daily.streak=(o.daily.last===plYesterday()?(o.daily.streak||0):0)+1;o.daily.last=day;streakUp=o.daily.streak;}}
+  if(P_.daily){const day=plToday();if(o.daily.last!==day){o.daily.streak=(o.daily.last===plYesterday()?(o.daily.streak||0):0)+1;o.daily.last=day;streakUp=o.daily.streak;o.daily.max=Math.max(o.daily.max||0,o.daily.streak);}}
   plSave(o);const tot=plTotal(o),ids=plIds(),opened=ids.filter((id,i)=>plNeed(i)>tot0&&plNeed(i)<=tot);
   const idx=ids.indexOf(P_.id),next=ids.find((id,i)=>i>idx&&plNeed(i)<=tot);
   const r=plRoot(),df=PLAY_DIFF.find(d=>d.k===P_.dk);
@@ -8025,6 +8073,7 @@ function plEnd(){
    ${st>=4&&(!old||old.st<4)?'<div class="plrx">🎹 You have mastered this piece. It will be better received at concerts in the main game</div>':''}
    ${streakUp?`<div class="plrx">🔥 Piece of the day: ${streakUp}-day streak</div>`:''}
    ${opened.map(id=>`<div class="plrx new">🔓 New piece: ${PLAY_META[id].w}</div>`).join('')}
+   ${plAchNew(a0,o)}
    ${plOffHtml(P_)}
    <button class="btn gold" id="plAgain">Play again</button>
    ${next?`<button class="btn" id="plNext">Next: ${PLAY_META[next].w}</button>`:''}
@@ -8052,11 +8101,13 @@ const PLAY_CONB={e:[-1,0,.3,.7,1.2],n:[-1,0,.4,1,1.7],h:[-1,0,.5,1.2,2]};
 let PLAY_CB=null;
 function plConEnd(st,fc){
   const P_=PLY,c=P_.con,b=PLAY_CONB[P_.dk][st-1]+(fc?.3:0),r=plRoot(),df=PLAY_DIFF.find(x=>x.k===P_.dk);
+  const o=plLoad(),a0=plAchSet(o);o.con=o.con||{n:0,best:0};o.con.n++;o.con.best=Math.max(o.con.best,st);plSave(o);
   r.innerHTML=`<div class="plwrap plres"><div class="plrt"><small>The concert · ${df.n}</small><b>${c.p.t}</b></div>
    <div class="plrs">${plStars(st)}</div><div class="plrl">${PLAY_LINES[st]}</div>
    <div class="plrn">Tonight’s reception <b>${b>=0?'+':''}${b.toFixed(1)}</b></div>
    <div class="plrc"><span>PERFECT <b>${P_.np}</b></span><span>GOOD <b>${P_.ng}</b></span><span>MISS <b>${P_.nm}</b></span><span>Max combo <b>${P_.maxc}</b></span></div>
    ${fc?'<div class="plrx">👑 Not a single note dropped (+0.3)</div>':''}
+   ${plAchNew(a0,o)}
    ${plOffHtml(P_)}
    <button class="btn gold" id="plGoOn">See how the audience reacts</button></div>`;
   plOffBind(r,P_);
@@ -8077,6 +8128,7 @@ function plDare(res){
   plName(box,name=>{const m=PLAY_META[res.id],df=PLAY_DIFF.find(d=>d.k===res.dk);
     const url=plBaseUrl()+'?vs='+plB64(JSON.stringify({p:res.id,d:res.dk,s:res.score,n:name,i:res.inst}));
     const txt=`A challenge from ${name}: ${m.w} by ${m.by}, ${res.score.toLocaleString()} pts (${df.n}). Can you beat it? ${url}`;
+    {const q=plLoad();q.sent=(q.sent||0)+1;plSave(q);}
     box.innerHTML=`<div class="plrx dare"><b>Your challenge is ready</b><textarea readonly id="plDareT">${plEsc(txt)}</textarea><button class="btn gold" id="plDareGo">Send / copy</button></div>`;
     box.querySelector('#plDareGo').onclick=e=>{try{if(navigator.share){navigator.share({text:txt}).catch(()=>{});return;}navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Copied';});}catch(_){const ta=box.querySelector('#plDareT');ta.select();}};
     box.scrollIntoView({block:'nearest'});});
@@ -8096,13 +8148,14 @@ function plVsOpen(q){
 }
 function plGhostEnd(st,fc){
   const P_=PLY,d=P_.duel,won=P_.score>d.score,df=PLAY_DIFF.find(x=>x.k===P_.dk),r=plRoot(),o=plLoad();
-  o.vs=o.vs||{w:0,l:0};o.vs[won?'w':'l']++;plSave(o);
+  const a0=plAchSet(o);o.vs=o.vs||{w:0,l:0};o.vs[won?'w':'l']++;plSave(o);
   r.innerHTML=`<div class="plwrap plres"><div class="plrt"><small>Challenge · ${P_.m.w} · ${df.n}</small><b>You <i>vs</i> ${plEsc(d.rv)}</b></div>
    <div class="plrs ${won?'':'lose'}">${won?'Victory':'Defeat'}</div>
    <div class="plrl">${won?`You beat ${plEsc(d.rv)}’s score. Send a challenge back`:`${(d.score-P_.score+1).toLocaleString()} points short. One more try will do it`}</div>
    <div class="plvsn"><span><small>You</small><b>${P_.score.toLocaleString()}</b></span><i>—</i><span><small>${plEsc(d.rv)}</small><b>${d.score.toLocaleString()}</b></span></div>
    <div class="plrc"><span>PERFECT <b>${P_.np}</b></span><span>GOOD <b>${P_.ng}</b></span><span>MISS <b>${P_.nm}</b></span><span>Max combo <b>${P_.maxc}</b></span></div>
    <div class="plrx">Challenges so far: ${o.vs.w} won, ${o.vs.l} lost</div>
+   ${plAchNew(a0,o)}
    ${plOffHtml(P_)}
    <button class="btn${won?'':' gold'}" id="plAgain">${won?'Play again':'Try again'}</button>
    <button class="btn dare${won?' gold':''}" id="plDare">⚔ ${won?'Send a challenge back with this score':'Send a challenge with your own score'}</button>
@@ -8125,8 +8178,8 @@ function plCard(res){
     x.fillStyle='#f0d58a';x.font='130px serif';x.fillText(plStars(res.st),540,640);
     x.fillStyle='#fff';x.font='bold 96px Georgia,serif';x.fillText(res.score.toLocaleString(),540,780);
     x.fillStyle='#f5e6c0';x.font='34px serif';x.fillText(`${df.n}${res.inst&&res.inst!=='auto'?' ·'+plInstName(res.inst):''}${res.fc?' · 👑':''}`,540,840);
-    x.font='bold 46px serif';x.fillStyle='#f0d58a';x.fillText(name,540,925);
-    x.font='26px sans-serif';x.fillStyle='rgba(245,230,192,.75)';x.fillText(plToday()+'  '+plBaseUrl().replace(/^https?:\/\//,''),540,985);
+    x.font='bold 46px serif';x.fillStyle='#f0d58a';x.fillText(name,540,915);x.font='26px serif';x.fillStyle='#f5e6c0';x.fillText(plRank(plLoad()),540,952);
+    x.font='26px sans-serif';x.fillStyle='rgba(245,230,192,.75)';x.fillText(plToday()+'  '+plBaseUrl().replace(/^https?:\/\//,''),540,996);
     const fname=`concerto-storm_${res.id}.png`;
     box.innerHTML=`<div class="plrx dare"><b>Performance card</b><img id="plCardI" alt=""><button class="btn gold" id="plCardGo">Share / save</button></div>`;
     box.querySelector('#plCardI').src=cv.toDataURL('image/png');
@@ -8135,7 +8188,7 @@ function plCard(res){
     box.scrollIntoView({block:'nearest'});});
 }
 function plDuelEnd(st,fc){
-  const P_=PLY,d=P_.duel,won=P_.score>P_.rs,o=plLoad(),w=o.duel[d.id]=o.duel[d.id]||{},first=won&&!w[P_.dk];
+  const P_=PLY,d=P_.duel,won=P_.score>P_.rs,o=plLoad(),a0=plAchSet(o),w=o.duel[d.id]=o.duel[d.id]||{},first=won&&!w[P_.dk];
   if(won)w[P_.dk]=true;plSave(o);
   const i=PLAY_DUELS.indexOf(d),next=won?PLAY_DUELS[i+1]:null,df=PLAY_DIFF.find(x=>x.k===P_.dk),all=won&&PLAY_DUELS.every(x=>(o.duel[x.id]||{})[P_.dk]),r=plRoot();
   r.innerHTML=`<div class="plwrap plres"><div class="plrt"><small>${d.y} · ${d.at} · ${df.n}</small><b>${d.me} <i>vs</i> ${d.rv}</b></div>
@@ -8144,7 +8197,8 @@ function plDuelEnd(st,fc){
    <div class="plvsn"><span><small>${d.me}</small><b>${P_.score.toLocaleString()}</b></span><i>—</i><span><small>${d.rv}</small><b>${P_.rs.toLocaleString()}</b></span></div>
    <div class="plrc"><span>PERFECT <b>${P_.np}</b></span><span>GOOD <b>${P_.ng}</b></span><span>MISS <b>${P_.nm}</b></span><span>Max combo <b>${P_.maxc}</b></span></div>
    ${fc?'<div class="plrx">👑 Not a single note dropped</div>':''}
-   ${all&&first?`<div class="plrx new">🏆 All five duels won (${df.n})</div>`:''}
+   ${all&&first?`<div class="plrx new">🏆 Every duel won (${df.n})</div>`:''}
+   ${plAchNew(a0,o)}
    <div class="plrx fact"><b>What history says</b>${d.fact}</div>
    ${next?`<button class="btn gold" id="plNext">Next duel: ${next.y}, ${next.me} vs ${next.rv}</button>`:''}
    <button class="btn${next?'':' gold'}" id="plAgain">${won?'Play again':'Try again'}</button><button class="btn" id="plBack">Back</button></div>`;

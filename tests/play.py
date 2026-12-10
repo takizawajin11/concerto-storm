@@ -38,7 +38,7 @@ async def main():
     # 歴史の競演：放置は負け、自動演奏は勝ち、勝つと次が開く
     await pg.evaluate("window.PLAY_AUTO=0;plOpen()");await pg.wait_for_timeout(200)
     print('duels',await pg.evaluate("document.querySelectorAll('#play [data-du]').length"))
-    bal=await pg.evaluate("""(()=>{const out={};for(const d of PLAY_DUELS)for(const df of PLAY_DIFF){const rp=[.55,.62,.7,.76,.82][PLAY_DUELS.indexOf(d)]+({e:0,n:.04,h:.08})[df.k];const need=[];
+    bal=await pg.evaluate("""(()=>{const out={};for(const d of PLAY_DUELS)for(const df of PLAY_DIFF){const rp=PLAY_RP[PLAY_DUELS.indexOf(d)]+({e:0,n:.04,h:.08})[df.k];const need=[];
       for(const acc of [.6,.7,.8,.9,.97]){let win=0;for(let k=0;k<200;k++){const ch=plChart(d.piece,df.gap,d.g);let s=0,c=0,fv=0,fe=false,rs=0,rc=0;const up=100/Math.max(6,ch.mine.length*.45);
         for(const n of ch.mine){const u=Math.random();if(u<acc){c++;fv=Math.min(100,fv+up);if(fv>=100)fe=true;s+=plPts('p',c,fe,n.x2);}else if(u<acc+(1-acc)*.6){c++;fv=Math.min(100,fv+up/2);if(fv>=100)fe=true;s+=plPts('g',c,fe,n.x2);}else{c=0;fv=Math.max(0,fv-12);fe=false;}
           const v=Math.random();if(v<rp){rc++;rs+=plPts('p',rc,false,n.x2);}else if(v<rp+(1-rp)*.6){rc++;rs+=plPts('g',rc,false,n.x2);}else rc=0;}

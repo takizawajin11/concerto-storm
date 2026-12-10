@@ -1,0 +1,60 @@
+6343	a theatre in Rome
+6344	the Trumpeter
+6345	A Contest of Breath
+6346	: “A singer’s breath, outlast a trumpet?”
+6347	At seventeen, the story goes, Farinelli vied on stage with a trumpeter in an opera by Porpora, each holding and ornamenting a note; he went on singing after his rival ran out of breath, and the house erupted.
+6352	Dresden, at the Russian ambassador’s
+6353	Hässler
+6354	From Organ to Keyboard
+6355	: “I am a pupil of old Bach’s pupil. On the pedals, no one beats me.”
+6356	On his travels, Mozart measured himself against the organ virtuoso Hässler, on the organ and then at the keyboard. In a letter, Mozart wrote tartly that Hässler had merely learned old Bach’s harmony by heart.
+6357	Vienna, at Baron Wetzlar’s
+6358	Wölfl
+6359	Trading Improvisations
+6360	: “My hands are large, you see. Now, give me your theme.”
+6361	A contest of improvisation with Wölfl, a pianist famous for his large hands. Each set the other themes, and critics of the day judged the two nearly equal.
+6380	First Piece
+6381	Play one piece
+6382	Repertoire
+6383	Play ten pieces
+6384	Complete Works
+6385	Play every piece
+6386	Star Collector
+6387	Collect 30 ★ in total
+6388	Hall of Stars
+6389	Collect 70 ★ in total
+6390	Earn ★5 on five pieces
+6391	Not a Note Dropped
+6392	Play one piece on Virtuoso without a miss
+6393	Fingers of Iron
+6394	Play five pieces on Virtuoso without a miss
+6395	Daily Practice
+6396	Play the piece of the day three days running
+6397	Discipline
+6398	Play the piece of the day seven days running
+6399	Duellist
+6400	Win one Duel of History
+6401	Rewriting History
+6402	Win every Duel of History
+6403	Grand Master
+6404	Win every Duel of History on Virtuoso
+6405	Win one challenge
+6406	Win five challenges
+6407	Gauntlet Thrown
+6408	Create and send a challenge
+6409	On Stage
+6410	Play a concert yourself in the main game
+6411	Earn ★5 playing a concert yourself in the main game
+6412	Apprentice
+6413	Musician
+6414	Principal
+6415	Virtuoso
+6416	Maestro
+6417	<div class="plrx ach">🎖 Medal: ⟦0⟧<small>⟦1⟧</small></div>
+6418	<div class="plrx ach rank">New title: <b>⟦0⟧</b></div>
+6427	<div class="plwrap">\n   <div class="plhead"><div><b>🎹 Play the Classics</b><small>Tap the moment a note meets the line. The melody sounds under your fingers</small></div><button class="btn" id="plX">✕ Back</button></div>\n   <div class="pltot"><span>★ ⟦0⟧<small> / ⟦1⟧</small></span><span>🔥 ⟦2⟧-day streak</span></div>\n   <details class="plach"><summary>Title: <b>⟦3⟧</b><small>Medals ⟦4⟧ / ⟦5⟧</small></summary>⟦6⟧</details>\n   ⟦7⟧\n   <button class="pldaily⟦8⟧" data-pl="⟦9⟧" data-daily="1"><span>Piece of the day⟦10⟧</span><b>⟦11⟧</b><small>⟦12⟧　Play it once a day to extend your streak. Playable even if the piece is still locked</small></button>\n   <div class="plsec">⚔ Duels of History<small>Real contests between real musicians. Play the same piece and fight for the audience</small></div>\n   <div class="pllist">⟦13⟧</div>\n   <div class="plsec">♪ Play solo</div>\n   <div class="pldiff">⟦14⟧</div>\n   <div class="plinst"><span>Your instrument</span>⟦15⟧</div>\n   <div class="pldnote">Difficulty also applies to duels. ⟦16⟧</div>\n   <div class="pllist">⟦17⟧</div>\n   ⟦18⟧\n   <div class="plfoot">Earn ★4 or more and the piece becomes one you have mastered: it is received a little better at concerts in the main game.</div></div>
+6449	<div class="plwrap plres"><div class="plrt"><small>⟦0⟧ · ⟦1⟧</small><b>⟦2⟧</b></div>\n   <div class="plrs" id="plRS">⟦3⟧</div><div class="plrl">⟦4⟧</div>\n   <div class="plrn"><b>⟦5⟧</b> pts⟦6⟧</div>\n   <div class="plrc"><span>PERFECT <b>⟦7⟧</b></span><span>GOOD <b>⟦8⟧</b></span><span>MISS <b>⟦9⟧</b></span><span>Max combo <b>⟦10⟧</b></span></div>\n   ⟦11⟧\n   ⟦12⟧\n   ⟦13⟧\n   ⟦14⟧\n   ⟦15⟧\n   ⟦16⟧\n   <button class="btn gold" id="plAgain">Play again</button>\n   ⟦17⟧\n   <button class="btn dare" id="plDare">⚔ Send a challenge with this score<small>Whoever opens the link plays the same piece against your score</small></button>\n   <button class="btn" id="plCard">🖼 Make a performance card</button>\n   <button class="btn" id="plBack">Choose a piece</button><button class="btn" id="plShare">Share the result</button><div id="plDareBox"></div></div>
+6461	<div class="plwrap plres"><div class="plrt"><small>The concert · ⟦0⟧</small><b>⟦1⟧</b></div>\n   <div class="plrs">⟦2⟧</div><div class="plrl">⟦3⟧</div>\n   <div class="plrn">Tonight’s reception <b>⟦4⟧⟦5⟧</b></div>\n   <div class="plrc"><span>PERFECT <b>⟦6⟧</b></span><span>GOOD <b>⟦7⟧</b></span><span>MISS <b>⟦8⟧</b></span><span>Max combo <b>⟦9⟧</b></span></div>\n   ⟦10⟧\n   ⟦11⟧\n   ⟦12⟧\n   <button class="btn gold" id="plGoOn">See how the audience reacts</button></div>
+6470	<div class="plwrap plres"><div class="plrt"><small>Challenge · ⟦0⟧ · ⟦1⟧</small><b>You <i>vs</i> ⟦2⟧</b></div>\n   <div class="plrs ⟦3⟧">⟦4⟧</div>\n   <div class="plrl">⟦5⟧</div>\n   <div class="plvsn"><span><small>You</small><b>⟦6⟧</b></span><i>—</i><span><small>⟦7⟧</small><b>⟦8⟧</b></span></div>\n   <div class="plrc"><span>PERFECT <b>⟦9⟧</b></span><span>GOOD <b>⟦10⟧</b></span><span>MISS <b>⟦11⟧</b></span><span>Max combo <b>⟦12⟧</b></span></div>\n   <div class="plrx">Challenges so far: ⟦13⟧ won, ⟦14⟧ lost</div>\n   ⟦15⟧\n   ⟦16⟧\n   <button class="btn⟦17⟧" id="plAgain">⟦18⟧</button>\n   <button class="btn dare⟦19⟧" id="plDare">⚔ ⟦20⟧</button>\n   <button class="btn" id="plCard">🖼 Make a performance card</button>\n   <button class="btn" id="plBack">Try other pieces</button><div id="plDareBox"></div></div>
+6481	<div class="plwrap plres"><div class="plrt"><small>⟦0⟧ · ⟦1⟧ · ⟦2⟧</small><b>⟦3⟧ <i>vs</i> ⟦4⟧</b></div>\n   <div class="plrs ⟦5⟧">⟦6⟧</div>\n   <div class="plrl">⟦7⟧</div>\n   <div class="plvsn"><span><small>⟦8⟧</small><b>⟦9⟧</b></span><i>—</i><span><small>⟦10⟧</small><b>⟦11⟧</b></span></div>\n   <div class="plrc"><span>PERFECT <b>⟦12⟧</b></span><span>GOOD <b>⟦13⟧</b></span><span>MISS <b>⟦14⟧</b></span><span>Max combo <b>⟦15⟧</b></span></div>\n   ⟦16⟧\n   ⟦17⟧\n   ⟦18⟧\n   <div class="plrx fact"><b>What history says</b>⟦19⟧</div>\n   ⟦20⟧\n   <button class="btn⟦21⟧" id="plAgain">⟦22⟧</button><button class="btn" id="plBack">Back</button></div>
+6485	<div class="plrx new">🏆 Every duel won (⟦0⟧)</div>

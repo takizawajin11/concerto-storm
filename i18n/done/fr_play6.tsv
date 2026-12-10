@@ -1,0 +1,60 @@
+6343	un théâtre de Rome
+6344	le Trompettiste
+6345	Le duel de souffle
+6346	 : « Le souffle d’un chanteur, tenir plus longtemps qu’une trompette ? »
+6347	À dix-sept ans, raconte-t-on, Farinelli rivalisa en scène avec un trompettiste dans un opéra de Porpora, chacun tenant et ornant une note ; il chanta encore quand son rival fut à bout de souffle, et la salle éclata.
+6352	Dresde, chez l’ambassadeur de Russie
+6353	Hässler
+6354	De l’orgue au clavier
+6355	 : « Je suis l’élève d’un élève du vieux Bach. Au pédalier, nul ne me bat. »
+6356	En voyage, Mozart se mesura au virtuose de l’orgue Hässler, à l’orgue puis au clavier. Dans une lettre, Mozart écrit sèchement que Hässler n’a fait qu’apprendre par cœur l’harmonie du vieux Bach.
+6357	Vienne, chez le baron Wetzlar
+6358	Wölfl
+6359	L’échange d’improvisations
+6360	 : « J’ai de grandes mains, voyez-vous. Allons, donnez-moi votre thème. »
+6361	Une joute d’improvisation avec Wölfl, pianiste célèbre pour ses grandes mains. Chacun proposa des thèmes à l’autre, et la critique du temps les jugea presque égaux.
+6380	Première pièce
+6381	Jouer une pièce
+6382	Répertoire
+6383	Jouer dix pièces
+6384	Intégrale
+6385	Jouer toutes les pièces
+6386	Collectionneur d’étoiles
+6387	Réunir 30 ★ au total
+6388	Panthéon des étoiles
+6389	Réunir 70 ★ au total
+6390	Obtenir ★5 sur cinq pièces
+6391	Sans une fausse note
+6392	Jouer une pièce en Virtuose sans erreur
+6393	Doigts d’acier
+6394	Jouer cinq pièces en Virtuose sans erreur
+6395	Travail quotidien
+6396	Jouer la pièce du jour trois jours de suite
+6397	Discipline
+6398	Jouer la pièce du jour sept jours de suite
+6399	Duelliste
+6400	Gagner un Duel de l’histoire
+6401	Réécrire l’histoire
+6402	Gagner tous les Duels de l’histoire
+6403	Grand maître
+6404	Gagner tous les Duels de l’histoire en Virtuose
+6405	Gagner un défi
+6406	Gagner cinq défis
+6407	Le gant est jeté
+6408	Créer et envoyer un défi
+6409	En scène
+6410	Jouer vous-même un concert du jeu principal
+6411	Obtenir ★5 en jouant vous-même un concert du jeu principal
+6412	Apprenti
+6413	Musicien
+6414	Soliste
+6415	Virtuose
+6416	Maestro
+6417	<div class="plrx ach">🎖 Médaille : ⟦0⟧<small>⟦1⟧</small></div>
+6418	<div class="plrx ach rank">Nouveau titre : <b>⟦0⟧</b></div>
+6427	<div class="plwrap">\n   <div class="plhead"><div><b>🎹 Jouer les classiques</b><small>Frappez à l’instant où la note touche la ligne. La mélodie naît sous vos doigts</small></div><button class="btn" id="plX">✕ Retour</button></div>\n   <div class="pltot"><span>★ ⟦0⟧<small> / ⟦1⟧</small></span><span>🔥 Série : ⟦2⟧ j</span></div>\n   <details class="plach"><summary>Titre : <b>⟦3⟧</b><small>Médailles ⟦4⟧ / ⟦5⟧</small></summary>⟦6⟧</details>\n   ⟦7⟧\n   <button class="pldaily⟦8⟧" data-pl="⟦9⟧" data-daily="1"><span>Pièce du jour⟦10⟧</span><b>⟦11⟧</b><small>⟦12⟧　Jouez-la une fois par jour pour prolonger votre série. Jouable même si la pièce est verrouillée</small></button>\n   <div class="plsec">⚔ Duels de l’histoire<small>De vraies joutes entre vrais musiciens. Jouez la même pièce et disputez-vous le public</small></div>\n   <div class="pllist">⟦13⟧</div>\n   <div class="plsec">♪ Jouer en solo</div>\n   <div class="pldiff">⟦14⟧</div>\n   <div class="plinst"><span>Votre instrument</span>⟦15⟧</div>\n   <div class="pldnote">La difficulté vaut aussi pour les duels. ⟦16⟧</div>\n   <div class="pllist">⟦17⟧</div>\n   ⟦18⟧\n   <div class="plfoot">Obtenez ★4 ou plus et la pièce devient maîtrisée : elle est un peu mieux reçue aux concerts du jeu principal.</div></div>
+6449	<div class="plwrap plres"><div class="plrt"><small>⟦0⟧ · ⟦1⟧</small><b>⟦2⟧</b></div>\n   <div class="plrs" id="plRS">⟦3⟧</div><div class="plrl">⟦4⟧</div>\n   <div class="plrn"><b>⟦5⟧</b> pts⟦6⟧</div>\n   <div class="plrc"><span>PERFECT <b>⟦7⟧</b></span><span>GOOD <b>⟦8⟧</b></span><span>MISS <b>⟦9⟧</b></span><span>Combo max <b>⟦10⟧</b></span></div>\n   ⟦11⟧\n   ⟦12⟧\n   ⟦13⟧\n   ⟦14⟧\n   ⟦15⟧\n   ⟦16⟧\n   <button class="btn gold" id="plAgain">Rejouer</button>\n   ⟦17⟧\n   <button class="btn dare" id="plDare">⚔ Lancer un défi avec ce score<small>Qui ouvre le lien joue la même pièce contre votre score</small></button>\n   <button class="btn" id="plCard">🖼 Créer une carte de performance</button>\n   <button class="btn" id="plBack">Choisir une pièce</button><button class="btn" id="plShare">Partager le résultat</button><div id="plDareBox"></div></div>
+6461	<div class="plwrap plres"><div class="plrt"><small>Le concert · ⟦0⟧</small><b>⟦1⟧</b></div>\n   <div class="plrs">⟦2⟧</div><div class="plrl">⟦3⟧</div>\n   <div class="plrn">Accueil de ce soir <b>⟦4⟧⟦5⟧</b></div>\n   <div class="plrc"><span>PERFECT <b>⟦6⟧</b></span><span>GOOD <b>⟦7⟧</b></span><span>MISS <b>⟦8⟧</b></span><span>Combo max <b>⟦9⟧</b></span></div>\n   ⟦10⟧\n   ⟦11⟧\n   ⟦12⟧\n   <button class="btn gold" id="plGoOn">Voir la réaction du public</button></div>
+6470	<div class="plwrap plres"><div class="plrt"><small>Défi · ⟦0⟧ · ⟦1⟧</small><b>Vous <i>contre</i> ⟦2⟧</b></div>\n   <div class="plrs ⟦3⟧">⟦4⟧</div>\n   <div class="plrl">⟦5⟧</div>\n   <div class="plvsn"><span><small>Vous</small><b>⟦6⟧</b></span><i>—</i><span><small>⟦7⟧</small><b>⟦8⟧</b></span></div>\n   <div class="plrc"><span>PERFECT <b>⟦9⟧</b></span><span>GOOD <b>⟦10⟧</b></span><span>MISS <b>⟦11⟧</b></span><span>Combo max <b>⟦12⟧</b></span></div>\n   <div class="plrx">Défis à ce jour : ⟦13⟧ gagnés, ⟦14⟧ perdus</div>\n   ⟦15⟧\n   ⟦16⟧\n   <button class="btn⟦17⟧" id="plAgain">⟦18⟧</button>\n   <button class="btn dare⟦19⟧" id="plDare">⚔ ⟦20⟧</button>\n   <button class="btn" id="plCard">🖼 Créer une carte de performance</button>\n   <button class="btn" id="plBack">Essayer d’autres pièces</button><div id="plDareBox"></div></div>
+6481	<div class="plwrap plres"><div class="plrt"><small>⟦0⟧ · ⟦1⟧ · ⟦2⟧</small><b>⟦3⟧ <i>contre</i> ⟦4⟧</b></div>\n   <div class="plrs ⟦5⟧">⟦6⟧</div>\n   <div class="plrl">⟦7⟧</div>\n   <div class="plvsn"><span><small>⟦8⟧</small><b>⟦9⟧</b></span><i>—</i><span><small>⟦10⟧</small><b>⟦11⟧</b></span></div>\n   <div class="plrc"><span>PERFECT <b>⟦12⟧</b></span><span>GOOD <b>⟦13⟧</b></span><span>MISS <b>⟦14⟧</b></span><span>Combo max <b>⟦15⟧</b></span></div>\n   ⟦16⟧\n   ⟦17⟧\n   ⟦18⟧\n   <div class="plrx fact"><b>Ce que dit l’histoire</b>⟦19⟧</div>\n   ⟦20⟧\n   <button class="btn⟦21⟧" id="plAgain">⟦22⟧</button><button class="btn" id="plBack">Retour</button></div>
+6485	<div class="plrx new">🏆 Tous les duels remportés (⟦0⟧)</div>

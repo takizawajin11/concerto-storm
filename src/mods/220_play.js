@@ -42,9 +42,18 @@ const PLAY_DUELS=[
   {id:'d1717',y:1717,at:'ドレスデン',me:'バッハ',rv:'マルシャン',piece:'bwv147',tim:'piano',g:'flee',gn:'夜明けの馬車',
    say:'「フランス王の宮廷を知らぬ者に、何が弾けるかね」',
    fact:'フランスの名手マルシャンとの弾き比べ。約束の朝、マルシャンは早朝の馬車で町を去っていたと伝えられる。バッハはひとりで弾いた。'},
+  {id:'d1722',y:1722,at:'ローマの劇場',me:'ファリネッリ',rv:'トランペット吹き',piece:'seasons',tim:'voice',g:'dense',gn:'息くらべ',
+   say:'「歌手の息が、ラッパに勝てるものか」',
+   fact:'17歳のファリネッリは、ポルポラのオペラの舞台でトランペット奏者と音の長さと装飾を競い、相手が息切れしたあとも歌い続けて喝采を浴びた、と伝えられる。'},
   {id:'d1781',y:1781,at:'ウィーン宮廷',me:'モーツァルト',rv:'クレメンティ',piece:'k331',tim:'piano',g:'late',gn:'皇帝が置いた初見の譜面',
    say:'「指は嘘をつかない。三度の重音をご覧にいれよう」',
    fact:'1781年のクリスマス・イヴ、皇帝ヨーゼフ2世の前での競演。勝敗はつかなかったとされる。モーツァルトは手紙で、クレメンティを「ただの機械」と書いた。'},
+  {id:'d1789',y:1789,at:'ドレスデン、ロシア大使邸',me:'モーツァルト',rv:'ヘスラー',piece:'sym40',tim:'piano',g:'fast',gn:'オルガンから鍵盤へ',
+   say:'「私は老バッハの孫弟子だ。足鍵盤なら誰にも負けぬ」',
+   fact:'旅の途中のモーツァルトは、オルガンの名手ヘスラーとオルガンとクラヴィーアで腕を比べた。モーツァルトは手紙で、ヘスラーは老バッハの和声を覚えただけだ、と辛口に書いている。'},
+  {id:'d1799',y:1799,at:'ウィーン、ヴェツラー男爵邸',me:'ベートーヴェン',rv:'ヴェルフル',piece:'elise',tim:'piano',g:'late',gn:'即興の応酬',
+   say:'「私の手は大きいのでね。さあ、君の主題をどうぞ」',
+   fact:'大きな手で知られたピアニスト、ヴェルフルとの即興くらべ。互いに主題を出し合って弾き、当時の評は二人をほぼ互角と見た。'},
   {id:'d1800',y:1800,at:'ウィーン、フリース伯爵邸',me:'ベートーヴェン',rv:'シュタイベルト',piece:'b5',tim:'piano',g:'flip',gn:'逆さに置いた譜面',
    say:'「私の五重奏のあとで、まだ弾く気かね」',
    fact:'ベートーヴェンはシュタイベルトの曲のチェロの譜面を逆さに置き、その音型で即興したと伝えられる。シュタイベルトは途中で部屋を出て、二度とウィーンに戻らなかったという。'},
@@ -55,6 +64,7 @@ const PLAY_DUELS=[
    say:'「手は二本で足りると、誰が決めたのです」',
    fact:'パリを二分した人気者どうしの競演。判定は「タールベルクは世界一のピアニスト、リストは唯一のピアニスト」だったと伝えられる。'}];
 const PLAY_GTXT={flee:'ここまで勝っていれば、相手は逃げ出す',late:'音符が線の近くまで見えない',flip:'列が左右逆になる',fast:'音符が速く落ちてくる',dense:'旋律の音をすべて自分で弾く'};
+const PLAY_RP=[.55,.58,.62,.66,.7,.73,.78,.82];
 const plPts=(kind,combo,fever,x2)=>Math.round((kind==='p'?100:60)*(1+Math.min(combo,50)/50)*(fever?2:1)*(x2?2:1));
 let PLY=null;
 function plLoad(){try{const o=JSON.parse(localStorage.getItem(PLAY_KEY)||'{}');o.best=o.best||{};o.daily=o.daily||{};o.duel=o.duel||{};return o;}catch(e){return{best:{},daily:{},duel:{}};}}
@@ -66,6 +76,33 @@ const plNeed=i=>i<3?0:(i-2)*3;
 function plToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function plDailyId(day){let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%100003;const ids=plIds();return ids[h%ids.length];}
 function plYesterday(){const d=new Date(Date.now()-864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+const plPlayed=o=>plIds().filter(id=>o.best[id]&&Object.keys(o.best[id]).length).length;
+const plFcH=o=>plIds().filter(id=>((o.best[id]||{}).h||{}).fc).length;
+const plDuelWon=(o,k)=>PLAY_DUELS.filter(d=>{const w=o.duel[d.id]||{};return k?w[k]:(w.e||w.n||w.h);}).length;
+const PLAY_ACH=[
+  {k:'first',n:'はじめの一曲',d:'1曲弾く',f:o=>[plPlayed(o),1]},
+  {k:'rep10',n:'レパートリー',d:'10曲弾く',f:o=>[plPlayed(o),10]},
+  {k:'repall',n:'全曲制覇',d:'すべての曲を弾く',f:o=>[plPlayed(o),plIds().length]},
+  {k:'st30',n:'★の収集家',d:'★を合計30集める',f:o=>[plTotal(o),30]},
+  {k:'st70',n:'★の殿堂',d:'★を合計70集める',f:o=>[plTotal(o),70]},
+  {k:'five5',n:'完璧主義',d:'5曲で★5を取る',f:o=>[plIds().filter(id=>plBest(o,id)>=5).length,5]},
+  {k:'fc1',n:'一音も落とさず',d:'「名人」で1曲をノーミスで弾く',f:o=>[plFcH(o),1]},
+  {k:'fc5',n:'鉄の指',d:'「名人」で5曲をノーミスで弾く',f:o=>[plFcH(o),5]},
+  {k:'day3',n:'日課',d:'今日の一曲を3日つづける',f:o=>[o.daily.max||o.daily.streak||0,3]},
+  {k:'day7',n:'修練',d:'今日の一曲を7日つづける',f:o=>[o.daily.max||o.daily.streak||0,7]},
+  {k:'duel1',n:'決闘者',d:'歴史の競演に1勝する',f:o=>[plDuelWon(o),1]},
+  {k:'duelall',n:'歴史を塗りかえる',d:'歴史の競演すべてに勝つ',f:o=>[plDuelWon(o),PLAY_DUELS.length]},
+  {k:'duelh',n:'名人位',d:'歴史の競演すべてに「名人」で勝つ',f:o=>[plDuelWon(o,'h'),PLAY_DUELS.length]},
+  {k:'vs1',n:'受けて立つ',d:'挑戦状に1勝する',f:o=>[(o.vs||{}).w||0,1]},
+  {k:'vs5',n:'好敵手',d:'挑戦状に5勝する',f:o=>[(o.vs||{}).w||0,5]},
+  {k:'sent',n:'果たし状',d:'挑戦状を作って送る',f:o=>[o.sent||0,1]},
+  {k:'con1',n:'舞台の人',d:'本編の演奏会を自分で弾く',f:o=>[(o.con||{}).n||0,1]},
+  {k:'con5',n:'喝采',d:'本編の演奏会を自分で弾いて★5',f:o=>[(o.con||{}).best>=5?1:0,1]}];
+const PLAY_RANK=[[0,'見習い'],[2,'楽士'],[5,'首席奏者'],[9,'名手'],[13,'巨匠'],[17,'楽聖']];
+const plAchSet=o=>PLAY_ACH.filter(a=>{const [c,g]=a.f(o);return c>=g;}).map(a=>a.k);
+const plRank=o=>{const n=plAchSet(o).length;let r=PLAY_RANK[0][1];for(const [m,t] of PLAY_RANK)if(n>=m)r=t;return r;};
+function plAchNew(a0,o){const r0=PLAY_RANK.filter(x=>a0.length>=x[0]).pop()[1],a1=plAchSet(o),nw=PLAY_ACH.filter(a=>a1.includes(a.k)&&!a0.includes(a.k)),r1=plRank(o);
+  return nw.map(a=>`<div class="plrx ach">🎖 勲章「${a.n}」<small>${a.d}</small></div>`).join('')+(r1!==r0?`<div class="plrx ach rank">称号が上がった：<b>${r1}</b></div>`:'');}
 const plStars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 /* 譜面 → 時刻つきの音符の列 */
 function plChart(id,gap,g){
@@ -88,7 +125,7 @@ function plClose(){plStop();const r=document.getElementById('play');if(r)r.remov
 function plOpen(){try{ac();}catch(e){}plList();}
 function plList(){
   plStop();const r=plRoot(),o=plLoad(),tot=plTotal(o),ids=plIds(),day=plToday(),did=plDailyId(day),dk=o.diff||'e';
-  const dDone=o.daily.last===day,streak=(o.daily.last===day||o.daily.last===plYesterday())?(o.daily.streak||0):0;
+  const ach=plAchSet(o),dDone=o.daily.last===day,streak=(o.daily.last===day||o.daily.last===plYesterday())?(o.daily.streak||0):0;
   const row=(id,i)=>{const m=PLAY_META[id],need=plNeed(i),open=tot>=need,b=(o.best[id]||{})[dk];
     if(!open)return`<div class="plrow lock"><div class="pln"><b>🔒 ？？？</b><small>${m.by}</small></div><div class="pls">あと★${need-tot}</div></div>`;
     return`<button class="plrow" data-pl="${id}"><div class="pln"><b>${m.w}</b><small>${m.by}・${Math.round(plChart(id,9).len)}秒</small></div><div class="pls">${b?`<span class="st">${plStars(b.st)}</span><small>${b.s.toLocaleString()}点${b.fc?' 👑':''}</small>`:'<small>まだ弾いていない</small>'}</div></button>`;};
@@ -100,6 +137,7 @@ function plList(){
   r.innerHTML=`<div class="plwrap">
    <div class="plhead"><div><b>🎹 名曲を弾く</b><small>音符が線に重なった瞬間に叩く。旋律はあなたの指で鳴る</small></div><button class="btn" id="plX">✕ 戻る</button></div>
    <div class="pltot"><span>★ ${tot}<small> / ${ids.length*5}</small></span><span>🔥 連続 ${streak} 日</span></div>
+   <details class="plach"><summary>称号：<b>${plRank(o)}</b><small>勲章 ${ach.length} / ${PLAY_ACH.length}</small></summary>${PLAY_ACH.map(a=>{const [c,g]=a.f(o),ok=c>=g;return`<div class="${ok?'ok':''}"><span>${ok?'🎖':'・'} ${a.n}</span><small>${a.d}${ok?'':`（${Math.min(c,g)}/${g}）`}</small></div>`;}).join('')}</details>
    ${soundOn?'':'<button class="btn gold" id="plSnd">♪ 音がOFFです。ここを押して音を出す</button>'}
    <button class="pldaily${dDone?' done':''}" data-pl="${did}" data-daily="1"><span>今日の一曲${dDone?'（済）':''}</span><b>${dm.w}</b><small>${dm.by}　1日1回弾くと「連続日数」が伸びる。鍵のかかった曲でも弾ける</small></button>
    <div class="plsec">⚔ 歴史の競演<small>史実の弾き比べ。同じ曲を弾いて、客席を奪い合う</small></div>
@@ -141,7 +179,7 @@ function plStart(id,dk,daily,duel,con){
    <div class="plfev"><i id="plFev"></i><span>客席の熱</span></div>${duel?`<div class="pldu"><span>${duel.me}</span><div><i id="plDu"></i></div><span>${duel.rv}</span></div>`:''}<canvas id="plCv"></canvas></div>`;
   const cv=r.querySelector('#plCv'),lead=2.4,now0=performance.now()/1000;
   PLY={id,dk,daily,ch,m,cv,cx:cv.getContext('2d'),t0:now0+lead,score:0,combo:0,maxc:0,np:0,ng:0,nm:0,fev:0,fever:false,fx:[],flash:[0,0,0,0],over:false,tim:(duel&&duel.tim)||(LIVE[id].tim&&LIVE[id].tim.mel)||m.tim,bus:null,a0:0,duel:duel||null,con:con||null,dts:[],off:(plLoad().off||0)/1000,rs:0,rc:0,fled:false,gst:0,
-    rp:duel?[.55,.62,.7,.76,.82][PLAY_DUELS.indexOf(duel)]+({e:0,n:.04,h:.08})[dk]:0};
+    rp:duel?(PLAY_RP[PLAY_DUELS.indexOf(duel)]||.6)+({e:0,n:.04,h:.08})[dk]:0};
   const myInst=plLoad().inst||'auto';PLY.inst='auto';
   if(!con&&!(duel&&!duel.ghost)&&myInst!=='auto'){PLY.inst=myInst;PLY.tim=myInst;if(myInst==='cello'){const av=ch.mel.reduce((a,n)=>a+n.m[0],0)/Math.max(1,ch.mel.length);if(av>62)for(const n of ch.mel)n.m=n.m.map(x=>x-12);}}
   const c=ac();
@@ -244,10 +282,10 @@ function plEnd(){
   if(P_.con){plConEnd(st,fc);return;}
   if(P_.duel&&P_.duel.ghost){plGhostEnd(st,fc);return;}
   if(P_.duel){plDuelEnd(st,fc);return;}
-  const o=plLoad(),tot0=plTotal(o),b=o.best[P_.id]=o.best[P_.id]||{},old=b[P_.dk],rec=!old||P_.score>old.s;
+  const o=plLoad(),a0=plAchSet(o),tot0=plTotal(o),b=o.best[P_.id]=o.best[P_.id]||{},old=b[P_.dk],rec=!old||P_.score>old.s;
   b[P_.dk]={s:Math.max(P_.score,old?old.s:0),st:Math.max(st,old?old.st:0),fc:fc||(old&&old.fc)||false};
   let streakUp=0;
-  if(P_.daily){const day=plToday();if(o.daily.last!==day){o.daily.streak=(o.daily.last===plYesterday()?(o.daily.streak||0):0)+1;o.daily.last=day;streakUp=o.daily.streak;}}
+  if(P_.daily){const day=plToday();if(o.daily.last!==day){o.daily.streak=(o.daily.last===plYesterday()?(o.daily.streak||0):0)+1;o.daily.last=day;streakUp=o.daily.streak;o.daily.max=Math.max(o.daily.max||0,o.daily.streak);}}
   plSave(o);const tot=plTotal(o),ids=plIds(),opened=ids.filter((id,i)=>plNeed(i)>tot0&&plNeed(i)<=tot);
   const idx=ids.indexOf(P_.id),next=ids.find((id,i)=>i>idx&&plNeed(i)<=tot);
   const r=plRoot(),df=PLAY_DIFF.find(d=>d.k===P_.dk);
@@ -259,6 +297,7 @@ function plEnd(){
    ${st>=4&&(!old||old.st<4)?'<div class="plrx">🎹 「弾き込んだ曲」になった。本編の演奏会でこの曲の評判が上がる</div>':''}
    ${streakUp?`<div class="plrx">🔥 今日の一曲：連続 ${streakUp} 日</div>`:''}
    ${opened.map(id=>`<div class="plrx new">🔓 新しい曲：${PLAY_META[id].w}</div>`).join('')}
+   ${plAchNew(a0,o)}
    ${plOffHtml(P_)}
    <button class="btn gold" id="plAgain">もう一度弾く</button>
    ${next?`<button class="btn" id="plNext">次の曲：${PLAY_META[next].w}</button>`:''}
@@ -286,11 +325,13 @@ const PLAY_CONB={e:[-1,0,.3,.7,1.2],n:[-1,0,.4,1,1.7],h:[-1,0,.5,1.2,2]};
 let PLAY_CB=null;
 function plConEnd(st,fc){
   const P_=PLY,c=P_.con,b=PLAY_CONB[P_.dk][st-1]+(fc?.3:0),r=plRoot(),df=PLAY_DIFF.find(x=>x.k===P_.dk);
+  const o=plLoad(),a0=plAchSet(o);o.con=o.con||{n:0,best:0};o.con.n++;o.con.best=Math.max(o.con.best,st);plSave(o);
   r.innerHTML=`<div class="plwrap plres"><div class="plrt"><small>本番・${df.n}</small><b>${c.p.t}</b></div>
    <div class="plrs">${plStars(st)}</div><div class="plrl">${PLAY_LINES[st]}</div>
    <div class="plrn">今夜の評判 <b>${b>=0?'+':''}${b.toFixed(1)}</b></div>
    <div class="plrc"><span>PERFECT <b>${P_.np}</b></span><span>GOOD <b>${P_.ng}</b></span><span>MISS <b>${P_.nm}</b></span><span>最大コンボ <b>${P_.maxc}</b></span></div>
    ${fc?'<div class="plrx">👑 一音も落とさなかった（+0.3）</div>':''}
+   ${plAchNew(a0,o)}
    ${plOffHtml(P_)}
    <button class="btn gold" id="plGoOn">客席の反応を見る</button></div>`;
   plOffBind(r,P_);
@@ -311,6 +352,7 @@ function plDare(res){
   plName(box,name=>{const m=PLAY_META[res.id],df=PLAY_DIFF.find(d=>d.k===res.dk);
     const url=plBaseUrl()+'?vs='+plB64(JSON.stringify({p:res.id,d:res.dk,s:res.score,n:name,i:res.inst}));
     const txt=`${name}からの挑戦状：${m.by}「${m.w}」${res.score.toLocaleString()}点（${df.n}）。この点を超えられますか？ ${url}`;
+    {const q=plLoad();q.sent=(q.sent||0)+1;plSave(q);}
     box.innerHTML=`<div class="plrx dare"><b>挑戦状ができた</b><textarea readonly id="plDareT">${plEsc(txt)}</textarea><button class="btn gold" id="plDareGo">送る・コピーする</button></div>`;
     box.querySelector('#plDareGo').onclick=e=>{try{if(navigator.share){navigator.share({text:txt}).catch(()=>{});return;}navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='コピーしました';});}catch(_){const ta=box.querySelector('#plDareT');ta.select();}};
     box.scrollIntoView({block:'nearest'});});
@@ -330,13 +372,14 @@ function plVsOpen(q){
 }
 function plGhostEnd(st,fc){
   const P_=PLY,d=P_.duel,won=P_.score>d.score,df=PLAY_DIFF.find(x=>x.k===P_.dk),r=plRoot(),o=plLoad();
-  o.vs=o.vs||{w:0,l:0};o.vs[won?'w':'l']++;plSave(o);
+  const a0=plAchSet(o);o.vs=o.vs||{w:0,l:0};o.vs[won?'w':'l']++;plSave(o);
   r.innerHTML=`<div class="plwrap plres"><div class="plrt"><small>挑戦状・${P_.m.w}・${df.n}</small><b>あなた <i>対</i> ${plEsc(d.rv)}</b></div>
    <div class="plrs ${won?'':'lose'}">${won?'勝ち':'負け'}</div>
    <div class="plrl">${won?`${plEsc(d.rv)}の点を超えた。挑戦状を送り返そう`:`あと ${(d.score-P_.score+1).toLocaleString()} 点。もう一度やれば届く`}</div>
    <div class="plvsn"><span><small>あなた</small><b>${P_.score.toLocaleString()}</b></span><i>—</i><span><small>${plEsc(d.rv)}</small><b>${d.score.toLocaleString()}</b></span></div>
    <div class="plrc"><span>PERFECT <b>${P_.np}</b></span><span>GOOD <b>${P_.ng}</b></span><span>MISS <b>${P_.nm}</b></span><span>最大コンボ <b>${P_.maxc}</b></span></div>
    <div class="plrx">挑戦状の通算：${o.vs.w} 勝 ${o.vs.l} 敗</div>
+   ${plAchNew(a0,o)}
    ${plOffHtml(P_)}
    <button class="btn${won?'':' gold'}" id="plAgain">${won?'もう一度弾く':'もう一度挑む'}</button>
    <button class="btn dare${won?' gold':''}" id="plDare">⚔ ${won?'この点で挑戦状を送り返す':'自分の点で挑戦状を送る'}</button>
@@ -359,8 +402,8 @@ function plCard(res){
     x.fillStyle='#f0d58a';x.font='130px serif';x.fillText(plStars(res.st),540,640);
     x.fillStyle='#fff';x.font='bold 96px Georgia,serif';x.fillText(res.score.toLocaleString(),540,780);
     x.fillStyle='#f5e6c0';x.font='34px serif';x.fillText(`${df.n}${res.inst&&res.inst!=='auto'?'・'+plInstName(res.inst):''}${res.fc?'・👑':''}`,540,840);
-    x.font='bold 46px serif';x.fillStyle='#f0d58a';x.fillText(name,540,925);
-    x.font='26px sans-serif';x.fillStyle='rgba(245,230,192,.75)';x.fillText(plToday()+'　'+plBaseUrl().replace(/^https?:\/\//,''),540,985);
+    x.font='bold 46px serif';x.fillStyle='#f0d58a';x.fillText(name,540,915);x.font='26px serif';x.fillStyle='#f5e6c0';x.fillText(plRank(plLoad()),540,952);
+    x.font='26px sans-serif';x.fillStyle='rgba(245,230,192,.75)';x.fillText(plToday()+'　'+plBaseUrl().replace(/^https?:\/\//,''),540,996);
     const fname=`concerto-storm_${res.id}.png`;
     box.innerHTML=`<div class="plrx dare"><b>演奏証明カード</b><img id="plCardI" alt=""><button class="btn gold" id="plCardGo">共有・保存する</button></div>`;
     box.querySelector('#plCardI').src=cv.toDataURL('image/png');
@@ -369,7 +412,7 @@ function plCard(res){
     box.scrollIntoView({block:'nearest'});});
 }
 function plDuelEnd(st,fc){
-  const P_=PLY,d=P_.duel,won=P_.score>P_.rs,o=plLoad(),w=o.duel[d.id]=o.duel[d.id]||{},first=won&&!w[P_.dk];
+  const P_=PLY,d=P_.duel,won=P_.score>P_.rs,o=plLoad(),a0=plAchSet(o),w=o.duel[d.id]=o.duel[d.id]||{},first=won&&!w[P_.dk];
   if(won)w[P_.dk]=true;plSave(o);
   const i=PLAY_DUELS.indexOf(d),next=won?PLAY_DUELS[i+1]:null,df=PLAY_DIFF.find(x=>x.k===P_.dk),all=won&&PLAY_DUELS.every(x=>(o.duel[x.id]||{})[P_.dk]),r=plRoot();
   r.innerHTML=`<div class="plwrap plres"><div class="plrt"><small>${d.y}年・${d.at}・${df.n}</small><b>${d.me} <i>対</i> ${d.rv}</b></div>
@@ -378,7 +421,8 @@ function plDuelEnd(st,fc){
    <div class="plvsn"><span><small>${d.me}</small><b>${P_.score.toLocaleString()}</b></span><i>—</i><span><small>${d.rv}</small><b>${P_.rs.toLocaleString()}</b></span></div>
    <div class="plrc"><span>PERFECT <b>${P_.np}</b></span><span>GOOD <b>${P_.ng}</b></span><span>MISS <b>${P_.nm}</b></span><span>最大コンボ <b>${P_.maxc}</b></span></div>
    ${fc?'<div class="plrx">👑 一音も落とさなかった</div>':''}
-   ${all&&first?`<div class="plrx new">🏆 五つの競演をすべて制した（${df.n}）</div>`:''}
+   ${all&&first?`<div class="plrx new">🏆 すべての競演を制した（${df.n}）</div>`:''}
+   ${plAchNew(a0,o)}
    <div class="plrx fact"><b>史実では</b>${d.fact}</div>
    ${next?`<button class="btn gold" id="plNext">次の競演：${next.y}年 ${next.me} 対 ${next.rv}</button>`:''}
    <button class="btn${next?'':' gold'}" id="plAgain">${won?'もう一度弾く':'もう一度挑む'}</button><button class="btn" id="plBack">戻る</button></div>`;
