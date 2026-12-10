@@ -614,6 +614,12 @@ button.plrow:active{background:rgba(240,213,138,.18)}
 .plvsn i{font-style:normal;opacity:.5;padding-bottom:6px}
 .plrx.fact{text-align:left;font-size:12.5px;line-height:1.65}
 .plrx.fact b{display:block;color:#f0d58a;font-size:11.5px}
+.btn.goplay{grid-column:1/-1;border-color:#cfa84f;background:linear-gradient(135deg,#2a1810,#4a2c14);color:#f0d58a}
+.btn.goplay small{display:block;font-size:11px;opacity:.85;color:#f5e6c0}
+.btn.goplay:disabled{opacity:.45}
+.plrx.off{font-size:12.5px;line-height:1.6}
+.plrx.off .btn{display:block;width:100%!important;margin:6px auto 0;padding:7px;font-size:12.5px}
+.plfoot .btn{padding:3px 9px;font-size:11.5px;margin-left:6px}
 
 #tabs button{font-size:13px;padding:9px 0}
 .rkrow{display:flex;align-items:center;gap:8px;width:100%;margin:5px 0;padding:6px 8px}.rkrow.mine{border:2px solid #e6c56f}.rkno{width:34px;text-align:center;font-size:15px;flex:none}.rank{font-size:40px!important;margin:6px 0}.rank.rS{color:#c07a00!important;text-shadow:0 0 10px #ffd27a!important}.rank.rA{color:#b0404a!important}.rank.rB{color:#3f63a8!important}.rank.rC,.rank.rD{color:#777!important}
@@ -7712,8 +7718,10 @@ function plList(){
    <div class="pldiff">${PLAY_DIFF.map(d=>`<button class="btn${d.k===dk?' gold':''}" data-pd="${d.k}">${d.n}</button>`).join('')}</div>
    <div class="pldnote">Difficulty also applies to duels. ${dk==='e'?'Easy: you play only the main beats. The orchestra fills in the notes between':dk==='n'?'Normal: you play everything except the fastest notes':'Virtuoso: you play every note of the melody'}</div>
    <div class="pllist">${ids.map(row).join('')}</div>
+   ${o.off?`<div class="plfoot">Tap timing offset: ${o.off>0?'+':''}${o.off} ms <button class="btn" id="plOff0">Clear offset</button></div>`:''}
    <div class="plfoot">Earn ★4 or more and the piece becomes one you have mastered: it is received a little better at concerts in the main game.</div></div>`;
   r.querySelector('#plX').onclick=plClose;
+  const o0=r.querySelector('#plOff0');if(o0)o0.onclick=()=>{const q=plLoad();q.off=0;plSave(q);plList();};
   const sb=r.querySelector('#plSnd');if(sb)sb.onclick=()=>{soundOn=true;try{updSnd();ac();}catch(e){}plList();};
   r.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{const q=plLoad();q.diff=b.dataset.pd;plSave(q);plList();});
   r.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>plStart(b.dataset.pl,dk,!!b.dataset.daily));
@@ -7735,27 +7743,33 @@ function plStop(){
   if(PLY.onKey)document.removeEventListener('keydown',PLY.onKey);
   if(PLY.onVis)document.removeEventListener('visibilitychange',PLY.onVis);
 }
-function plStart(id,dk,daily,duel){
+function plStart(id,dk,daily,duel,con){
   plStop();const df=PLAY_DIFF.find(d=>d.k===dk)||PLAY_DIFF[0],ch=plChart(id,df.gap,duel&&duel.g),m=PLAY_META[id],r=plRoot();
   r.innerHTML=`<div class="plgame"><div class="plbar"><div class="plt"><b>${duel?`${duel.me} vs ${duel.rv}`:m.w}</b><small>${duel?m.w:m.by} · ${df.n}</small></div><div class="plsc"><b id="plScore">0</b><small>pts</small></div><button class="btn" id="plQ">✕</button></div>
    <div class="plfev"><i id="plFev"></i><span>Audience heat</span></div>${duel?`<div class="pldu"><span>${duel.me}</span><div><i id="plDu"></i></div><span>${duel.rv}</span></div>`:''}<canvas id="plCv"></canvas></div>`;
   const cv=r.querySelector('#plCv'),lead=2.4,now0=performance.now()/1000;
-  PLY={id,dk,daily,ch,m,cv,cx:cv.getContext('2d'),t0:now0+lead,score:0,combo:0,maxc:0,np:0,ng:0,nm:0,fev:0,fever:false,fx:[],flash:[0,0,0,0],over:false,tim:(duel&&duel.tim)||(LIVE[id].tim&&LIVE[id].tim.mel)||m.tim,bus:null,a0:0,duel:duel||null,rs:0,rc:0,fled:false,gst:0,
+  PLY={id,dk,daily,ch,m,cv,cx:cv.getContext('2d'),t0:now0+lead,score:0,combo:0,maxc:0,np:0,ng:0,nm:0,fev:0,fever:false,fx:[],flash:[0,0,0,0],over:false,tim:(duel&&duel.tim)||(LIVE[id].tim&&LIVE[id].tim.mel)||m.tim,bus:null,a0:0,duel:duel||null,con:con||null,dts:[],off:(plLoad().off||0)/1000,rs:0,rc:0,fled:false,gst:0,
     rp:duel?[.55,.62,.7,.76,.82][PLAY_DUELS.indexOf(duel)]+({e:0,n:.04,h:.08})[dk]:0};
   const c=ac();
   if(c){try{PLY.bus=c.createGain();PLY.bus.gain.value=1;PLY.bus.connect(MASTER);PLY.a0=c.currentTime+lead-Math.min(.25,c.outputLatency||c.baseLatency||0);
-    for(const n of ch.acc)for(const p of n.m)lvTone(PLY.bus,PLY.a0+n.t,p,n.d,(LIVE[id].tim&&LIVE[id].tim[n.v])||(PLY.tim==='piano'?'piano':n.v==='bass'?'cello':'violin'),n.vol*.5);
+    let cast=null;if(con){try{cast=lvCast(con.p,con.L,con.ev,LIVE[id]).cast;const w=(cast.mel||[]).filter(x=>x.id)[0];if(w&&LV_TIM[w.r])PLY.tim=LV_TIM[w.r];}catch(e){cast=null;}}
+    const dflt=v=>(LIVE[id].tim&&LIVE[id].tim[v])||(PLY.tim==='piano'?'piano':v==='bass'?'cello':'violin');
+    for(const n of ch.acc){let tim=dflt(n.v),vol=n.vol*.5,x=1;
+      if(cast&&cast[n.v]){const on=cast[n.v].filter(w=>w.id);if(!on.length)continue;x=on.reduce((a,w)=>a+w.x,0)/on.length;tim=LV_TIM[on[0].r]||tim;vol=n.vol*.7;}
+      const bad=Math.random()<(1-x)*(1-x)*.2,dt=(Math.random()*2-1)*(1-x)*.04;
+      for(const p of n.m)lvTone(PLY.bus,Math.max(c.currentTime,PLY.a0+n.t+dt),p+(bad?pick([-1,1,2]):0),n.d,tim,vol);}
     for(const n of ch.mel)if(!n.me)for(const p of n.m)lvTone(PLY.bus,PLY.a0+n.t,p,n.d,PLY.tim,n.vol*.55);
     for(let i=0;i<3;i++)lvTone(PLY.bus,PLY.a0-lead+.3+i*.6,84,.08,'piano',.5);}catch(e){PLY.bus=null;}}
   const fit=()=>{const dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;PLY.W=w;PLY.H=h;PLY.dpr=dpr;};fit();PLY.fit=fit;
   cv.addEventListener('pointerdown',e=>{e.preventDefault();const b=cv.getBoundingClientRect();plTap(Math.max(0,Math.min(3,Math.floor((e.clientX-b.left)/b.width*4))));});
-  PLY.onKey=e=>{if(e.repeat)return;const i=PLAY_KEYS.indexOf(e.key.toLowerCase());if(i>=0){e.preventDefault();plTap(i);}else if(e.key==='Escape')plList();};
+  PLY.onKey=e=>{if(e.repeat)return;const i=PLAY_KEYS.indexOf(e.key.toLowerCase());if(i>=0){e.preventDefault();plTap(i);}else if(e.key==='Escape')plQuit();};
   document.addEventListener('keydown',PLY.onKey);
-  PLY.onVis=()=>{if(document.hidden&&PLY&&!PLY.over)plList();};document.addEventListener('visibilitychange',PLY.onVis);
-  r.querySelector('#plQ').onclick=plList;
+  PLY.onVis=()=>{if(document.hidden&&PLY&&!PLY.over)plQuit();};document.addEventListener('visibilitychange',PLY.onVis);
+  r.querySelector('#plQ').onclick=plQuit;
   PLY.raf=requestAnimationFrame(plFrame);
 }
 const plNow=()=>performance.now()/1000-PLY.t0;
+function plQuit(){if(PLY&&PLY.con){plStop();const r=document.getElementById('play');if(r)r.remove();PLY=null;}else plList();}
 function plJudge(n,kind){
   n.hit=kind;const P_=PLY;
   if(kind==='m'){P_.nm++;P_.combo=0;P_.fev=Math.max(0,P_.fev-12);P_.fever=false;}
@@ -7782,10 +7796,11 @@ function plRival(t){
   plDuBar();
 }
 function plTap(lane){
-  if(!PLY||PLY.over)return;PLY.flash[lane]=performance.now();const t=plNow();let best=null;
+  if(!PLY||PLY.over)return;PLY.flash[lane]=performance.now();const t=plNow()-PLY.off;let best=null;
   for(const n of PLY.ch.mine){if(n.hit||n.lane!==lane)continue;const dt=Math.abs(n.t-t);if(dt<=PLAY_WIN.g&&(!best||dt<Math.abs(best.t-t)))best=n;if(n.t-t>PLAY_WIN.g)break;}
   if(!best)return;
   if(PLY.bus&&AC){try{for(const p of best.m)lvTone(PLY.bus,AC.currentTime,p,best.d,PLY.tim,best.vol);}catch(e){}}
+  PLY.dts.push(t-best.t);
   plJudge(best,Math.abs(best.t-t)<=PLAY_WIN.p?'p':'g');
 }
 function plFrame(){
@@ -7793,7 +7808,7 @@ function plFrame(){
   if(P_.cv.clientWidth!==P_.W||P_.cv.clientHeight!==P_.H)P_.fit();
   for(const n of ch.mine){if(n.hit)continue;
     if(window.PLAY_AUTO&&t>=n.t){if(P_.bus&&AC){try{for(const p of n.m)lvTone(P_.bus,AC.currentTime,p,n.d,P_.tim,n.vol);}catch(e){}}P_.flash[n.lane]=performance.now();plJudge(n,'p');}
-    else if(t>n.t+PLAY_WIN.g)plJudge(n,'m');else if(n.t>t+.3)break;}
+    else if(t-P_.off>n.t+PLAY_WIN.g)plJudge(n,'m');else if(n.t>t+.3)break;}
   if(P_.duel)plRival(t);
   plDraw(t);
   if(t>ch.len+1.3){plEnd();return;}
@@ -7831,6 +7846,7 @@ const PLAY_LINES=['','“Still negotiating with the score.”','“The tune was 
 function plEnd(){
   const P_=PLY;if(!P_||P_.over)return;P_.over=true;cancelAnimationFrame(P_.raf);document.removeEventListener('keydown',P_.onKey);document.removeEventListener('visibilitychange',P_.onVis);
   const N=P_.ch.mine.length,acc=N?(P_.np+P_.ng*.6)/N:0,st=acc>=.95?5:acc>=.85?4:acc>=.7?3:acc>=.5?2:1,fc=P_.nm===0;
+  if(P_.con){plConEnd(st,fc);return;}
   if(P_.duel){plDuelEnd(st,fc);return;}
   const o=plLoad(),tot0=plTotal(o),b=o.best[P_.id]=o.best[P_.id]||{},old=b[P_.dk],rec=!old||P_.score>old.s;
   b[P_.dk]={s:Math.max(P_.score,old?old.s:0),st:Math.max(st,old?old.st:0),fc:fc||(old&&old.fc)||false};
@@ -7847,16 +7863,39 @@ function plEnd(){
    ${st>=4&&(!old||old.st<4)?'<div class="plrx">🎹 You have mastered this piece. It will be better received at concerts in the main game</div>':''}
    ${streakUp?`<div class="plrx">🔥 Piece of the day: ${streakUp}-day streak</div>`:''}
    ${opened.map(id=>`<div class="plrx new">🔓 New piece: ${PLAY_META[id].w}</div>`).join('')}
+   ${plOffHtml(P_)}
    <button class="btn gold" id="plAgain">Play again</button>
    ${next?`<button class="btn" id="plNext">Next: ${PLAY_META[next].w}</button>`:''}
    <button class="btn" id="plBack">Choose a piece</button><button class="btn" id="plShare">Share the result</button></div>`;
   const id=P_.id,dk=P_.dk;
   r.querySelector('#plAgain').onclick=()=>plStart(id,dk,false);
+  plOffBind(r,P_);
   const nb=r.querySelector('#plNext');if(nb)nb.onclick=()=>plStart(next,dk,false);
   r.querySelector('#plBack').onclick=plList;
   r.querySelector('#plShare').onclick=e=>{const url=location.href.split('#')[0].split('?')[0],txt=`I played ${P_.m.by}’s ${P_.m.w} in Concerto Storm ${plStars(st)} ${P_.score.toLocaleString()} pts (${df.n}) ${url}`;
     try{if(navigator.share){navigator.share({text:txt}).catch(()=>{});return;}navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Copied';});}catch(_){}};
   if(P_.bus&&AC&&st>=3){try{const k=(P_.ch.mel[P_.ch.mel.length-1]||{m:[72]}).m[0];for(let i=0;i<st;i++)lvTone(P_.bus,AC.currentTime+.15+i*.12,k+[0,4,7,12,16][i],.5,'piano',.5);}catch(e){}}
+}
+/* 叩くタイミングの癖（早い／遅い）を見せて、ワンタップで合わせられるようにする */
+function plOffAvg(P_){if(P_.dts.length<8||window.PLAY_AUTO)return 0;const a=P_.dts.slice().sort((x,y)=>x-y);return Math.round(a[Math.floor(a.length/2)]*1000);}
+function plOffHtml(P_){const a=plOffAvg(P_);if(Math.abs(a)<30)return'';
+  return`<div class="plrx off">Your taps are <b>${Math.abs(a)}</b> ms ${a>0?'late':'early'} on average. Your device may delay the sound (wireless earphones, for example)<button class="btn" id="plOff">Compensate for this automatically</button></div>`;}
+function plOffBind(r,P_){const b=r.querySelector('#plOff');if(!b)return;b.onclick=()=>{const o=plLoad();o.off=Math.max(-250,Math.min(250,(o.off||0)+plOffAvg(P_)));plSave(o);b.textContent='Adjusted';b.disabled=true;};}
+/* ---------- 本編の演奏会を自分で弾く ---------- */
+const PLAY_CONB={e:[-1,0,.3,.7,1.2],n:[-1,0,.4,1,1.7],h:[-1,0,.5,1.2,2]};
+let PLAY_CB=null;
+function plConEnd(st,fc){
+  const P_=PLY,c=P_.con,b=PLAY_CONB[P_.dk][st-1]+(fc?.3:0),r=plRoot(),df=PLAY_DIFF.find(x=>x.k===P_.dk);
+  r.innerHTML=`<div class="plwrap plres"><div class="plrt"><small>The concert · ${df.n}</small><b>${c.p.t}</b></div>
+   <div class="plrs">${plStars(st)}</div><div class="plrl">${PLAY_LINES[st]}</div>
+   <div class="plrn">Tonight’s reception <b>${b>=0?'+':''}${b.toFixed(1)}</b></div>
+   <div class="plrc"><span>PERFECT <b>${P_.np}</b></span><span>GOOD <b>${P_.ng}</b></span><span>MISS <b>${P_.nm}</b></span><span>Max combo <b>${P_.maxc}</b></span></div>
+   ${fc?'<div class="plrx">👑 Not a single note dropped (+0.3)</div>':''}
+   ${plOffHtml(P_)}
+   <button class="btn gold" id="plGoOn">See how the audience reacts</button></div>`;
+  plOffBind(r,P_);
+  r.querySelector('#plGoOn').onclick=()=>{plStop();r.remove();PLY=null;PLAY_CB={p:c.p,b,st,note:`You played it yourself: ${plStars(st)} (${b>=0?'+':''}${b.toFixed(1)})`};
+    const fl=G.flags,was=fl.liveOff;fl.liveOff=true;try{perform();}finally{fl.liveOff=was;}};
 }
 function plDuelEnd(st,fc){
   const P_=PLY,d=P_.duel,won=P_.score>P_.rs,o=plLoad(),w=o.duel[d.id]=o.duel[d.id]||{},first=won&&!w[P_.dk];
@@ -7887,11 +7926,26 @@ title=function(){_titlePL();try{const box=document.querySelector('#main .title')
 const plMastered=id=>{try{return !!LIVE[id]&&plBest(plLoad(),id)>=4;}catch(e){return false;}};
 const _evalLineupPL=evalLineup;
 evalLineup=function(p,L,opt){const r=_evalLineupPL(p,L,opt);
-  try{if(r&&p&&typeof PR!=='undefined'&&PR&&PR.p===p&&PR.mode!=='boss'&&plMastered(p.id)){r.q+=.5;r.stars=r.q<13?1:r.q<17?2:r.q<21?3:r.q<25?4:5;r.notes.push('A piece you have mastered yourself (+0.5)');}}catch(e){}
+  try{if(r&&p&&typeof PR!=='undefined'&&PR&&PR.p===p&&PR.mode!=='boss'&&plMastered(p.id)){r.q+=.5;r.stars=r.q<13?1:r.q<17?2:r.q<21?3:r.q<25?4:5;r.notes.push('A piece you have mastered yourself (+0.5)');}
+    if(r&&PLAY_CB&&PLAY_CB.p===p){r.q+=PLAY_CB.b;r.stars=r.q<13?1:r.q<17?2:r.q<21?3:r.q<25?4:5;r.notes.push(PLAY_CB.note);}}catch(e){}
   return r;};
 const _programListPL=programList;
 programList=function(){_programListPL();try{const list=[recitalPiece()].concat(SC.rep||[]);
   document.querySelectorAll('#scene [data-pi]').forEach(b=>{const p=list[+b.dataset.pi];if(p&&plMastered(p.id)){const s=document.createElement('span');s.className='lvbadge';s.textContent='🎹 Mastered';const a=b.querySelector('.lvbadge')||b.querySelector('b');if(a)a.after(s);}});}catch(e){}};
+const _concertResultPL=concertResult;
+let _plNote=null;
+concertResult=function(p,L,ev,fi){if(PLAY_CB){_plNote=`<div class="stx">🎹 ${PLAY_CB.note}</div>`;PLAY_CB=null;}return _concertResultPL(p,L,ev,fi);};
+const _modalPL=modal;
+modal=function(title,body,btns,cls){try{if(_plNote&&G&&title===paperOf(P().city)){body=body+_plNote;_plNote=null;}}catch(e){}return _modalPL(title,body,btns,cls);};
+const _playMotifPL=playMotif;
+playMotif=function(id,tim,delay){if(PLAY_CB)return 0;return _playMotifPL(id,tim,delay);};
+/* 布陣の画面に「自分で弾いて本番」。あなたが舞台に乗っているときだけ */
+const _lineupPL=lineup;
+lineup=function(){_lineupPL();try{const p=PR.p,go=$('#go');if(!go||!p||!LIVE[p.id]||PR.mode==='boss')return;
+  const on=PR.L.includes('you'),b=document.createElement('button');b.className='btn goplay';b.id='goPlay';
+  b.innerHTML=`🎹 Play the concert yourself<small>${on?'How you play becomes tonight’s reception (−1.0 to +2.3). Your current line-up accompanies you':'Put yourself on stage to play it yourself'}</small>`;
+  b.disabled=!on||go.disabled||!soundOn;($('#chg')||go).insertAdjacentElement('afterend',b);
+  b.onclick=()=>{const L=PR.L.slice(),ev=_evalLineupPL(p,L);ac();plStart(p.id,plLoad().diff||'e',false,null,{p,L,ev});};}catch(e){}};
 
 
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;render();});
