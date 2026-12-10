@@ -9,6 +9,11 @@
    ===================================================================== */
 const PLAY_KEY='concertoStormPlay';
 const PLAY_META={
+  k265:{by:'モーツァルト',w:'きらきら星変奏曲',tim:'piano'},
+  minuetg:{by:'ペツォルト',w:'メヌエット ト長調',tim:'piano'},
+  swan:{by:'チャイコフスキー',w:'白鳥の湖',tim:'flute'},
+  elise:{by:'ベートーヴェン',w:'エリーゼのために',tim:'piano'},
+  sym40:{by:'モーツァルト',w:'交響曲第40番',tim:'violin'},
   gymno:{by:'サティ',w:'ジムノペディ 第1番',tim:'piano'},
   wiegen:{by:'ブラームス',w:'子守歌',tim:'voice'},
   surprise:{by:'ハイドン',w:'交響曲「驚愕」',tim:'violin'},
@@ -23,7 +28,7 @@ const PLAY_META={
   cellosuite:{by:'バッハ',w:'無伴奏チェロ組曲 第1番',tim:'cello'},
   k331:{by:'モーツァルト',w:'トルコ行進曲',tim:'piano'},
   cap24:{by:'パガニーニ',w:'カプリース 第24番',tim:'violin'}};
-const PLAY_ORDER=['gymno','wiegen','surprise','b9','bwv147','noct92','b5','orphee','k525','danube','seasons','cellosuite','k331','cap24'];
+const PLAY_ORDER=['k265','gymno','wiegen','minuetg','surprise','b9','swan','bwv147','elise','noct92','b5','orphee','sym40','k525','danube','seasons','cellosuite','k331','cap24'];
 const PLAY_DIFF=[{k:'e',n:'やさしい',gap:.42},{k:'n',n:'中くらい',gap:.24},{k:'h',n:'名人',gap:.1}];
 const PLAY_COL=['#f0c860','#f08fa0','#7fd6c8','#b9a0f0'];
 const PLAY_KEYS=['d','f','j','k'];

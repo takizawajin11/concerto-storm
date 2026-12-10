@@ -10,7 +10,7 @@ async def main():
     await pg.goto(url);await pg.wait_for_timeout(600)
     r=await pg.evaluate("JSON.stringify(plIds().map(id=>{const c=plChart(id,.42),h=plChart(id,.1);return[id,c.mine.length,h.mine.length,Math.round(c.len),!!PLAY_META[id],[0,1,2,3].map(l=>h.mine.filter(n=>n.lane===l).length).join('/')]}))")
     print(r)
-    if await pg.evaluate("plIds().length")!=14:errs.append('曲数')
+    if await pg.evaluate("plIds().length")!=19:errs.append('曲数')
     if await pg.evaluate("plIds().some(id=>plChart(id,.42).mine.length<8)"):errs.append('音符が少なすぎる曲')
     await pg.evaluate("document.querySelector('#playBtn').click()");await pg.wait_for_timeout(300)
     if SHOT:await pg.screenshot(path='/tmp/pl_list.png')
