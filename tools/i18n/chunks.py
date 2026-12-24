@@ -19,7 +19,7 @@ def nm(jp,lat):
     s=' '.join(t);return(s,s)
 names={jp:nm(jp,lat) for jp,lat in N.items() if lat}
 if __name__=='__main__':
-    out=pathlib.Path('/tmp/tr');[f.unlink() for f in out.glob('c_*.txt')]
+    out=pathlib.Path('/tmp/tr');out.mkdir(parents=True,exist_ok=True);[f.unlink() for f in out.glob('c_*.txt')]
     cur=[];size=0;ci=0;left=0
     def flush():
         global cur,size,ci

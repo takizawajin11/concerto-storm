@@ -1,0 +1,34 @@
+6113	Welsh traditional: Deck the Halls
+6114	Gruber: Silent Night (1818)
+6115	Pierpont: Jingle Bells (1857)
+6116	Hymn: Joy to the World
+6117	Silent Night
+6118	Deck the Halls
+6119	Jingle Bells
+6120	Joy to the World
+6329	Gruber
+6330	Welsh traditional
+6331	Pierpont
+6332	Hymn
+6421	Christmas Minstrel
+6422	Play all four pieces of the Christmas Collection
+6423	Four Hands
+6424	Play one piece as a pair
+6443	<button class="plrow xmas" data-pl="⟦0⟧"><div class="pln"><b>⟦1⟧</b><small>⟦2⟧ · ⟦3⟧ s</small></div><div class="pls">⟦4⟧</div></button>
+6444	<div class="plsec">🎄 Christmas Collection<small>⟦0⟧Fun to play as a pair, too. These ★ do not count towards unlocking pieces</small></div><div class="pllist">⟦1⟧</div>
+6445	Pieces for the season from Christmas to Epiphany. 
+6446	<div class="plwrap">\n   <div class="plhead"><div><b>🎹 Play the Classics</b><small>Tap the moment a note meets the line. The melody sounds under your fingers</small></div><button class="btn" id="plX">✕ Back</button></div>\n   <div class="pltot"><span>★ ⟦0⟧<small> / ⟦1⟧</small></span><span>🔥 Streak: ⟦2⟧ -day streak</span></div>\n   <details class="plach"><summary>Title: <b>⟦3⟧</b><small>Medals ⟦4⟧ / ⟦5⟧</small></summary>⟦6⟧</details>\n   ⟦7⟧\n   <button class="pldaily⟦8⟧" data-pl="⟦9⟧" data-daily="1"><span>Piece of the day⟦10⟧</span><b>⟦11⟧</b><small>⟦12⟧　Play it once a day to extend your streak. Playable even if the piece is still locked</small></button>\n   ⟦13⟧\n   <div class="plsec">⚔ Duels of History<small>Real contests between real musicians. Play the same piece and fight for the audience</small></div>\n   <div class="pllist">⟦14⟧</div>\n   <div class="plsec">♪ Play a piece</div>\n   <div class="plmode"><button class="btn⟦15⟧" data-two="0">Solo</button><button class="btn⟦16⟧" data-two="1">👥 Two-player duel (one device)</button></div>\n   ⟦17⟧\n   <div class="pldiff">⟦18⟧</div>\n   <div class="plinst"><span>Your instrument</span>⟦19⟧</div>\n   <div class="pldnote">Difficulty also applies to duels. ⟦20⟧</div>\n   <div class="pllist">⟦21⟧</div>\n   ⟦22⟧\n   ⟦23⟧\n   <div class="plfoot">Earn ★4 or more and the piece becomes one you have mastered: it is received a little better at concerts in the main game.</div></div>
+6449	<div class="pldnote two">Take the left and right halves of the screen and play the same piece at once. On a keyboard: D and F on the left, J and K on the right. The higher score wins</div>
+6456	<div class="plgame"><div class="plbar two"><div class="p2 a"><small>Left player</small><b id="plS0">0</b></div><div class="plt"><b>⟦0⟧</b><small>⟦1⟧</small></div><div class="p2 b"><small>Right player</small><b id="plS1">0</b></div><button class="btn" id="plQ">✕</button></div><canvas id="plCv"></canvas></div>
+6464	Both of you: tap a lane on your own side the moment a note meets the line
+6479	<span class="⟦0⟧"><small>⟦1⟧</small><b>⟦2⟧</b><em>PERFECT ⟦3⟧ · MISS ⟦4⟧<br>max combo ⟦5⟧</em></span>
+6480	<div class="plwrap plres"><div class="plrt"><small>Two-player duel · ⟦0⟧</small><b>⟦1⟧</b></div>\n   <div class="plrs two">⟦2⟧</div>\n   <div class="plrl">⟦3⟧</div>\n   <div class="plvsn two">⟦4⟧<i>—</i>⟦5⟧</div>\n   ⟦6⟧\n   <button class="btn gold" id="plAgain">Once more, same piece</button><button class="btn" id="plBack">Choose a piece</button></div>
+6481	A draw
+6482	Left player wins
+6483	Right player wins
+6484	Exactly the same score. Another piece, please
+6485	It was close. Another round could go either way
+6486	A handsome win. The loser may change the difficulty and try again
+6487	Left player
+6488	Right player
+6520	🎄 Christmas Collection

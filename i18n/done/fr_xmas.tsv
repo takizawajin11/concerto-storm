@@ -1,0 +1,34 @@
+6113	Air gallois traditionnel : Deck the Halls
+6114	Gruber : Douce nuit, sainte nuit (1818)
+6115	Pierpont : Jingle Bells (1857)
+6116	Cantique : Joy to the World
+6117	Douce nuit, sainte nuit
+6118	Deck the Halls
+6119	Jingle Bells
+6120	Joy to the World
+6329	Gruber
+6330	Traditionnel gallois
+6331	Pierpont
+6332	Cantique
+6421	Ménestrel de Noël
+6422	Jouer les quatre pièces du Recueil de Noël
+6423	À quatre mains
+6424	Jouer une pièce à deux
+6443	<button class="plrow xmas" data-pl="⟦0⟧"><div class="pln"><b>⟦1⟧</b><small>⟦2⟧ · ⟦3⟧ s</small></div><div class="pls">⟦4⟧</div></button>
+6444	<div class="plsec">🎄 Recueil de Noël<small>⟦0⟧Amusant à jouer à deux, aussi. Ces ★ ne comptent pas pour débloquer des pièces</small></div><div class="pllist">⟦1⟧</div>
+6445	Des pièces pour la saison, de Noël à l’Épiphanie. 
+6446	<div class="plwrap">\n   <div class="plhead"><div><b>🎹 Jouer les classiques</b><small>Frappez à l’instant où la note touche la ligne. La mélodie naît sous vos doigts</small></div><button class="btn" id="plX">✕ Retour</button></div>\n   <div class="pltot"><span>★ ⟦0⟧<small> / ⟦1⟧</small></span><span>🔥 Série : ⟦2⟧ j</span></div>\n   <details class="plach"><summary>Titre : <b>⟦3⟧</b><small>Médailles ⟦4⟧ / ⟦5⟧</small></summary>⟦6⟧</details>\n   ⟦7⟧\n   <button class="pldaily⟦8⟧" data-pl="⟦9⟧" data-daily="1"><span>Pièce du jour⟦10⟧</span><b>⟦11⟧</b><small>⟦12⟧　Jouez-la une fois par jour pour prolonger votre série. Jouable même si la pièce est verrouillée</small></button>\n   ⟦13⟧\n   <div class="plsec">⚔ Duels de l’histoire<small>De vraies joutes entre vrais musiciens. Jouez la même pièce et disputez-vous le public</small></div>\n   <div class="pllist">⟦14⟧</div>\n   <div class="plsec">♪ Jouer une pièce</div>\n   <div class="plmode"><button class="btn⟦15⟧" data-two="0">En solo</button><button class="btn⟦16⟧" data-two="1">👥 Duel à deux (un seul appareil)</button></div>\n   ⟦17⟧\n   <div class="pldiff">⟦18⟧</div>\n   <div class="plinst"><span>Votre instrument</span>⟦19⟧</div>\n   <div class="pldnote">La difficulté vaut aussi pour les duels. ⟦20⟧</div>\n   <div class="pllist">⟦21⟧</div>\n   ⟦22⟧\n   ⟦23⟧\n   <div class="plfoot">Obtenez ★4 ou plus et la pièce devient maîtrisée : elle est un peu mieux reçue aux concerts du jeu principal.</div></div>
+6449	<div class="pldnote two">Prenez chacun une moitié de l’écran et jouez la même pièce en même temps. Au clavier : D et F à gauche, J et K à droite. Le meilleur score gagne</div>
+6456	<div class="plgame"><div class="plbar two"><div class="p2 a"><small>Joueur de gauche</small><b id="plS0">0</b></div><div class="plt"><b>⟦0⟧</b><small>⟦1⟧</small></div><div class="p2 b"><small>Joueur de droite</small><b id="plS1">0</b></div><button class="btn" id="plQ">✕</button></div><canvas id="plCv"></canvas></div>
+6464	Tous les deux : frappez une colonne de votre côté à l’instant où la note touche la ligne
+6479	<span class="⟦0⟧"><small>⟦1⟧</small><b>⟦2⟧</b><em>PERFECT ⟦3⟧ · MISS ⟦4⟧<br>combo max ⟦5⟧</em></span>
+6480	<div class="plwrap plres"><div class="plrt"><small>Duel à deux · ⟦0⟧</small><b>⟦1⟧</b></div>\n   <div class="plrs two">⟦2⟧</div>\n   <div class="plrl">⟦3⟧</div>\n   <div class="plvsn two">⟦4⟧<i>—</i>⟦5⟧</div>\n   ⟦6⟧\n   <button class="btn gold" id="plAgain">Encore une fois, même pièce</button><button class="btn" id="plBack">Choisir une pièce</button></div>
+6481	Égalité
+6482	Victoire du joueur de gauche
+6483	Victoire du joueur de droite
+6484	Exactement le même score. Encore une pièce, s’il vous plaît
+6485	C’était serré. Une autre manche peut tout changer
+6486	Une belle victoire. Le perdant peut changer la difficulté et rejouer
+6487	Joueur de gauche
+6488	Joueur de droite
+6520	🎄 Recueil de Noël

@@ -9,6 +9,10 @@
    ===================================================================== */
 const PLAY_KEY='concertoStormPlay';
 const PLAY_META={
+  stille:{by:'グルーバー',w:'きよしこの夜',tim:'voice'},
+  deck:{by:'ウェールズ古謡',w:'ひいらぎかざろう',tim:'piano'},
+  jingle:{by:'ピアポント',w:'ジングル・ベル',tim:'voice'},
+  joy:{by:'讃美歌',w:'もろびとこぞりて',tim:'voice'},
   k265:{by:'モーツァルト',w:'きらきら星変奏曲',tim:'piano'},
   minuetg:{by:'ペツォルト',w:'メヌエット ト長調',tim:'piano'},
   swan:{by:'チャイコフスキー',w:'白鳥の湖',tim:'flute'},
@@ -29,6 +33,10 @@ const PLAY_META={
   k331:{by:'モーツァルト',w:'トルコ行進曲',tim:'piano'},
   cap24:{by:'パガニーニ',w:'カプリース 第24番',tim:'violin'}};
 const PLAY_ORDER=['k265','gymno','wiegen','minuetg','surprise','b9','swan','bwv147','elise','noct92','b5','orphee','sym40','k525','danube','seasons','cellosuite','k331','cap24'];
+const PLAY_XMAS=['stille','deck','jingle','joy'];
+/* 聖夜の季節：12月1日〜1月6日（公現祭）。window.PLAY_DATE='2026-12-24' で確かめられる */
+const plDate=()=>window.PLAY_DATE?new Date(window.PLAY_DATE+'T12:00:00'):new Date();
+const plSeason=()=>{const d=plDate(),m=d.getMonth()+1;return m===12||(m===1&&d.getDate()<=6);};
 const PLAY_DIFF=[{k:'e',n:'やさしい',gap:.42},{k:'n',n:'中くらい',gap:.24},{k:'h',n:'名人',gap:.1}];
 const PLAY_INST=[['auto','おまかせ'],['violin','ヴァイオリン'],['cello','チェロ'],['flute','フルート'],['voice','歌'],['piano','ピアノ']];
 const plInstName=k=>(PLAY_INST.find(x=>x[0]===k)||PLAY_INST[0])[1];
@@ -66,16 +74,16 @@ const PLAY_DUELS=[
 const PLAY_GTXT={flee:'ここまで勝っていれば、相手は逃げ出す',late:'音符が線の近くまで見えない',flip:'列が左右逆になる',fast:'音符が速く落ちてくる',dense:'旋律の音をすべて自分で弾く'};
 const PLAY_RP=[.55,.58,.62,.66,.7,.73,.78,.82];
 const plPts=(kind,combo,fever,x2)=>Math.round((kind==='p'?100:60)*(1+Math.min(combo,50)/50)*(fever?2:1)*(x2?2:1));
-let PLY=null;
+let PLY=null,plTwoOn=false;
 function plLoad(){try{const o=JSON.parse(localStorage.getItem(PLAY_KEY)||'{}');o.best=o.best||{};o.daily=o.daily||{};o.duel=o.duel||{};return o;}catch(e){return{best:{},daily:{},duel:{}};}}
 function plSave(o){try{localStorage.setItem(PLAY_KEY,JSON.stringify(o));}catch(e){}}
 const plIds=()=>PLAY_ORDER.filter(id=>LIVE[id]);
 function plBest(o,id){const b=o.best[id]||{};let st=0;for(const k in b)st=Math.max(st,b[k].st||0);return st;}
 function plTotal(o){return plIds().reduce((a,id)=>a+plBest(o,id),0);}
 const plNeed=i=>i<3?0:(i-2)*3;
-function plToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function plDailyId(day){let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%100003;const ids=plIds();return ids[h%ids.length];}
-function plYesterday(){const d=new Date(Date.now()-864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function plToday(){const d=plDate();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function plDailyId(day){const md=day.slice(5);if((md==='12-24'||md==='12-25')&&LIVE.stille)return'stille';if(md==='12-31'&&LIVE.b9)return'b9';if(md==='01-01'&&LIVE.joy)return'joy';let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%100003;const ids=plIds();return ids[h%ids.length];}
+function plYesterday(){const d=new Date(plDate().getTime()-864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 const plPlayed=o=>plIds().filter(id=>o.best[id]&&Object.keys(o.best[id]).length).length;
 const plFcH=o=>plIds().filter(id=>((o.best[id]||{}).h||{}).fc).length;
 const plDuelWon=(o,k)=>PLAY_DUELS.filter(d=>{const w=o.duel[d.id]||{};return k?w[k]:(w.e||w.n||w.h);}).length;
@@ -96,6 +104,8 @@ const PLAY_ACH=[
   {k:'vs1',n:'受けて立つ',d:'挑戦状に1勝する',f:o=>[(o.vs||{}).w||0,1]},
   {k:'vs5',n:'好敵手',d:'挑戦状に5勝する',f:o=>[(o.vs||{}).w||0,5]},
   {k:'sent',n:'果たし状',d:'挑戦状を作って送る',f:o=>[o.sent||0,1]},
+  {k:'xmas',n:'聖夜の楽士',d:'聖夜の曲集を4曲とも弾く',f:o=>[PLAY_XMAS.filter(id=>o.best[id]&&Object.keys(o.best[id]).length).length,PLAY_XMAS.length]},
+  {k:'two',n:'連弾',d:'ふたりで1曲弾く',f:o=>[o.two||0,1]},
   {k:'con1',n:'舞台の人',d:'本編の演奏会を自分で弾く',f:o=>[(o.con||{}).n||0,1]},
   {k:'con5',n:'喝采',d:'本編の演奏会を自分で弾いて★5',f:o=>[(o.con||{}).best>=5?1:0,1]}];
 const PLAY_RANK=[[0,'見習い'],[2,'楽士'],[5,'首席奏者'],[9,'名手'],[13,'巨匠'],[17,'楽聖']];
@@ -133,6 +143,9 @@ function plList(){
   const drow=(d,i)=>{const open=i===0||dwon(PLAY_DUELS[i-1])>0,w=o.duel[d.id]||{};
     if(!open)return`<div class="plrow lock"><div class="pln"><b>🔒 ${d.y}年</b><small>前の競演に勝つと開く</small></div></div>`;
     return`<button class="plrow duel" data-du="${d.id}"><div class="pln"><b>${d.me} 対 ${d.rv}</b><small>${d.y}年・${d.at}</small></div><div class="pls"><span class="st">${PLAY_DIFF.map(x=>w[x.k]?'●':'○').join('')}</span><small>${w[dk]?'勝った':'まだ勝っていない'}</small></div></button>`;};
+  const xrow=id=>{if(!LIVE[id])return'';const m=PLAY_META[id],b=(o.best[id]||{})[dk];
+    return`<button class="plrow xmas" data-pl="${id}"><div class="pln"><b>${m.w}</b><small>${m.by}・${Math.round(plChart(id,9).len)}秒</small></div><div class="pls">${b?`<span class="st">${plStars(b.st)}</span><small>${b.s.toLocaleString()}点${b.fc?' 👑':''}</small>`:'<small>まだ弾いていない</small>'}</div></button>`;};
+  const xsec=`<div class="plsec">🎄 聖夜の曲集<small>${plSeason()?'クリスマスから公現祭までの季節の曲。':''}ふたりで弾いても楽しい。★は曲の解禁には数えない</small></div><div class="pllist">${PLAY_XMAS.map(xrow).join('')}</div>`;
   const dm=PLAY_META[did];
   r.innerHTML=`<div class="plwrap">
    <div class="plhead"><div><b>🎹 名曲を弾く</b><small>音符が線に重なった瞬間に叩く。旋律はあなたの指で鳴る</small></div><button class="btn" id="plX">✕ 戻る</button></div>
@@ -140,20 +153,26 @@ function plList(){
    <details class="plach"><summary>称号：<b>${plRank(o)}</b><small>勲章 ${ach.length} / ${PLAY_ACH.length}</small></summary>${PLAY_ACH.map(a=>{const [c,g]=a.f(o),ok=c>=g;return`<div class="${ok?'ok':''}"><span>${ok?'🎖':'・'} ${a.n}</span><small>${a.d}${ok?'':`（${Math.min(c,g)}/${g}）`}</small></div>`;}).join('')}</details>
    ${soundOn?'':'<button class="btn gold" id="plSnd">♪ 音がOFFです。ここを押して音を出す</button>'}
    <button class="pldaily${dDone?' done':''}" data-pl="${did}" data-daily="1"><span>今日の一曲${dDone?'（済）':''}</span><b>${dm.w}</b><small>${dm.by}　1日1回弾くと「連続日数」が伸びる。鍵のかかった曲でも弾ける</small></button>
+   ${plSeason()?xsec:''}
    <div class="plsec">⚔ 歴史の競演<small>史実の弾き比べ。同じ曲を弾いて、客席を奪い合う</small></div>
    <div class="pllist">${PLAY_DUELS.map(drow).join('')}</div>
-   <div class="plsec">♪ ひとりで弾く</div>
+   <div class="plsec">♪ 曲を弾く</div>
+   <div class="plmode"><button class="btn${plTwoOn?'':' gold'}" data-two="0">ひとりで</button><button class="btn${plTwoOn?' gold':''}" data-two="1">👥 ふたりで対決（1台で）</button></div>
+   ${plTwoOn?'<div class="pldnote two">画面の左半分と右半分に分かれて、同じ曲を同時に弾く。PCは左が D・F、右が J・K。点の多いほうが勝ち</div>':''}
    <div class="pldiff">${PLAY_DIFF.map(d=>`<button class="btn${d.k===dk?' gold':''}" data-pd="${d.k}">${d.n}</button>`).join('')}</div>
    <div class="plinst"><span>あなたの楽器</span>${PLAY_INST.map(x=>`<button class="btn${x[0]===(o.inst||'auto')?' gold':''}" data-pin="${x[0]}">${x[1]}</button>`).join('')}</div>
    <div class="pldnote">難しさは競演にも効く。${dk==='e'?'やさしい：拍の頭だけ自分で弾く。あいだの音は楽団が弾く':dk==='n'?'中くらい：こまかい音以外は自分で弾く':'名人：旋律の音をすべて自分で弾く'}</div>
    <div class="pllist">${ids.map(row).join('')}</div>
+   ${plSeason()?'':xsec}
    ${o.off?`<div class="plfoot">叩くタイミングの補正：${o.off>0?'+':''}${o.off} ミリ秒 <button class="btn" id="plOff0">補正を消す</button></div>`:''}
    <div class="plfoot">★4以上を取った曲は「弾き込んだ曲」になり、本編の演奏会で評判が少し上がる。</div></div>`;
   r.querySelector('#plX').onclick=plClose;
   const o0=r.querySelector('#plOff0');if(o0)o0.onclick=()=>{const q=plLoad();q.off=0;plSave(q);plList();};
   const sb=r.querySelector('#plSnd');if(sb)sb.onclick=()=>{soundOn=true;try{updSnd();ac();}catch(e){}plList();};
   r.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{const q=plLoad();q.diff=b.dataset.pd;plSave(q);plList();});
-  r.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>plStart(b.dataset.pl,dk,!!b.dataset.daily));
+  r.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>plStart(b.dataset.pl,dk,!!b.dataset.daily&&!plTwoOn,null,null,plTwoOn));
+  r.querySelectorAll('[data-two]').forEach(b=>b.onclick=()=>{plTwoOn=b.dataset.two==='1';plList();});
+  r.classList.toggle('snow',plSeason());
   r.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{const q=plLoad();q.inst=b.dataset.pin;plSave(q);plList();});
   r.querySelectorAll('[data-du]').forEach(b=>b.onclick=()=>plDuel(b.dataset.du,dk));
 }
@@ -173,15 +192,18 @@ function plStop(){
   if(PLY.onKey)document.removeEventListener('keydown',PLY.onKey);
   if(PLY.onVis)document.removeEventListener('visibilitychange',PLY.onVis);
 }
-function plStart(id,dk,daily,duel,con){
+function plStart(id,dk,daily,duel,con,two){
   plStop();const df=PLAY_DIFF.find(d=>d.k===dk)||PLAY_DIFF[0],ch=plChart(id,df.gap,duel&&duel.g),m=PLAY_META[id],r=plRoot();
-  r.innerHTML=`<div class="plgame"><div class="plbar"><div class="plt"><b>${duel?`${duel.me} 対 ${duel.rv}`:m.w}</b><small>${duel?m.w:m.by}・${df.n}</small></div><div class="plsc"><b id="plScore">0</b><small>点</small></div><button class="btn" id="plQ">✕</button></div>
+  r.classList.remove('snow');
+  r.innerHTML=two?`<div class="plgame"><div class="plbar two"><div class="p2 a"><small>左のひと</small><b id="plS0">0</b></div><div class="plt"><b>${m.w}</b><small>${df.n}</small></div><div class="p2 b"><small>右のひと</small><b id="plS1">0</b></div><button class="btn" id="plQ">✕</button></div><canvas id="plCv"></canvas></div>`:`<div class="plgame"><div class="plbar"><div class="plt"><b>${duel?`${duel.me} 対 ${duel.rv}`:m.w}</b><small>${duel?m.w:m.by}・${df.n}</small></div><div class="plsc"><b id="plScore">0</b><small>点</small></div><button class="btn" id="plQ">✕</button></div>
    <div class="plfev"><i id="plFev"></i><span>客席の熱</span></div>${duel?`<div class="pldu"><span>${duel.me}</span><div><i id="plDu"></i></div><span>${duel.rv}</span></div>`:''}<canvas id="plCv"></canvas></div>`;
   const cv=r.querySelector('#plCv'),lead=2.4,now0=performance.now()/1000;
   PLY={id,dk,daily,ch,m,cv,cx:cv.getContext('2d'),t0:now0+lead,score:0,combo:0,maxc:0,np:0,ng:0,nm:0,fev:0,fever:false,fx:[],flash:[0,0,0,0],over:false,tim:(duel&&duel.tim)||(LIVE[id].tim&&LIVE[id].tim.mel)||m.tim,bus:null,a0:0,duel:duel||null,con:con||null,dts:[],off:(plLoad().off||0)/1000,rs:0,rc:0,fled:false,gst:0,
     rp:duel?(PLAY_RP[PLAY_DUELS.indexOf(duel)]||.6)+({e:0,n:.04,h:.08})[dk]:0};
+  if(two){PLY.two=true;PLY.pp=[0,1].map(()=>({score:0,combo:0,maxc:0,np:0,ng:0,nm:0}));for(const n of ch.mine){n.l2=n.lane>>1;n.h=[0,0];}}
+  PLY.xmas=PLAY_XMAS.includes(id);
   const myInst=plLoad().inst||'auto';PLY.inst='auto';
-  if(!con&&!(duel&&!duel.ghost)&&myInst!=='auto'){PLY.inst=myInst;PLY.tim=myInst;if(myInst==='cello'){const av=ch.mel.reduce((a,n)=>a+n.m[0],0)/Math.max(1,ch.mel.length);if(av>62)for(const n of ch.mel)n.m=n.m.map(x=>x-12);}}
+  if(!two&&!con&&!(duel&&!duel.ghost)&&myInst!=='auto'){PLY.inst=myInst;PLY.tim=myInst;if(myInst==='cello'){const av=ch.mel.reduce((a,n)=>a+n.m[0],0)/Math.max(1,ch.mel.length);if(av>62)for(const n of ch.mel)n.m=n.m.map(x=>x-12);}}
   const c=ac();
   if(c){try{PLY.bus=c.createGain();PLY.bus.gain.value=1;PLY.bus.connect(MASTER);PLY.a0=c.currentTime+lead-Math.min(.25,c.outputLatency||c.baseLatency||0);
     let cast=null;if(con){try{cast=lvCast(con.p,con.L,con.ev,LIVE[id]).cast;const w=(cast.mel||[]).filter(x=>x.id)[0];if(w&&LV_TIM[w.r])PLY.tim=LV_TIM[w.r];}catch(e){cast=null;}}
@@ -228,8 +250,28 @@ function plRival(t){
     if(k==='m')P_.rc=0;else{P_.rc++;P_.rs+=plPts(k,P_.rc,false,n.x2);}}
   plDuBar();
 }
+function plHit2(n,side,kind){
+  const P_=PLY,q=P_.pp[side],lane=side*2+n.l2;n.h[side]=kind;
+  if(kind==='m'){q.nm++;q.combo=0;}else{if(kind==='p')q.np++;else q.ng++;q.combo++;q.maxc=Math.max(q.maxc,q.combo);q.score+=plPts(kind,q.combo,false,false);
+    const el=document.getElementById('plS'+side);if(el)el.textContent=q.score.toLocaleString();
+    if(P_.bus&&AC){try{for(const p of n.m)lvTone(P_.bus,AC.currentTime,p-(side?12:0),n.d,P_.tim,n.vol*.75);}catch(e){}}
+    P_.fx.push({k:'ring',t:performance.now(),lane});}
+  P_.fx.push({k:'txt',s:kind==='p'?'PERFECT':kind==='g'?'GOOD':'MISS',t:performance.now(),lane,c:kind});
+}
+function plTap2(lane){
+  const P_=PLY,side=lane>>1,l2=lane&1,t=plNow()-P_.off;let best=null;
+  for(const n of P_.ch.mine){if(n.h[side]||n.l2!==l2)continue;const dt=Math.abs(n.t-t);if(dt<=PLAY_WIN.g&&(!best||dt<Math.abs(best.t-t)))best=n;if(n.t-t>PLAY_WIN.g)break;}
+  if(best)plHit2(best,side,Math.abs(best.t-t)<=PLAY_WIN.p?'p':'g');
+}
+function plFrame2(t){
+  const P_=PLY,au=window.PLAY_AUTO;
+  for(const n of P_.ch.mine){if(n.h[0]&&n.h[1])continue;if(n.t>t+.3)break;
+    for(const side of [0,1]){if(n.h[side])continue;
+      if(au&&(side===0||au===1)&&t>=n.t){P_.flash[side*2+n.l2]=performance.now();plHit2(n,side,'p');}
+      else if(t-P_.off>n.t+PLAY_WIN.g)plHit2(n,side,'m');}}
+}
 function plTap(lane){
-  if(!PLY||PLY.over)return;PLY.flash[lane]=performance.now();const t=plNow()-PLY.off;let best=null;
+  if(!PLY||PLY.over)return;PLY.flash[lane]=performance.now();if(PLY.two){plTap2(lane);return;}const t=plNow()-PLY.off;let best=null;
   for(const n of PLY.ch.mine){if(n.hit||n.lane!==lane)continue;const dt=Math.abs(n.t-t);if(dt<=PLAY_WIN.g&&(!best||dt<Math.abs(best.t-t)))best=n;if(n.t-t>PLAY_WIN.g)break;}
   if(!best)return;
   if(PLY.bus&&AC){try{for(const p of best.m)lvTone(PLY.bus,AC.currentTime,p,best.d,PLY.tim,best.vol);}catch(e){}}
@@ -239,7 +281,7 @@ function plTap(lane){
 function plFrame(){
   const P_=PLY;if(!P_||P_.over)return;const t=plNow(),ch=P_.ch;
   if(P_.cv.clientWidth!==P_.W||P_.cv.clientHeight!==P_.H)P_.fit();
-  for(const n of ch.mine){if(n.hit)continue;
+  if(P_.two)plFrame2(t);else for(const n of ch.mine){if(n.hit)continue;
     if(window.PLAY_AUTO&&t>=n.t){if(P_.bus&&AC){try{for(const p of n.m)lvTone(P_.bus,AC.currentTime,p,n.d,P_.tim,n.vol);}catch(e){}}P_.flash[n.lane]=performance.now();plJudge(n,'p');}
     else if(t-P_.off>n.t+PLAY_WIN.g)plJudge(n,'m');else if(n.t>t+.3)break;}
   if(P_.duel)plRival(t);
@@ -261,13 +303,16 @@ function plDraw(t){
   const inG=P_.duel&&P_.gst===2&&P_.duel.g!=='flee';if(inG){x.strokeStyle='rgba(255,233,168,.8)';x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,hy-3);}
   for(const n of P_.ch.mel){const y=hy-(n.t-t)*sp*(n.sp||1);if(y<-60){if(n.t-t>3)break;continue;}if(y>H+40)continue;if(n.late&&y<hy*.52)continue;
     if(!n.me){if(y<hy){x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.arc(W/2+((Math.max(...n.m)%7)-3)*lw*.22,y,3,0,7);x.fill();}continue;}
-    if(n.hit&&n.hit!=='m')continue;
-    const cx=n.lane*lw+lw/2,w=lw*.8,tl=Math.min(n.d*sp*.8,70);
-    x.globalAlpha=n.hit==='m'?.25:1;
-    if(tl>26){x.fillStyle=PLAY_COL[n.lane];x.globalAlpha*=.35;plRR(x,cx-w*.16,y-tl,w*.32,tl,6);x.fill();x.globalAlpha=n.hit==='m'?.25:1;}
-    x.fillStyle=PLAY_COL[n.lane];x.shadowColor=PLAY_COL[n.lane];x.shadowBlur=P_.fever?18:8;plRR(x,cx-w/2,y-11,w,22,11);x.fill();x.shadowBlur=0;
-    x.fillStyle='rgba(255,255,255,.75)';plRR(x,cx-w/2+6,y-7,w-12,5,3);x.fill();if(n.x2){x.strokeStyle='#fff';x.lineWidth=2;plRR(x,cx-w/2,y-11,w,22,11);x.stroke();}x.globalAlpha=1;}
-  if(t<0){x.fillStyle='#f0d58a';x.font='bold 64px serif';x.textAlign='center';x.fillText(Math.max(1,Math.ceil(-t/.8)),W/2,hy*.45);x.font='14px sans-serif';x.fillStyle='#f5e6c0';x.fillText(P_.duel?P_.duel.rv+P_.duel.say:'線に重なった瞬間に、その列を叩く',W/2,hy*.45+34,W-16);}
+    for(const [ln,hs] of (P_.two?[[n.l2,n.h[0]],[2+n.l2,n.h[1]]]:[[n.lane,n.hit]])){
+    if(hs&&hs!=='m')continue;
+    const cx=ln*lw+lw/2,w=lw*.8,tl=Math.min(n.d*sp*.8,70);
+    x.globalAlpha=hs==='m'?.25:1;
+    if(tl>26){x.fillStyle=PLAY_COL[ln];x.globalAlpha*=.35;plRR(x,cx-w*.16,y-tl,w*.32,tl,6);x.fill();x.globalAlpha=hs==='m'?.25:1;}
+    x.fillStyle=PLAY_COL[ln];x.shadowColor=PLAY_COL[ln];x.shadowBlur=P_.fever?18:8;plRR(x,cx-w/2,y-11,w,22,11);x.fill();x.shadowBlur=0;
+    x.fillStyle='rgba(255,255,255,.75)';plRR(x,cx-w/2+6,y-7,w-12,5,3);x.fill();if(n.x2){x.strokeStyle='#fff';x.lineWidth=2;plRR(x,cx-w/2,y-11,w,22,11);x.stroke();}x.globalAlpha=1;}}
+  if(P_.two){x.fillStyle='rgba(255,255,255,.5)';x.fillRect(W/2-1.5,0,3,H);}
+  if(P_.xmas){x.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<46;i++){const sy=((nowp/1000*(18+i%7*6)+i*61)%(hy+20))-10,sx=((i*97.3)%W)+Math.sin(nowp/900+i)*8;x.beginPath();x.arc(sx,sy,1+(i%3)*.7,0,7);x.fill();}}
+  if(t<0){x.fillStyle='#f0d58a';x.font='bold 64px serif';x.textAlign='center';x.fillText(Math.max(1,Math.ceil(-t/.8)),W/2,hy*.45);x.font='14px sans-serif';x.fillStyle='#f5e6c0';x.fillText(P_.duel?P_.duel.rv+P_.duel.say:P_.two?'ふたりとも、線に重なった瞬間に自分の側の列を叩く':'線に重なった瞬間に、その列を叩く',W/2,hy*.45+34,W-16);}
   P_.fx=P_.fx.filter(f=>nowp-f.t<(f.life||600));
   for(const f of P_.fx){const u=(nowp-f.t)/(f.life||600);
     if(f.k==='ban'){x.globalAlpha=Math.min(1,(1-u)*4);x.fillStyle='rgba(20,12,8,.88)';x.fillRect(0,hy*.2-24,W,40);x.fillStyle='#ffe9a8';x.font='bold 17px serif';x.textAlign='center';x.fillText(f.s,W/2,hy*.2+2,W-16);x.globalAlpha=1;continue;}
@@ -279,6 +324,7 @@ const PLAY_LINES=['','「まだ譜面と相談している」','「旋律は聴�
 function plEnd(){
   const P_=PLY;if(!P_||P_.over)return;P_.over=true;cancelAnimationFrame(P_.raf);document.removeEventListener('keydown',P_.onKey);document.removeEventListener('visibilitychange',P_.onVis);
   const N=P_.ch.mine.length,acc=N?(P_.np+P_.ng*.6)/N:0,st=acc>=.95?5:acc>=.85?4:acc>=.7?3:acc>=.5?2:1,fc=P_.nm===0;
+  if(P_.two){plTwoEnd();return;}
   if(P_.con){plConEnd(st,fc);return;}
   if(P_.duel&&P_.duel.ghost){plGhostEnd(st,fc);return;}
   if(P_.duel){plDuelEnd(st,fc);return;}
@@ -314,6 +360,19 @@ function plEnd(){
   r.querySelector('#plShare').onclick=e=>{const url=location.href.split('#')[0].split('?')[0],txt=`『協奏の嵐』で ${P_.m.by}「${P_.m.w}」を弾いた ${plStars(st)} ${P_.score.toLocaleString()}点（${df.n}） ${url}`;
     try{if(navigator.share){navigator.share({text:txt}).catch(()=>{});return;}navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='コピーしました';});}catch(_){}};
   if(P_.bus&&AC&&st>=3){try{const k=(P_.ch.mel[P_.ch.mel.length-1]||{m:[72]}).m[0];for(let i=0;i<st;i++)lvTone(P_.bus,AC.currentTime+.15+i*.12,k+[0,4,7,12,16][i],.5,'piano',.5);}catch(e){}}
+}
+function plTwoEnd(){
+  const P_=PLY,[a,b]=P_.pp,w=a.score===b.score?-1:a.score>b.score?0:1,o=plLoad(),a0=plAchSet(o),df=PLAY_DIFF.find(x=>x.k===P_.dk),r=plRoot();
+  o.two=(o.two||0)+1;plSave(o);
+  const col=(q,nm,cls)=>`<span class="${cls}"><small>${nm}</small><b>${q.score.toLocaleString()}</b><em>PERFECT ${q.np}・MISS ${q.nm}<br>最大コンボ ${q.maxc}</em></span>`;
+  r.innerHTML=`<div class="plwrap plres"><div class="plrt"><small>ふたりで対決・${df.n}</small><b>${P_.m.w}</b></div>
+   <div class="plrs two">${w<0?'引き分け':w===0?'左のひとの勝ち':'右のひとの勝ち'}</div>
+   <div class="plrl">${w<0?'ぴったり同じ点。もう一曲、どうぞ':Math.abs(a.score-b.score)<600?'わずかの差だった。もう一度やれば分からない':'見事な勝ちっぷり。負けたほうは難しさを変えて、もう一度'}</div>
+   <div class="plvsn two">${col(a,'左のひと','a')}<i>—</i>${col(b,'右のひと','b')}</div>
+   ${plAchNew(a0,o)}
+   <button class="btn gold" id="plAgain">もう一度、同じ曲で</button><button class="btn" id="plBack">曲を選ぶ</button></div>`;
+  const id=P_.id,dk=P_.dk;r.querySelector('#plAgain').onclick=()=>plStart(id,dk,false,null,null,true);r.querySelector('#plBack').onclick=plList;
+  if(P_.bus&&AC){try{for(let j=0;j<4;j++)lvTone(P_.bus,AC.currentTime+.15+j*.12,72+[0,4,7,12][j],.5,'piano',.5);}catch(e){}}
 }
 /* 叩くタイミングの癖（早い／遅い）を見せて、ワンタップで合わせられるようにする */
 function plOffAvg(P_){if(P_.dts.length<8||window.PLAY_AUTO)return 0;const a=P_.dts.slice().sort((x,y)=>x-y);return Math.round(a[Math.floor(a.length/2)]*1000);}
@@ -435,7 +494,7 @@ const _titlePL=title;
 title=function(){_titlePL();try{const box=document.querySelector('#main .title');if(!box||box.querySelector('#playBtn'))return;
   const at=box.querySelector('#firstBtn')||[...box.children].find(e=>e.classList.contains('staff'));if(!at)return;
   const o=plLoad(),tot=plTotal(o),b=document.createElement('button');b.className='btn playbtn';b.id='playBtn';
-  b.innerHTML=`<span class="pb1">🎹 名曲を弾く</span><span class="pb2">落ちてくる音符を叩くと、その瞬間に旋律が鳴る。史実の競演に挑む「対決」つき</span><span class="pb3">${tot?`★ ${tot}`:'音が出ます'}</span>`;
+  b.innerHTML=`<span class="pb1">🎹 名曲を弾く</span><span class="pb2">落ちてくる音符を叩くと、その瞬間に旋律が鳴る。史実の競演に挑む「対決」つき</span><span class="pb3">${plSeason()?'🎄 聖夜の曲集':tot?`★ ${tot}`:'音が出ます'}</span>`;
   at.insertAdjacentElement('afterend',b);b.onclick=plOpen;
   if(!window._plVsDone){window._plVsDone=1;const q=new URLSearchParams(location.search).get('vs');if(q)setTimeout(()=>{try{plVsOpen(q);}catch(e){}},50);}}catch(e){}};
 /* ---------- 本編とのつながり：弾き込んだ曲は少し有利 ---------- */

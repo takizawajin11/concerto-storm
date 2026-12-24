@@ -641,6 +641,22 @@ button.plrow:active{background:rgba(240,213,138,.18)}
 .plrx.ach{background:rgba(240,213,138,.22);animation:plpop .5s ease-out}
 .plrx.ach small{display:block;font-size:11px;opacity:.8}
 .plrx.ach.rank b{color:#f0d58a;font-size:16px}
+.plrow.xmas{border-color:rgba(127,214,200,.55);background:linear-gradient(135deg,rgba(20,80,60,.45),rgba(120,30,40,.3))}
+.plmode{display:flex;gap:6px;margin-bottom:6px}
+.plmode .btn{flex:1;padding:8px 4px;font-size:13px}
+.pldnote.two{color:#ffe9a8;opacity:1}
+.plbar.two .p2{min-width:74px}
+.plbar.two .p2 small{display:block}
+.plbar.two .p2 b{font-size:19px;font-variant-numeric:tabular-nums;color:#f0d58a}
+.plbar.two .p2.b{text-align:right}.plbar.two .p2.b b{color:#b9a0f0}
+.plbar.two .plt{text-align:center}
+.plrs.two{font-size:28px;letter-spacing:1px}
+.plvsn.two span{min-width:120px}
+.plvsn.two em{display:block;font-style:normal;font-size:11px;opacity:.8;line-height:1.5;margin-top:4px}
+.plvsn.two .b b{color:#b9a0f0}
+#play.snow{background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 110px 80px,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 190px 20px,rgba(255,255,255,.6),transparent),radial-gradient(2px 2px at 260px 120px,rgba(255,255,255,.45),transparent),radial-gradient(1.5px 1.5px at 70px 150px,rgba(255,255,255,.5),transparent);background-size:300px 180px;animation:plsnow 9s linear infinite}
+@keyframes plsnow{to{background-position:0 180px,0 180px,0 180px,0 180px,0 180px}}
+@media (prefers-reduced-motion:reduce){#play.snow{animation:none}}
 
 #tabs button{font-size:13px;padding:9px 0}
 .rkrow{display:flex;align-items:center;gap:8px;width:100%;margin:5px 0;padding:6px 8px}.rkrow.mine{border:2px solid #e6c56f}.rkno{width:34px;text-align:center;font-size:15px;flex:none}.rank{font-size:40px!important;margin:6px 0}.rank.rS{color:#c07a00!important;text-shadow:0 0 10px #ffd27a!important}.rank.rA{color:#b0404a!important}.rank.rB{color:#3f63a8!important}.rank.rC,.rank.rD{color:#777!important}
@@ -7358,6 +7374,50 @@ lvDef('elise',{t:'Bagatelle, Für Elise',bpm:138,gate:1.2,tim:{mel:'piano',bass:
   bass:'=.5 c3 g3 c4 r:1.5 g2 g3 b3 r:1.5 a2 e3 a3 r:1.5 e2 e3 e4 r:1.5 r:6 '+elLA+'a2+e3+a3:3'}]});
 
 /* =====================================================================
+   聖夜の曲集：きよしこの夜／ひいらぎかざろう／ジングル・ベル／もろびとこぞりて
+   どれも著作権の切れた旋律。書式は 190_live.js と同じ。演目（Pc）と譜面（lvDef）を同じ場所に置く
+   ===================================================================== */
+MOTIFS.stille=[[67,.45],[69,.15],[67,.3],[64,.9],[67,.45],[69,.15],[67,.3],[64,.9]];
+MOTIFS.deck=[[79,.36],[77,.12],[76,.24],[74,.24],[72,.24],[74,.24],[76,.24],[72,.24]];
+MOTIFS.jingle=[[76,.2],[76,.2],[76,.4],[76,.2],[76,.2],[76,.4],[76,.2],[79,.2],[72,.3],[74,.1],[76,.6]];
+MOTIFS.joy=[[74,.3],[73,.22],[71,.08],[69,.45],[67,.15],[66,.3],[64,.3],[62,.6]];
+SCEN.s1781.rep.push(Pc('deck','Welsh traditional: Deck the Halls','Chamber',[Sl('hp','Harp'),Sl('vn','Violin')],[.4,.4,.2],'Classical',null,'deck','piano'));
+SCEN.s1832.rep.push(Pc('stille','Gruber: Silent Night (1818)','Chamber',[Sl('voice','Voice'),Sl(['pf'],'Piano')],[.1,.8,.1],'Romantic',null,'stille','voice'));
+SCEN.s1876.rep.push(Pc('jingle','Pierpont: Jingle Bells (1857)','Chamber',[Sl('voice','Voice'),Sl(['pf'],'Piano')],[.4,.3,.3],'Virtuoso',null,'jingle','voice'));
+SCEN.s1876.rep.push(Pc('joy','Hymn: Joy to the World','Sacred',[Sl('voice','Chorus'),Sl('cond','Conductor'),Sl('br','Brass')],[.2,.6,.2],'Classical',null,'joy','voice'));
+/* ---- きよしこの夜（ハ長調。1拍＝8分音符） ---- */
+const stC='g3 c4 e4 g3 c4 e4 ',stG='g3 b3 f4 g3 b3 f4 ',stF='a3 c4 f4 a3 c4 f4 ';
+const stP='g4:1.5 a4:.5 g4:1 e4:3 ';
+lvDef('stille',{t:'Silent Night',bpm:126,gate:1.15,tim:{mel:'voice',mid:'piano',bass:'piano'},ch:'sing',fin:'soft',segs:[
+ {vol:.7,mel:stP+stP+'d5:2 d5:1 b4:3 c5:2 c5:1 g4:3',mid:stC+stC+stG+stC,bass:'c3:6 c3:6 g2:6 c3:6'},
+ {vol:.8,mel:'a4:2 a4:1 c5:1.5 b4:.5 a4:1 '+stP+'a4:2 a4:1 c5:1.5 b4:.5 a4:1 '+stP,mid:stF+stC+stF+stC,bass:'f2:6 c3:6 f2:6 c3:6'},
+ {vol:.9,mel:'d5:2 d5:1 f5:1.5 d5:.5 b4:1 c5:3 e5:3 c5:1 g4:1 e4:1 g4:1.5 f4:.5 d4:1 c4:6',mid:stG+stC+'g3 c4 e4 g3 b3 f4 e3+g3+c4:6',bass:'g2:6 c3:6 c3:3 g2:3 c2+c3:6'}]});
+/* ---- ひいらぎかざろう（ハ長調） ---- */
+const dkA='g5:1.5 f5:.5 e5:1 d5:1 c5:1 d5:1 e5:1 c5:1 d5:.5 e5:.5 f5:.5 d5:.5 e5:1.5 d5:.5 c5:1 b4:1 c5:2';
+const dkAi='e4+g4:2 e4+g4:2 e4+g4:2 e4+g4:2 d4+f4:2 e4+g4:1 d4+f4:1 e4+g4:1 d4+f4:1 e4+g4:2',dkAb='c3:2 c3:2 c3:2 c3:2 g2:2 c3:1 g2:1 c3:1 g2:1 c3:2';
+lvDef('deck',{t:'Deck the Halls',bpm:138,gate:.85,rit:false,tim:{mel:'piano',mid:'piano',bass:'piano'},ch:'drive',fin:'big',segs:[
+ {vol:.8,mel:dkA+' '+dkA,mid:dkAi+' '+dkAi,bass:dkAb+' '+dkAb},
+ {vol:.7,mel:'d5:1.5 e5:.5 f5:1 d5:1 e5:1.5 f5:.5 g5:1 d5:1 e5:.5 f#5:.5 g5:1 a5:.5 b5:.5 c6:1 b5:1 a5:1 g5:2',
+  mid:'b3+d4:2 b3+d4:2 c4+e4:2 c4+e4:2 c4+e4:2 c4+f#4:2 b3+d4:1 c4+f#4:1 b3+d4:2',bass:'g2:2 g2:2 c3:2 c3:2 c3:2 d3:2 d3:1 d3:1 g2:2'},
+ {vol:1,mel:'g5:1.5 f5:.5 e5:1 d5:1 c5:1 d5:1 e5:1 c5:1 a5:.5 a5:.5 a5:.5 a5:.5 g5:1.5 f5:.5 e5:1 d5:1 c5+e5+c6:2',
+  mid:'e4+g4:2 e4+g4:2 e4+g4:2 e4+g4:2 c4+f4:2 e4+g4:1 d4+f4:1 c4+e4:1 b3+d4:1 c4+e4:2',bass:'c3:2 c3:2 c3:2 c3:2 f2:2 c3:1 g2:1 c3:1 g2:1 c2+c3:2'}]});
+/* ---- ジングル・ベル（ハ長調。くり返しの部分） ---- */
+const jbA='e5 e5 e5:2 e5 e5 e5:2 e5 g5 c5:1.5 d5:.5 e5:4',jbB='f5 f5 f5:1.5 f5:.5 f5 e5 e5 e5:.5 e5:.5';
+const jbC='c3 g2 c3 g2 ',jbCi='r e4+g4 r e4+g4 ',jbFi='r f4+a4 r f4+a4 r f4+a4 r e4+g4 ';
+lvDef('jingle',{t:'Jingle Bells',bpm:164,gate:.8,rit:false,tim:{mel:'voice',mid:'piano',bass:'piano'},ch:'drive',fin:'big',segs:[
+ {vol:.8,mel:jbA,mid:jbCi.repeat(4),bass:jbC.repeat(4)},
+ {vol:.9,mel:jbB+' e5 d5 d5 e5 d5:2 g5:2',mid:jbFi+'r f#4+a4 r f#4+a4 r d4+g4 r d4+g4',bass:'f2 c3 f2 c3 c3 g2 c3 g2 d3 a2 d3 a2 g2 d3 g2 b2'},
+ {vol:1,mel:jbA+' '+jbB+' g5 g5 f5 d5 c5+e5+c6:4',mid:jbCi.repeat(4)+jbFi+'r d4+f4 r d4+f4 e4+g4:4',bass:jbC.repeat(4)+'f2 c3 f2 c3 c3 g2 c3 g2 g2 d3 g2 b2 c2+c3:4'}]});
+/* ---- もろびとこぞりて（ニ長調。旋律は「アンティオーク」） ---- */
+const jyD='f#3+a3:2 ',jyR='d5:.5 c#5:.5 b4:.5 a4:.5 ';
+lvDef('joy',{t:'Joy to the World',bpm:92,gate:.95,tim:{mel:'voice',mid:'piano',bass:'cello'},ch:'any',fin:'big',segs:[
+ {vol:.9,mel:'d5:1 c#5:.75 b4:.25 a4:1.5 g4:.5 f#4:1 e4:1 d4:1.5 a4:.5 b4:1.5 b4:.5 c#5:1.5 c#5:.5 d5:1.5 d5:.5',
+  mid:jyD+jyD+'e3+g3:2 '+jyD+'g3+b3:2 e3+a3:2 '+jyD,bass:'d3:2 d3:2 a2:1 a2:1 d3:2 g2:2 a2:2 d3:2'},
+ {vol:.8,mel:jyR+'a4:.75 g4:.25 f#4:.5 d5:.5 '+jyR+'a4:.75 g4:.25 f#4:.5 f#4:.5 f#4:.5 f#4:.5 f#4:.5 f#4:.25 g4:.25 a4:1.5 g4:.25 f#4:.25 e4:.5 e4:.5 e4:.5 e4:.25 f#4:.25 g4:1.5 f#4:.25 e4:.25',
+  mid:jyD.repeat(6)+'e3+a3:2 e3+g3:2',bass:'d3:2 d3:2 d3:2 d3:2 d3:2 d3:2 a2:2 a2:2'},
+ {vol:1.1,mel:'d4:.5 d5:1 b4:.5 a4:.75 g4:.25 f#4:.5 g4:.5 f#4:1 e4:1 d4+f#4+d5:2',mid:'f#3+a3:1 g3+b3:1 f#3+a3:2 f#3+a3:1 e3+g3:1 f#3+a3:2',bass:'d3:1 g2:1 a2:2 d3:1 a2:1 d2+d3:2'}]});
+
+/* =====================================================================
    もしもの音楽史：5つの時代を一本につなぐ
    ・結末を迎えるたび、その時代の記録を localStorage 'concertoStormEN_Saga' に残す（時代ごとに最高点の1件）
    ・あとの時代を始めると、前の時代の遺産が受け継がれる
@@ -7785,6 +7845,10 @@ const _titleLG=title;title=function(){_titleLG();try{const t=document.querySelec
    ===================================================================== */
 const PLAY_KEY='concertoStormEN_Play';
 const PLAY_META={
+  stille:{by:'Gruber',w:'Silent Night',tim:'voice'},
+  deck:{by:'Welsh traditional',w:'Deck the Halls',tim:'piano'},
+  jingle:{by:'Pierpont',w:'Jingle Bells',tim:'voice'},
+  joy:{by:'Hymn',w:'Joy to the World',tim:'voice'},
   k265:{by:'Mozart',w:'Twinkle Variations',tim:'piano'},
   minuetg:{by:'Petzold',w:'Minuet in G',tim:'piano'},
   swan:{by:'Tchaikovsky',w:'Swan Lake',tim:'flute'},
@@ -7805,6 +7869,10 @@ const PLAY_META={
   k331:{by:'Mozart',w:'Rondo alla turca',tim:'piano'},
   cap24:{by:'Paganini',w:'Caprice No. 24',tim:'violin'}};
 const PLAY_ORDER=['k265','gymno','wiegen','minuetg','surprise','b9','swan','bwv147','elise','noct92','b5','orphee','sym40','k525','danube','seasons','cellosuite','k331','cap24'];
+const PLAY_XMAS=['stille','deck','jingle','joy'];
+/* 聖夜の季節：12月1日〜1月6日（公現祭）。window.PLAY_DATE='2026-12-24' で確かめられる */
+const plDate=()=>window.PLAY_DATE?new Date(window.PLAY_DATE+'T12:00:00'):new Date();
+const plSeason=()=>{const d=plDate(),m=d.getMonth()+1;return m===12||(m===1&&d.getDate()<=6);};
 const PLAY_DIFF=[{k:'e',n:'Easy',gap:.42},{k:'n',n:'Normal',gap:.24},{k:'h',n:'Virtuoso',gap:.1}];
 const PLAY_INST=[['auto','Auto'],['violin','Violin'],['cello','Cello'],['flute','Flute'],['voice','Voice'],['piano','Piano']];
 const plInstName=k=>(PLAY_INST.find(x=>x[0]===k)||PLAY_INST[0])[1];
@@ -7842,16 +7910,16 @@ const PLAY_DUELS=[
 const PLAY_GTXT={flee:'if you are ahead at this point, your rival flees',late:'notes stay hidden until they are close to the line',flip:'the lanes are mirrored left to right',fast:'the notes fall faster',dense:'you play every note of the melody'};
 const PLAY_RP=[.55,.58,.62,.66,.7,.73,.78,.82];
 const plPts=(kind,combo,fever,x2)=>Math.round((kind==='p'?100:60)*(1+Math.min(combo,50)/50)*(fever?2:1)*(x2?2:1));
-let PLY=null;
+let PLY=null,plTwoOn=false;
 function plLoad(){try{const o=JSON.parse(localStorage.getItem(PLAY_KEY)||'{}');o.best=o.best||{};o.daily=o.daily||{};o.duel=o.duel||{};return o;}catch(e){return{best:{},daily:{},duel:{}};}}
 function plSave(o){try{localStorage.setItem(PLAY_KEY,JSON.stringify(o));}catch(e){}}
 const plIds=()=>PLAY_ORDER.filter(id=>LIVE[id]);
 function plBest(o,id){const b=o.best[id]||{};let st=0;for(const k in b)st=Math.max(st,b[k].st||0);return st;}
 function plTotal(o){return plIds().reduce((a,id)=>a+plBest(o,id),0);}
 const plNeed=i=>i<3?0:(i-2)*3;
-function plToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function plDailyId(day){let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%100003;const ids=plIds();return ids[h%ids.length];}
-function plYesterday(){const d=new Date(Date.now()-864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function plToday(){const d=plDate();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function plDailyId(day){const md=day.slice(5);if((md==='12-24'||md==='12-25')&&LIVE.stille)return'stille';if(md==='12-31'&&LIVE.b9)return'b9';if(md==='01-01'&&LIVE.joy)return'joy';let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%100003;const ids=plIds();return ids[h%ids.length];}
+function plYesterday(){const d=new Date(plDate().getTime()-864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 const plPlayed=o=>plIds().filter(id=>o.best[id]&&Object.keys(o.best[id]).length).length;
 const plFcH=o=>plIds().filter(id=>((o.best[id]||{}).h||{}).fc).length;
 const plDuelWon=(o,k)=>PLAY_DUELS.filter(d=>{const w=o.duel[d.id]||{};return k?w[k]:(w.e||w.n||w.h);}).length;
@@ -7872,6 +7940,8 @@ const PLAY_ACH=[
   {k:'vs1',n:'Accept',d:'Win one challenge',f:o=>[(o.vs||{}).w||0,1]},
   {k:'vs5',n:'Worthy rivals',d:'Win five challenges',f:o=>[(o.vs||{}).w||0,5]},
   {k:'sent',n:'Gauntlet Thrown',d:'Create and send a challenge',f:o=>[o.sent||0,1]},
+  {k:'xmas',n:'Christmas Minstrel',d:'Play all four pieces of the Christmas Collection',f:o=>[PLAY_XMAS.filter(id=>o.best[id]&&Object.keys(o.best[id]).length).length,PLAY_XMAS.length]},
+  {k:'two',n:'Four Hands',d:'Play one piece as a pair',f:o=>[o.two||0,1]},
   {k:'con1',n:'On Stage',d:'Play a concert yourself in the main game',f:o=>[(o.con||{}).n||0,1]},
   {k:'con5',n:'Ovation',d:'Earn ★5 playing a concert yourself in the main game',f:o=>[(o.con||{}).best>=5?1:0,1]}];
 const PLAY_RANK=[[0,'Apprentice'],[2,'Musician'],[5,'Principal'],[9,'Virtuoso'],[13,'Maestro'],[17,'Immortal of music']];
@@ -7909,27 +7979,36 @@ function plList(){
   const drow=(d,i)=>{const open=i===0||dwon(PLAY_DUELS[i-1])>0,w=o.duel[d.id]||{};
     if(!open)return`<div class="plrow lock"><div class="pln"><b>🔒 ${d.y}</b><small>Win the previous duel to unlock</small></div></div>`;
     return`<button class="plrow duel" data-du="${d.id}"><div class="pln"><b>${d.me} vs ${d.rv}</b><small>${d.y} · ${d.at}</small></div><div class="pls"><span class="st">${PLAY_DIFF.map(x=>w[x.k]?'●':'○').join('')}</span><small>${w[dk]?'Won':'Not won yet'}</small></div></button>`;};
+  const xrow=id=>{if(!LIVE[id])return'';const m=PLAY_META[id],b=(o.best[id]||{})[dk];
+    return`<button class="plrow xmas" data-pl="${id}"><div class="pln"><b>${m.w}</b><small>${m.by} · ${Math.round(plChart(id,9).len)} s</small></div><div class="pls">${b?`<span class="st">${plStars(b.st)}</span><small>${b.s.toLocaleString()} pts${b.fc?' 👑':''}</small>`:'<small>Not played yet</small>'}</div></button>`;};
+  const xsec=`<div class="plsec">🎄 Christmas Collection<small>${plSeason()?'Pieces for the season from Christmas to Epiphany. ':''}Fun to play as a pair, too. These ★ do not count towards unlocking pieces</small></div><div class="pllist">${PLAY_XMAS.map(xrow).join('')}</div>`;
   const dm=PLAY_META[did];
   r.innerHTML=`<div class="plwrap">
    <div class="plhead"><div><b>🎹 Play the Classics</b><small>Tap the moment a note meets the line. The melody sounds under your fingers</small></div><button class="btn" id="plX">✕ Back</button></div>
-   <div class="pltot"><span>★ ${tot}<small> / ${ids.length*5}</small></span><span>🔥 ${streak}-day streak</span></div>
+   <div class="pltot"><span>★ ${tot}<small> / ${ids.length*5}</small></span><span>🔥 Streak: ${streak} -day streak</span></div>
    <details class="plach"><summary>Title: <b>${plRank(o)}</b><small>Medals ${ach.length} / ${PLAY_ACH.length}</small></summary>${PLAY_ACH.map(a=>{const [c,g]=a.f(o),ok=c>=g;return`<div class="${ok?'ok':''}"><span>${ok?'🎖':' ·'} ${a.n}</span><small>${a.d}${ok?'':` (${Math.min(c,g)}/${g})`}</small></div>`;}).join('')}</details>
    ${soundOn?'':'<button class="btn gold" id="plSnd">♪ Sound is off. Tap here to turn it on</button>'}
    <button class="pldaily${dDone?' done':''}" data-pl="${did}" data-daily="1"><span>Piece of the day${dDone?' (done)':''}</span><b>${dm.w}</b><small>${dm.by}　Play it once a day to extend your streak. Playable even if the piece is still locked</small></button>
+   ${plSeason()?xsec:''}
    <div class="plsec">⚔ Duels of History<small>Real contests between real musicians. Play the same piece and fight for the audience</small></div>
    <div class="pllist">${PLAY_DUELS.map(drow).join('')}</div>
-   <div class="plsec">♪ Play solo</div>
+   <div class="plsec">♪ Play a piece</div>
+   <div class="plmode"><button class="btn${plTwoOn?'':' gold'}" data-two="0">Solo</button><button class="btn${plTwoOn?' gold':''}" data-two="1">👥 Two-player duel (one device)</button></div>
+   ${plTwoOn?'<div class="pldnote two">Take the left and right halves of the screen and play the same piece at once. On a keyboard: D and F on the left, J and K on the right. The higher score wins</div>':''}
    <div class="pldiff">${PLAY_DIFF.map(d=>`<button class="btn${d.k===dk?' gold':''}" data-pd="${d.k}">${d.n}</button>`).join('')}</div>
    <div class="plinst"><span>Your instrument</span>${PLAY_INST.map(x=>`<button class="btn${x[0]===(o.inst||'auto')?' gold':''}" data-pin="${x[0]}">${x[1]}</button>`).join('')}</div>
    <div class="pldnote">Difficulty also applies to duels. ${dk==='e'?'Easy: you play only the main beats. The orchestra fills in the notes between':dk==='n'?'Normal: you play everything except the fastest notes':'Virtuoso: you play every note of the melody'}</div>
    <div class="pllist">${ids.map(row).join('')}</div>
+   ${plSeason()?'':xsec}
    ${o.off?`<div class="plfoot">Tap timing offset: ${o.off>0?'+':''}${o.off} ms <button class="btn" id="plOff0">Clear offset</button></div>`:''}
    <div class="plfoot">Earn ★4 or more and the piece becomes one you have mastered: it is received a little better at concerts in the main game.</div></div>`;
   r.querySelector('#plX').onclick=plClose;
   const o0=r.querySelector('#plOff0');if(o0)o0.onclick=()=>{const q=plLoad();q.off=0;plSave(q);plList();};
   const sb=r.querySelector('#plSnd');if(sb)sb.onclick=()=>{soundOn=true;try{updSnd();ac();}catch(e){}plList();};
   r.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{const q=plLoad();q.diff=b.dataset.pd;plSave(q);plList();});
-  r.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>plStart(b.dataset.pl,dk,!!b.dataset.daily));
+  r.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>plStart(b.dataset.pl,dk,!!b.dataset.daily&&!plTwoOn,null,null,plTwoOn));
+  r.querySelectorAll('[data-two]').forEach(b=>b.onclick=()=>{plTwoOn=b.dataset.two==='1';plList();});
+  r.classList.toggle('snow',plSeason());
   r.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{const q=plLoad();q.inst=b.dataset.pin;plSave(q);plList();});
   r.querySelectorAll('[data-du]').forEach(b=>b.onclick=()=>plDuel(b.dataset.du,dk));
 }
@@ -7949,15 +8028,18 @@ function plStop(){
   if(PLY.onKey)document.removeEventListener('keydown',PLY.onKey);
   if(PLY.onVis)document.removeEventListener('visibilitychange',PLY.onVis);
 }
-function plStart(id,dk,daily,duel,con){
+function plStart(id,dk,daily,duel,con,two){
   plStop();const df=PLAY_DIFF.find(d=>d.k===dk)||PLAY_DIFF[0],ch=plChart(id,df.gap,duel&&duel.g),m=PLAY_META[id],r=plRoot();
-  r.innerHTML=`<div class="plgame"><div class="plbar"><div class="plt"><b>${duel?`${duel.me} vs ${duel.rv}`:m.w}</b><small>${duel?m.w:m.by} · ${df.n}</small></div><div class="plsc"><b id="plScore">0</b><small>pts</small></div><button class="btn" id="plQ">✕</button></div>
+  r.classList.remove('snow');
+  r.innerHTML=two?`<div class="plgame"><div class="plbar two"><div class="p2 a"><small>Left player</small><b id="plS0">0</b></div><div class="plt"><b>${m.w}</b><small>${df.n}</small></div><div class="p2 b"><small>Right player</small><b id="plS1">0</b></div><button class="btn" id="plQ">✕</button></div><canvas id="plCv"></canvas></div>`:`<div class="plgame"><div class="plbar"><div class="plt"><b>${duel?`${duel.me} vs ${duel.rv}`:m.w}</b><small>${duel?m.w:m.by} · ${df.n}</small></div><div class="plsc"><b id="plScore">0</b><small>pts</small></div><button class="btn" id="plQ">✕</button></div>
    <div class="plfev"><i id="plFev"></i><span>Audience heat</span></div>${duel?`<div class="pldu"><span>${duel.me}</span><div><i id="plDu"></i></div><span>${duel.rv}</span></div>`:''}<canvas id="plCv"></canvas></div>`;
   const cv=r.querySelector('#plCv'),lead=2.4,now0=performance.now()/1000;
   PLY={id,dk,daily,ch,m,cv,cx:cv.getContext('2d'),t0:now0+lead,score:0,combo:0,maxc:0,np:0,ng:0,nm:0,fev:0,fever:false,fx:[],flash:[0,0,0,0],over:false,tim:(duel&&duel.tim)||(LIVE[id].tim&&LIVE[id].tim.mel)||m.tim,bus:null,a0:0,duel:duel||null,con:con||null,dts:[],off:(plLoad().off||0)/1000,rs:0,rc:0,fled:false,gst:0,
     rp:duel?(PLAY_RP[PLAY_DUELS.indexOf(duel)]||.6)+({e:0,n:.04,h:.08})[dk]:0};
+  if(two){PLY.two=true;PLY.pp=[0,1].map(()=>({score:0,combo:0,maxc:0,np:0,ng:0,nm:0}));for(const n of ch.mine){n.l2=n.lane>>1;n.h=[0,0];}}
+  PLY.xmas=PLAY_XMAS.includes(id);
   const myInst=plLoad().inst||'auto';PLY.inst='auto';
-  if(!con&&!(duel&&!duel.ghost)&&myInst!=='auto'){PLY.inst=myInst;PLY.tim=myInst;if(myInst==='cello'){const av=ch.mel.reduce((a,n)=>a+n.m[0],0)/Math.max(1,ch.mel.length);if(av>62)for(const n of ch.mel)n.m=n.m.map(x=>x-12);}}
+  if(!two&&!con&&!(duel&&!duel.ghost)&&myInst!=='auto'){PLY.inst=myInst;PLY.tim=myInst;if(myInst==='cello'){const av=ch.mel.reduce((a,n)=>a+n.m[0],0)/Math.max(1,ch.mel.length);if(av>62)for(const n of ch.mel)n.m=n.m.map(x=>x-12);}}
   const c=ac();
   if(c){try{PLY.bus=c.createGain();PLY.bus.gain.value=1;PLY.bus.connect(MASTER);PLY.a0=c.currentTime+lead-Math.min(.25,c.outputLatency||c.baseLatency||0);
     let cast=null;if(con){try{cast=lvCast(con.p,con.L,con.ev,LIVE[id]).cast;const w=(cast.mel||[]).filter(x=>x.id)[0];if(w&&LV_TIM[w.r])PLY.tim=LV_TIM[w.r];}catch(e){cast=null;}}
@@ -8004,8 +8086,28 @@ function plRival(t){
     if(k==='m')P_.rc=0;else{P_.rc++;P_.rs+=plPts(k,P_.rc,false,n.x2);}}
   plDuBar();
 }
+function plHit2(n,side,kind){
+  const P_=PLY,q=P_.pp[side],lane=side*2+n.l2;n.h[side]=kind;
+  if(kind==='m'){q.nm++;q.combo=0;}else{if(kind==='p')q.np++;else q.ng++;q.combo++;q.maxc=Math.max(q.maxc,q.combo);q.score+=plPts(kind,q.combo,false,false);
+    const el=document.getElementById('plS'+side);if(el)el.textContent=q.score.toLocaleString();
+    if(P_.bus&&AC){try{for(const p of n.m)lvTone(P_.bus,AC.currentTime,p-(side?12:0),n.d,P_.tim,n.vol*.75);}catch(e){}}
+    P_.fx.push({k:'ring',t:performance.now(),lane});}
+  P_.fx.push({k:'txt',s:kind==='p'?'PERFECT':kind==='g'?'GOOD':'MISS',t:performance.now(),lane,c:kind});
+}
+function plTap2(lane){
+  const P_=PLY,side=lane>>1,l2=lane&1,t=plNow()-P_.off;let best=null;
+  for(const n of P_.ch.mine){if(n.h[side]||n.l2!==l2)continue;const dt=Math.abs(n.t-t);if(dt<=PLAY_WIN.g&&(!best||dt<Math.abs(best.t-t)))best=n;if(n.t-t>PLAY_WIN.g)break;}
+  if(best)plHit2(best,side,Math.abs(best.t-t)<=PLAY_WIN.p?'p':'g');
+}
+function plFrame2(t){
+  const P_=PLY,au=window.PLAY_AUTO;
+  for(const n of P_.ch.mine){if(n.h[0]&&n.h[1])continue;if(n.t>t+.3)break;
+    for(const side of [0,1]){if(n.h[side])continue;
+      if(au&&(side===0||au===1)&&t>=n.t){P_.flash[side*2+n.l2]=performance.now();plHit2(n,side,'p');}
+      else if(t-P_.off>n.t+PLAY_WIN.g)plHit2(n,side,'m');}}
+}
 function plTap(lane){
-  if(!PLY||PLY.over)return;PLY.flash[lane]=performance.now();const t=plNow()-PLY.off;let best=null;
+  if(!PLY||PLY.over)return;PLY.flash[lane]=performance.now();if(PLY.two){plTap2(lane);return;}const t=plNow()-PLY.off;let best=null;
   for(const n of PLY.ch.mine){if(n.hit||n.lane!==lane)continue;const dt=Math.abs(n.t-t);if(dt<=PLAY_WIN.g&&(!best||dt<Math.abs(best.t-t)))best=n;if(n.t-t>PLAY_WIN.g)break;}
   if(!best)return;
   if(PLY.bus&&AC){try{for(const p of best.m)lvTone(PLY.bus,AC.currentTime,p,best.d,PLY.tim,best.vol);}catch(e){}}
@@ -8015,7 +8117,7 @@ function plTap(lane){
 function plFrame(){
   const P_=PLY;if(!P_||P_.over)return;const t=plNow(),ch=P_.ch;
   if(P_.cv.clientWidth!==P_.W||P_.cv.clientHeight!==P_.H)P_.fit();
-  for(const n of ch.mine){if(n.hit)continue;
+  if(P_.two)plFrame2(t);else for(const n of ch.mine){if(n.hit)continue;
     if(window.PLAY_AUTO&&t>=n.t){if(P_.bus&&AC){try{for(const p of n.m)lvTone(P_.bus,AC.currentTime,p,n.d,P_.tim,n.vol);}catch(e){}}P_.flash[n.lane]=performance.now();plJudge(n,'p');}
     else if(t-P_.off>n.t+PLAY_WIN.g)plJudge(n,'m');else if(n.t>t+.3)break;}
   if(P_.duel)plRival(t);
@@ -8037,13 +8139,16 @@ function plDraw(t){
   const inG=P_.duel&&P_.gst===2&&P_.duel.g!=='flee';if(inG){x.strokeStyle='rgba(255,233,168,.8)';x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,hy-3);}
   for(const n of P_.ch.mel){const y=hy-(n.t-t)*sp*(n.sp||1);if(y<-60){if(n.t-t>3)break;continue;}if(y>H+40)continue;if(n.late&&y<hy*.52)continue;
     if(!n.me){if(y<hy){x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.arc(W/2+((Math.max(...n.m)%7)-3)*lw*.22,y,3,0,7);x.fill();}continue;}
-    if(n.hit&&n.hit!=='m')continue;
-    const cx=n.lane*lw+lw/2,w=lw*.8,tl=Math.min(n.d*sp*.8,70);
-    x.globalAlpha=n.hit==='m'?.25:1;
-    if(tl>26){x.fillStyle=PLAY_COL[n.lane];x.globalAlpha*=.35;plRR(x,cx-w*.16,y-tl,w*.32,tl,6);x.fill();x.globalAlpha=n.hit==='m'?.25:1;}
-    x.fillStyle=PLAY_COL[n.lane];x.shadowColor=PLAY_COL[n.lane];x.shadowBlur=P_.fever?18:8;plRR(x,cx-w/2,y-11,w,22,11);x.fill();x.shadowBlur=0;
-    x.fillStyle='rgba(255,255,255,.75)';plRR(x,cx-w/2+6,y-7,w-12,5,3);x.fill();if(n.x2){x.strokeStyle='#fff';x.lineWidth=2;plRR(x,cx-w/2,y-11,w,22,11);x.stroke();}x.globalAlpha=1;}
-  if(t<0){x.fillStyle='#f0d58a';x.font='bold 64px serif';x.textAlign='center';x.fillText(Math.max(1,Math.ceil(-t/.8)),W/2,hy*.45);x.font='14px sans-serif';x.fillStyle='#f5e6c0';x.fillText(P_.duel?P_.duel.rv+P_.duel.say:'Tap the lane the moment a note meets the line',W/2,hy*.45+34,W-16);}
+    for(const [ln,hs] of (P_.two?[[n.l2,n.h[0]],[2+n.l2,n.h[1]]]:[[n.lane,n.hit]])){
+    if(hs&&hs!=='m')continue;
+    const cx=ln*lw+lw/2,w=lw*.8,tl=Math.min(n.d*sp*.8,70);
+    x.globalAlpha=hs==='m'?.25:1;
+    if(tl>26){x.fillStyle=PLAY_COL[ln];x.globalAlpha*=.35;plRR(x,cx-w*.16,y-tl,w*.32,tl,6);x.fill();x.globalAlpha=hs==='m'?.25:1;}
+    x.fillStyle=PLAY_COL[ln];x.shadowColor=PLAY_COL[ln];x.shadowBlur=P_.fever?18:8;plRR(x,cx-w/2,y-11,w,22,11);x.fill();x.shadowBlur=0;
+    x.fillStyle='rgba(255,255,255,.75)';plRR(x,cx-w/2+6,y-7,w-12,5,3);x.fill();if(n.x2){x.strokeStyle='#fff';x.lineWidth=2;plRR(x,cx-w/2,y-11,w,22,11);x.stroke();}x.globalAlpha=1;}}
+  if(P_.two){x.fillStyle='rgba(255,255,255,.5)';x.fillRect(W/2-1.5,0,3,H);}
+  if(P_.xmas){x.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<46;i++){const sy=((nowp/1000*(18+i%7*6)+i*61)%(hy+20))-10,sx=((i*97.3)%W)+Math.sin(nowp/900+i)*8;x.beginPath();x.arc(sx,sy,1+(i%3)*.7,0,7);x.fill();}}
+  if(t<0){x.fillStyle='#f0d58a';x.font='bold 64px serif';x.textAlign='center';x.fillText(Math.max(1,Math.ceil(-t/.8)),W/2,hy*.45);x.font='14px sans-serif';x.fillStyle='#f5e6c0';x.fillText(P_.duel?P_.duel.rv+P_.duel.say:P_.two?'Both of you: tap a lane on your own side the moment a note meets the line':'Tap the lane the moment a note meets the line',W/2,hy*.45+34,W-16);}
   P_.fx=P_.fx.filter(f=>nowp-f.t<(f.life||600));
   for(const f of P_.fx){const u=(nowp-f.t)/(f.life||600);
     if(f.k==='ban'){x.globalAlpha=Math.min(1,(1-u)*4);x.fillStyle='rgba(20,12,8,.88)';x.fillRect(0,hy*.2-24,W,40);x.fillStyle='#ffe9a8';x.font='bold 17px serif';x.textAlign='center';x.fillText(f.s,W/2,hy*.2+2,W-16);x.globalAlpha=1;continue;}
@@ -8055,6 +8160,7 @@ const PLAY_LINES=['','“Still negotiating with the score.”','“The tune was 
 function plEnd(){
   const P_=PLY;if(!P_||P_.over)return;P_.over=true;cancelAnimationFrame(P_.raf);document.removeEventListener('keydown',P_.onKey);document.removeEventListener('visibilitychange',P_.onVis);
   const N=P_.ch.mine.length,acc=N?(P_.np+P_.ng*.6)/N:0,st=acc>=.95?5:acc>=.85?4:acc>=.7?3:acc>=.5?2:1,fc=P_.nm===0;
+  if(P_.two){plTwoEnd();return;}
   if(P_.con){plConEnd(st,fc);return;}
   if(P_.duel&&P_.duel.ghost){plGhostEnd(st,fc);return;}
   if(P_.duel){plDuelEnd(st,fc);return;}
@@ -8090,6 +8196,19 @@ function plEnd(){
   r.querySelector('#plShare').onclick=e=>{const url=location.href.split('#')[0].split('?')[0],txt=`I played ${P_.m.by}’s ${P_.m.w} in Concerto Storm ${plStars(st)} ${P_.score.toLocaleString()} pts (${df.n}) ${url}`;
     try{if(navigator.share){navigator.share({text:txt}).catch(()=>{});return;}navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Copied';});}catch(_){}};
   if(P_.bus&&AC&&st>=3){try{const k=(P_.ch.mel[P_.ch.mel.length-1]||{m:[72]}).m[0];for(let i=0;i<st;i++)lvTone(P_.bus,AC.currentTime+.15+i*.12,k+[0,4,7,12,16][i],.5,'piano',.5);}catch(e){}}
+}
+function plTwoEnd(){
+  const P_=PLY,[a,b]=P_.pp,w=a.score===b.score?-1:a.score>b.score?0:1,o=plLoad(),a0=plAchSet(o),df=PLAY_DIFF.find(x=>x.k===P_.dk),r=plRoot();
+  o.two=(o.two||0)+1;plSave(o);
+  const col=(q,nm,cls)=>`<span class="${cls}"><small>${nm}</small><b>${q.score.toLocaleString()}</b><em>PERFECT ${q.np} · MISS ${q.nm}<br>max combo ${q.maxc}</em></span>`;
+  r.innerHTML=`<div class="plwrap plres"><div class="plrt"><small>Two-player duel · ${df.n}</small><b>${P_.m.w}</b></div>
+   <div class="plrs two">${w<0?'A draw':w===0?'Left player wins':'Right player wins'}</div>
+   <div class="plrl">${w<0?'Exactly the same score. Another piece, please':Math.abs(a.score-b.score)<600?'It was close. Another round could go either way':'A handsome win. The loser may change the difficulty and try again'}</div>
+   <div class="plvsn two">${col(a,'Left player','a')}<i>—</i>${col(b,'Right player','b')}</div>
+   ${plAchNew(a0,o)}
+   <button class="btn gold" id="plAgain">Once more, same piece</button><button class="btn" id="plBack">Choose a piece</button></div>`;
+  const id=P_.id,dk=P_.dk;r.querySelector('#plAgain').onclick=()=>plStart(id,dk,false,null,null,true);r.querySelector('#plBack').onclick=plList;
+  if(P_.bus&&AC){try{for(let j=0;j<4;j++)lvTone(P_.bus,AC.currentTime+.15+j*.12,72+[0,4,7,12][j],.5,'piano',.5);}catch(e){}}
 }
 /* 叩くタイミングの癖（早い／遅い）を見せて、ワンタップで合わせられるようにする */
 function plOffAvg(P_){if(P_.dts.length<8||window.PLAY_AUTO)return 0;const a=P_.dts.slice().sort((x,y)=>x-y);return Math.round(a[Math.floor(a.length/2)]*1000);}
@@ -8211,7 +8330,7 @@ const _titlePL=title;
 title=function(){_titlePL();try{const box=document.querySelector('#main .title');if(!box||box.querySelector('#playBtn'))return;
   const at=box.querySelector('#firstBtn')||[...box.children].find(e=>e.classList.contains('staff'));if(!at)return;
   const o=plLoad(),tot=plTotal(o),b=document.createElement('button');b.className='btn playbtn';b.id='playBtn';
-  b.innerHTML=`<span class="pb1">🎹 Play the Classics</span><span class="pb2">Tap the falling notes and the melody sounds at that instant. Now with duels drawn from history</span><span class="pb3">${tot?`★ ${tot}`:'Sound on'}</span>`;
+  b.innerHTML=`<span class="pb1">🎹 Play the Classics</span><span class="pb2">Tap the falling notes and the melody sounds at that instant. Now with duels drawn from history</span><span class="pb3">${plSeason()?'🎄 Christmas Collection':tot?`★ ${tot}`:'Sound on'}</span>`;
   at.insertAdjacentElement('afterend',b);b.onclick=plOpen;
   if(!window._plVsDone){window._plVsDone=1;const q=new URLSearchParams(location.search).get('vs');if(q)setTimeout(()=>{try{plVsOpen(q);}catch(e){}},50);}}catch(e){}};
 /* ---------- 本編とのつながり：弾き込んだ曲は少し有利 ---------- */

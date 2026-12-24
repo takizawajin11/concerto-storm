@@ -101,3 +101,19 @@ button.plrow:active{background:rgba(240,213,138,.18)}
 .plrx.ach{background:rgba(240,213,138,.22);animation:plpop .5s ease-out}
 .plrx.ach small{display:block;font-size:11px;opacity:.8}
 .plrx.ach.rank b{color:#f0d58a;font-size:16px}
+.plrow.xmas{border-color:rgba(127,214,200,.55);background:linear-gradient(135deg,rgba(20,80,60,.45),rgba(120,30,40,.3))}
+.plmode{display:flex;gap:6px;margin-bottom:6px}
+.plmode .btn{flex:1;padding:8px 4px;font-size:13px}
+.pldnote.two{color:#ffe9a8;opacity:1}
+.plbar.two .p2{min-width:74px}
+.plbar.two .p2 small{display:block}
+.plbar.two .p2 b{font-size:19px;font-variant-numeric:tabular-nums;color:#f0d58a}
+.plbar.two .p2.b{text-align:right}.plbar.two .p2.b b{color:#b9a0f0}
+.plbar.two .plt{text-align:center}
+.plrs.two{font-size:28px;letter-spacing:1px}
+.plvsn.two span{min-width:120px}
+.plvsn.two em{display:block;font-style:normal;font-size:11px;opacity:.8;line-height:1.5;margin-top:4px}
+.plvsn.two .b b{color:#b9a0f0}
+#play.snow{background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 110px 80px,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 190px 20px,rgba(255,255,255,.6),transparent),radial-gradient(2px 2px at 260px 120px,rgba(255,255,255,.45),transparent),radial-gradient(1.5px 1.5px at 70px 150px,rgba(255,255,255,.5),transparent);background-size:300px 180px;animation:plsnow 9s linear infinite}
+@keyframes plsnow{to{background-position:0 180px,0 180px,0 180px,0 180px,0 180px}}
+@media (prefers-reduced-motion:reduce){#play.snow{animation:none}}
