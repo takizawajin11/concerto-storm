@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>この満員のホールで、拍手したのは私だけ。</title>
+<meta name="description" content="曲が終わったと思ったら拍手。まだ続いていたら、あなたのソロです。">
+<meta property="og:title" content="この満員のホールで、拍手したのは私だけ。"><meta property="og:description" content="曲が終わったと思ったら拍手。まだ続いていたら、あなたのソロです。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://takizawajin11.github.io/concerto-storm/pop/hakushu/">
+<meta property="og:image" content="https://takizawajin11.github.io/concerto-storm/pop/hakushu/og.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#1d0f12;color:#fff;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{position:relative;height:100dvh;max-width:560px;margin:0 auto;overflow:hidden;background:#1d0f12}
+#hall{position:absolute;inset:0;width:100%;height:100%}
+.top{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.tag{background:rgba(20,12,12,.82);border-radius:9px;padding:7px 13px;font-weight:800;font-size:14px}
+#clap{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(82%,380px);height:92px;border:0;border-radius:46px;background:#f2b632;color:#241a08;font-family:inherit;font-weight:900;font-size:27px;box-shadow:0 7px 0 #a87510;touch-action:none}
+#clap:active{transform:translate(-50%,6px);box-shadow:0 1px 0 #a87510}#clap:focus-visible{outline:4px solid #fff}
+.pan{position:absolute;inset:0;background:rgba(18,8,10,.8);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:14px;overflow:auto}
+.pan.low{justify-content:flex-end;background:linear-gradient(rgba(18,8,10,0) 22%,rgba(18,8,10,.94) 52%);padding-bottom:calc(20px + env(safe-area-inset-bottom));gap:9px}
+h1{font-size:28px;line-height:1.5;font-weight:900}h2{font-size:31px;font-weight:900;line-height:1.35}
+p{font-size:15px;line-height:1.75}.sm{font-size:12.5px;opacity:.8;line-height:1.65}.big{font-size:20px;font-weight:800;color:#ffd970}
+.b{display:block;width:100%;max-width:360px;border:0;border-radius:28px;padding:14px;font-family:inherit;font-weight:800;font-size:16.5px;background:#fff;color:#1b1613;cursor:pointer}.b.y{background:#f2b632}.b.g{background:rgba(255,255,255,.16);color:#fff}
+.hide{display:none!important}
+.play .bow{animation:bow .3s ease-in-out infinite alternate}@keyframes bow{from{transform:translate(-5px,3px)}to{transform:translate(7px,-4px)}}
+.play .cond{animation:cond .45s ease-in-out infinite alternate}@keyframes cond{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.face,.stand,.spot{opacity:0}.caught .face{opacity:1}.caught .back.t{opacity:0}.caught .stand,.caught .spot{opacity:1}.caught .sit{opacity:0}
+.bravo .stand{opacity:1}.bravo .sit{opacity:0}
+.stand .arm{animation:arm .16s linear infinite alternate}@keyframes arm{from{transform:scaleX(1.05)}to{transform:scaleX(.93)}}.caught.quiet .stand .arm{animation:none}
+.all .aud{animation:up .24s ease-in-out infinite alternate}.all .aud:nth-child(2n){animation-delay:-.13s}@keyframes up{from{transform:translateY(-14px)}to{transform:translateY(-24px)}}
+@media (prefers-reduced-motion:reduce){.play .bow,.play .cond,.stand .arm,.all .aud{animation:none}}
+</style></head><body><div id="app"><svg id="hall" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="top"><span class="tag" id="tL"></span><span class="tag" id="tR"></span></div>
+<button id="clap" class="hide">👏 拍手する</button><div id="pan" class="pan"></div></div>
+<script src="../snd.js"></script><script>
+"use strict";
+const $=s=>document.querySelector(s),KEY='popHakushu',PUB='https://takizawajin11.github.io/concerto-storm/pop/hakushu/';
+/* ---------- 譜面：[時刻, 長さ, 音の一覧, パート(0=第1Vn 1=第2Vn 2=Va 3=Vc), 強さ] ---------- */
+function joke(){
+  const ev=[],bars=[],E=.147,S=.36;let t=.25;
+  const put=(t0,u,p,line,v)=>{let b=0;for(const [m,d] of line){if(m)ev.push([t0+b*u,d*u*(p===0?.9:.86),[].concat(m),p,v]);b+=d;}};
+  const ph=(tb,a,v)=>a.forEach((l,p)=>put(tb,E,p,l,v));
+  /* 4つの楽句。第1ヴァイオリンの弾き始め（弱起）は up */
+  const U=[79,77,71,79];
+  const P=[
+   [[[79,2],[80,1],[77,1],[79,1],[80,1],[82,1],[79,1],[75,1],[75,1]],[[70,2],[0,1],[68,2],[0,1],[67,2]],[[67,2],[0,1],[65,2],[0,1],[63,2]],[[51,2],[0,1],[46,2],[0,1],[39,2]]],
+   [[[77,2],[79,1],[75,1],[74,1],[72,1],[70,1],[69,1],[70,1],[70,1]],[[74,2],[0,1],[69,2],[0,1],[65,2]],[[70,2],[0,1],[65,2],[0,1],[62,2]],[]],
+   [[[71,2],[72,1],[68,1],[67,1],[65,1],[70,1],[72,1],[74,1],[75,1]],[[63,3],[62,3],[63,2]],[[56,3],[58,3],[58,2]],[[56,6],[55,2]]],
+   [[[79,2],[80,1],[77,1],[75,1],[74,1],[75,2]],[[72,3],[68,3],[67,2]],[[60,3],[62,1],[63,1],[65,1],[63,2]],[[44,3],[46,3],[51,2]]]];
+  const up=(i,tb,v)=>ev.push([tb-E,E*.85,[U[i]],0,v]);
+  t+=E;up(0,t,.8);
+  /* 主題をひととおり（続けて） */
+  for(let i=0;i<4;i++){bars.push(t,t+6*E);
+    if(i<3){ph(t,P[i],.8);if(i<2)up(i+1,t+12*E,.8);else ev.push([t+10*E,E*.85,[77],0,.8],[t+11*E,E*.85,[79],0,.8]);}
+    else{put(t,E,0,[[80,2],[0,1],[77,1],[75,1],[74,1],[75,2]],.85);put(t,E,1,[[72,2],[0,1],[68,1],[67,1],[65,1],[63,2]],.85);put(t,E,2,[[56,3],[58,3],[51,2]],.85);put(t,E,3,[[53,2],[0,1],[58,2],[0,1],[51,2]],.85);}
+    t+=12*E;}
+  /* アダージョ4小節（単位は16分音符） */
+  t+=.3;const A=t;
+  put(A,S,0,[[[62,72],1],[[62,72],4],[70,.5],[68,1],[0,.5],[67,.5],[65,1],[0,.5],[70,2],[0,5],[[56,68],1],[[56,68],4],[67,.5],[65,1],[0,.5],[63,.5],[62,1],[0,.5],[63,2]],1);
+  put(A,S,1,[[[56,68],1],[[56,68],4],[65,2],[0,2],[63,2],[0,5],[60,1],[60,4],[56,2],[0,2],[55,2]],.9);
+  put(A,S,2,[[53,1],[53,4],[62,2],[0,2],[58,2],[0,5],[60,1],[60,4],[62,2],[0,2],[63,2]],.9);
+  put(A,S,3,[[46,1],[46,6],[0,2],[43,2],[0,5],[44,1],[44,4],[46,2],[0,2],[39,2]],1);
+  for(let i=0;i<4;i++)bars.push(A+S*(1+8*i));
+  t=A+S*25+S*2+S*5;/* 最後の和音のあと、フェルマータの休み */
+  /* 主題がちぎれて戻ってくる。間の休みは楽譜どおり（2小節） */
+  for(let i=0;i<4;i++){up(i,t,.72);bars.push(t,t+6*E,t+12*E,t+18*E);ph(t,P[i],.72);t+=24*E;}
+  bars.push(t,t+6*E);t+=12*E;/* 4つめのあとだけ、さらに2小節の沈黙 */
+  up(0,t,.42);bars.push(t,t+6*E);ph(t,P[0],.42);
+  return{ev:ev.sort((a,b)=>a[0]-b[0]),bars};
+}
+const SURPRISE=[[0,0.228,[72],0,0.8],[0,0.457,[64,67],1,0.4],[0,0.457,[48],3,0.6],[0.326,0.228,[72],0,0.8],[0.652,0.228,[76],0,0.8],[0.652,0.457,[64,67],1,0.4],[0.652,0.457,[48],3,0.6],[0.978,0.228,[76],0,0.8],[1.304,0.228,[79],0,0.8],[1.304,0.457,[64,67],1,0.4],[1.304,0.457,[48],3,0.6],[1.63,0.228,[79],0,0.8],[1.957,0.457,[76],0,0.8],[1.957,0.457,[64,67],1,0.4],[1.957,0.457,[48],3,0.6],[2.609,0.228,[77],0,0.8],[2.609,0.457,[59,65],1,0.4],[2.609,0.457,[43],3,0.6],[2.935,0.228,[77],0,0.8],[3.261,0.228,[74],0,0.8],[3.261,0.457,[59,65],1,0.4],[3.261,0.457,[43],3,0.6],[3.587,0.228,[74],0,0.8],[3.913,0.228,[71],0,0.8],[3.913,0.457,[59,62],1,0.4],[3.913,0.457,[43],3,0.6],[4.239,0.228,[71],0,0.8],[4.565,0.457,[67],0,0.8],[4.565,0.457,[59,62],1,0.4],[4.565,0.457,[43],3,0.6],[5.217,0.228,[72],0,0.8],[5.217,0.457,[64,67],1,0.4],[5.217,0.457,[48],3,0.6],[5.543,0.228,[72],0,0.8],[5.87,0.228,[76],0,0.8],[5.87,0.457,[64,67],1,0.4],[5.87,0.457,[48],3,0.6],[6.196,0.228,[76],0,0.8],[6.522,0.228,[79],0,0.8],[6.522,0.457,[64,67],1,0.4],[6.522,0.457,[48],3,0.6],[6.848,0.228,[79],0,0.8],[7.174,0.457,[76],0,0.8],[7.174,0.457,[64,67],1,0.4],[7.174,0.457,[48],3,0.6],[7.826,0.228,[84],0,0.8],[7.826,0.457,[60,64],1,0.4],[7.826,0.457,[45],3,0.6],[8.152,0.228,[84],0,0.8],[8.478,0.228,[78],0,0.8],[8.478,0.457,[57,60],1,0.4],[8.478,0.457,[50],3,0.6],[8.804,0.228,[78],0,0.8],[9.13,0.457,[79],0,0.8],[9.13,0.457,[59,62],1,0.4],[9.13,0.457,[43],3,0.6],[10.435,0.228,[72],0,0.4],[10.435,0.457,[64,67],1,0.2],[10.435,0.457,[48],3,0.3],[10.761,0.228,[72],0,0.4],[11.087,0.228,[76],0,0.4],[11.087,0.457,[64,67],1,0.2],[11.087,0.457,[48],3,0.3],[11.413,0.228,[76],0,0.4],[11.739,0.228,[79],0,0.4],[11.739,0.457,[64,67],1,0.2],[11.739,0.457,[48],3,0.3],[12.065,0.228,[79],0,0.4],[12.391,0.457,[76],0,0.4],[12.391,0.457,[64,67],1,0.2],[12.391,0.457,[48],3,0.3],[13.043,0.228,[77],0,0.4],[13.043,0.457,[59,65],1,0.2],[13.043,0.457,[43],3,0.3],[13.37,0.228,[77],0,0.4],[13.696,0.228,[74],0,0.4],[13.696,0.457,[59,65],1,0.2],[13.696,0.457,[43],3,0.3],[14.022,0.228,[74],0,0.4],[14.348,0.228,[71],0,0.4],[14.348,0.457,[59,62],1,0.2],[14.348,0.457,[43],3,0.3],[14.674,0.228,[71],0,0.4],[15,0.457,[67],0,0.4],[15,0.457,[59,62],1,0.2],[15,0.457,[43],3,0.3],[15.652,0.228,[72],0,0.4],[15.652,0.457,[64,67],1,0.2],[15.652,0.457,[48],3,0.3],[15.978,0.228,[72],0,0.4],[16.304,0.228,[76],0,0.4],[16.304,0.457,[64,67],1,0.2],[16.304,0.457,[48],3,0.3],[16.63,0.228,[76],0,0.4],[16.957,0.228,[79],0,0.4],[16.957,0.457,[64,67],1,0.2],[16.957,0.457,[48],3,0.3],[17.283,0.228,[79],0,0.4],[17.609,0.457,[76],0,0.4],[17.609,0.457,[64,67],1,0.2],[17.609,0.457,[48],3,0.3],[18.261,0.228,[84],0,0.4],[18.261,0.457,[60,64],1,0.2],[18.261,0.457,[45],3,0.3],[18.587,0.228,[84],0,0.4],[18.913,0.228,[78],0,0.4],[18.913,0.457,[57,60],1,0.2],[18.913,0.457,[50],3,0.3],[19.239,0.228,[78],0,0.4],[19.565,0.457,[79],0,0.4],[19.565,0.457,[59,62],1,0.2],[19.565,0.457,[43],3,0.3],[20.217,0.913,[71,74,79],0,1.5],[20.217,0.913,[59,62,67],1,0.75],[20.217,0.913,[43,55],3,1.13]];
+const PIECES=[
+ {id:'joke',lead:'弦楽四重奏',who:4,crowd:3.4,get:joke,by:'ハイドン',t:'弦楽四重奏曲 作品33の2「冗談」終楽章',
+  fact:'最後の沈黙も、尻切れのような終わり方も、ハイドンが楽譜に書いたもの。だから「冗談」と呼ばれています。'},
+ {id:'surprise',lead:'オーケストラ',who:12,crowd:1.5,get:()=>({ev:SURPRISE.map(e=>[e[0]+.3,e[1],e[2],e[3],e[4]]),bars:Array.from({length:17},(_,i)=>.3+i*120/92)}),by:'ハイドン',t:'交響曲第94番「驚愕」第2楽章（冒頭の抜粋）',
+  fact:'静かに2度くり返したあと、いきなり全員で大音量。「驚愕」の名はここから付きました。この試作では、冒頭を短くまとめて終わらせています。'}];
+/* ---------- ホールの絵 ---------- */
+let seed=4;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+function draw(n){
+  seed=11;let s='<rect width="540" height="960" fill="#1d0f12"/><rect width="540" height="372" fill="#5a1f22"/>';
+  for(let i=0;i<14;i++)s+=`<rect x="${i*40}" width="19" height="352" fill="#6d282a"/>`;
+  s+='<path d="M45 330H495L540 400H0Z" fill="#c98f4e"/><path d="M0 400H540V414H0Z" fill="#8a5a2a"/>';
+  const pl=(x,y,k,c)=>`<g transform="translate(${x},${y}) scale(${k})"><circle cy="-62" r="17" fill="#efc9a4"/><path d="M-17-66a17 17 0 0 1 34 0z" fill="#33241a"/><path d="M-26 0c0-32 8-44 26-44s26 12 26 44z" fill="#17161a"/><path d="M-5-44h10l-5 16z" fill="#fff"/>${c?'<ellipse cx="2" cy="-10" rx="15" ry="20" fill="#8f4a22"/><rect x="0" y="-54" width="4" height="34" fill="#5a2f14"/><line class="bow" x1="-24" y1="-14" x2="32" y2="-20" stroke="#f3e6c8" stroke-width="3"/>':'<ellipse cx="17" cy="-36" rx="15" ry="8" fill="#a4552a" transform="rotate(-24 17 -36)"/><line class="bow" x1="-14" y1="-22" x2="36" y2="-52" stroke="#f3e6c8" stroke-width="3"/>'}</g>`;
+  s+='<path class="spot" d="M270-20 150 800H390Z" fill="#fff3c0" fill-opacity=".25"/>';
+  if(n===4)[[140,0],[225,0],[312,0],[400,1]].forEach(([x,c])=>s+=pl(x,384,.95,c));
+  else{for(let i=0;i<7;i++)s+=pl(90+i*60,340,.52,0);for(const x of [70,130,190,350,410,470])s+=pl(x,384,.62,x>400);
+    s+='<g transform="translate(270,392)"><g class="cond"><path d="M-15-3c0-26 4-37 15-37s15 11 15 37z" fill="#101014"/><circle cy="-49" r="10" fill="#33241a"/><path d="M-12-33-33-56M12-33 35-59" stroke="#101014" stroke-width="6.5" stroke-linecap="round"/><line x1="35" y1="-59" x2="49" y2="-76" stroke="#fff" stroke-width="2"/></g></g>';}
+  const H=['#2b1d15','#4a3222','#15110f','#7a7068','#5e3c22','#3a2a20'],C=['#2a3040','#3b2430','#26352e','#40352a'];
+  for(const [y,k,dx] of [[478,.46,51],[545,.54,60],[625,.64,72],[718,.76,86]]){
+    s+=`<rect y="${y+46*k}" width="540" height="${62*k}" fill="#8d2b30"/><g>`;const m=Math.ceil(290/dx);
+    for(let i=-m;i<=m;i++){const x=270+i*dx;if(!i&&y>540)continue;const c=H[Math.floor(rnd()*6)],near=Math.abs(i)<=3,e=(i<0?1:i>0?-1:0)*7;
+      s+=`<g transform="translate(${x},${y}) scale(${k})"><g class="aud"><path d="M-52 92c0-52 14-66 52-66s52 14 52 66z" fill="${C[Math.floor(rnd()*4)]}"/><circle class="back${near?' t':''}" r="33" fill="${c}"/>${near?`<g class="face"><circle r="33" fill="#efc9a4"/><path d="M-34-3a34 34 0 0 1 68 0q-34-22-68 0z" fill="${c}"/><circle cx="${e-9}" cy="4" r="4" fill="#1b1613"/><circle cx="${e+11}" cy="4" r="4" fill="#1b1613"/><path d="M${e-6} 18h13" stroke="#1b1613" stroke-width="3.5"/></g>`:''}</g></g>`;}
+    s+='</g>';}
+  s+='<g class="sit" transform="translate(270,716) scale(.9)"><path d="M-58 330c0-274 16-298 58-298s58 24 58 298z" fill="#f2b632"/><circle r="38" fill="#2b1d15"/></g>';
+  s+='<g class="stand" transform="translate(270,650) scale(.95)"><path d="M-62 420C-62 60-44 18 0 18s62 42 62 402z" fill="#f2b632"/><g class="arm"><path d="M-48 58C-92 20-86-52-34-86M48 58C92 20 86-52 34-86" fill="none" stroke="#f2b632" stroke-width="25" stroke-linecap="round"/><ellipse cx="-17" cy="-99" rx="16" ry="21" fill="#efc9a4" transform="rotate(18 -17 -99)"/><ellipse cx="17" cy="-99" rx="16" ry="21" fill="#efc9a4" transform="rotate(-18 17 -99)"/></g><circle cy="-22" r="40" fill="#2b1d15"/></g>';
+  $('#hall').innerHTML=s;
+}
+/* ---------- 進行 ---------- */
+let G=null;
+const app=$('#app'),setC=(...c)=>{app.className=c.join(' ');};
+function pan(h,low){const p=$('#pan');p.className='pan'+(low?' low':'');p.innerHTML=h;}
+function home(){
+  stop();draw(4);setC();$('#clap').classList.add('hide');$('#tL').textContent='';$('#tR').textContent='';$('.top').classList.add('hide');
+  const o=POP.load(KEY);
+  pan(`<h1>この満員のホールで、<br>拍手したのは私だけ。</h1><p>曲が終わったと思ったら、<b>誰よりも早く</b>拍手。<br>まだ続いていたら、あなたのソロです。</p>
+   <button class="b y" id="go">第1問を聴く</button>${o.n?'<button class="b g" id="go2">第2問を聴く</button>':''}<p class="sm">🔊 音が出ます。スマホは消音を切ってください<br>曲名は、終わってから</p>`);
+  $('#go').onclick=()=>play(0);const g=$('#go2');if(g)g.onclick=()=>play(1);
+}
+function stop(){if(!G)return;G.over=true;cancelAnimationFrame(G.raf);(G.tm||[]).forEach(clearTimeout);if(G.bus)POP.fade(G.bus);G=null;}
+async function play(i){
+  stop();const p=PIECES[i];draw(p.who);setC();$('.top').classList.remove('hide');$('#tL').textContent=`第${i+1}問`;$('#tR').textContent=p.lead;
+  pan('<p class="big">調律中…</p>');const g=G={i,p,tm:[],done:false};
+  await POP.start(['violin','cello']);if(G!==g)return;
+  if(!POP.ac){pan('<p>このブラウザでは音を鳴らせませんでした</p>');return;}
+  const sc=p.get();g.ev=sc.ev;g.bars=sc.bars;g.end=Math.max(...sc.ev.map(e=>e[0]+e[1]));
+  g.bus=POP.bus();g.cb=POP.bus();g.t0=POP.ac.currentTime+1.1;
+  for(const e of sc.ev)for(const m of e[2])POP.note(g.bus,g.t0+e[0],m,e[1],m<55&&e[3]>=2?'cello':'violin',e[4]*(e[3]===0?1:.62));
+  $('#pan').className='hide';$('#clap').classList.remove('hide');g.raf=requestAnimationFrame(loop);
+}
+const now=()=>POP.ac.currentTime-G.t0-Math.min(.25,POP.ac.outputLatency||0);
+function loop(){
+  const g=G;if(!g||g.over)return;const t=now(),on=g.ev.some(e=>t>=e[0]-.03&&t<e[0]+e[1]+.06);
+  if(!g.all)app.classList.toggle('play',on);
+  if(!g.done&&t>g.end+g.p.crowd){g.done=true;g.all=true;crowd();finish('late',t-g.end);}
+  g.raf=requestAnimationFrame(loop);
+}
+function crowd(){const g=G;app.classList.add('all');POP.crowd(g.cb,POP.ac.currentTime+.02,6,.22);}
+function solo(n){const g=G,t=POP.ac.currentTime;for(let k=0;k<n;k++)POP.clap(g.cb,t+k*.21,.95,1150);}
+function tap(){
+  const g=G;if(!g||g.done||!g.ev)return;const t=now();if(t<0)return;g.done=true;$('#clap').classList.add('hide');
+  if(t<g.end-.04){/* まだ続きがある */
+    const mid=g.ev.some(e=>t>=e[0]&&t<e[0]+e[1]),nx=g.ev.find(e=>e[0]>t+.05),left=g.bars.filter(b=>b>t+.02).length;
+    solo(8);setC('caught');g.tm.push(setTimeout(()=>app.classList.add('quiet'),1750));
+    $('#tR').textContent='…………';const w=nx?Math.max(0,nx[0]-t):0;
+    g.tm.push(setTimeout(()=>{$('#tR').textContent='演奏中';},w*1000));
+    g.tm.push(setTimeout(()=>finish(mid?'mid':'early',t,left),Math.max(2600,(w+2.1)*1000)));
+  }else{const d=t-g.end;solo(6);setC('bravo');g.tm.push(setTimeout(()=>{g.all=true;crowd();},550));g.tm.push(setTimeout(()=>finish('win',d),1500));}
+}
+function finish(k,v,left){
+  const g=G;if(!g)return;$('#clap').classList.add('hide');const p=g.p,o=POP.load(KEY);o.n=(o.n||0)+1;o.r=o.r||{};const r=o.r[p.id]=o.r[p.id]||{n:0};r.n++;const first=r.n===1;
+  if(k==='win'&&(r.b==null||v<r.b))r.b=v;if(first)r.f=k;POP.save(KEY,o);
+  const s=x=>Math.max(0,x).toFixed(2),lose=k==='early'||k==='mid';
+  if(!lose)$('#tR').textContent='終演';else $('#tR').textContent=`あと${left}小節ありました`;
+  const head={early:'拍手、私だけ。',mid:'曲の、途中です。',win:'一番乗り！',late:'全員の拍手に、無事合流'}[k];
+  const sub={early:`まだ <b>${left}小節</b> 残っていました`,mid:`あと <b>${left}小節</b>。さすがに早い`,win:`終わってから <b>${s(v)}秒</b>。ホールで最初の拍手でした${first?'（しかも初見）':''}`,late:'恥はかかない。でも、一番でもない'}[k];
+  const show=!lose||r.n>1;
+  const txt={early:`満員のホールで、拍手したのは私だけでした。あと${left}小節ありました。君なら待てる？`,mid:`演奏の途中で拍手しました。あと${left}小節ありました。君なら待てる？`,win:`誰よりも早く拍手できました（${s(v)}秒）。君なら待てる？`,late:'最後まで拍手できず、全員に合流しました。君なら一番に拍手できる？'}[k]+' '+PUB;
+  pan(`<h2>${head}</h2><p class="big">${sub}</p>${show?`<p class="sm"><b>${p.by}：${p.t}</b><br>${p.fact}</p>`:''}
+   ${lose?'<button class="b y" id="ag">もう一度、最後まで待つ</button>':(PIECES[g.i+1]?'<button class="b y" id="nx">第2問を聴く</button>':'<button class="b y" id="ag">もう一度</button>')}
+   <button class="b" id="sh">友だちにもやらせる</button>${lose&&!show?'<button class="b g" id="ct">今の続きだけ、静かに聴く</button>':''}<button class="b g" id="hm">最初に戻る</button>
+   <p class="sm">この曲に挑戦 ${r.n}回目${r.b!=null?`・自己最速 ${s(r.b)}秒`:''}</p>`,true);
+  const i=g.i,on=(q,f)=>{const e=$(q);if(e)e.onclick=f;};
+  on('#ag',()=>play(i));on('#nx',()=>play(i+1));on('#hm',home);on('#sh',e=>POP.share(txt,e.currentTarget));
+  on('#ct',()=>{pan(`<p class="sm">${p.by}：${p.t}</p><p class="sm">${p.fact}</p><button class="b y" id="ag">もう一度、最後まで待つ</button><button class="b g" id="hm">最初に戻る</button>`,true);on('#ag',()=>play(i));on('#hm',home);});
+}
+$('#clap').addEventListener('pointerdown',e=>{e.preventDefault();tap();});
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!$('#clap').classList.contains('hide')){e.preventDefault();tap();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.done)home();});
+home();
+</script></body></html>
