@@ -81,4 +81,4 @@ if __name__=='__main__':
             cur=max(cur,x[0]+x[1])
         print(c['id'],len(r['ev']),'音 終わり',cur/1000,'秒 沈黙(時刻,長さ,残り小節):',g)
     json_=json.dumps(R,separators=(',',':'))
-    open(out,'w').write('/* 自動生成：tools/pop_score.py。元の譜面は CC0（Hauptstimme / OpenScore String Quartets） */\nconst SCORES='+json_+';\n');print(len(json_)//1024,'KB')
+    open(out,'w').write('/* 自動生成：tools/pop_score.py。元の譜面は CC0（Hauptstimme / OpenScore String Quartets） */\nObject.assign(window.SCORES=window.SCORES||{},'+json_+');\n');print(len(json_)//1024,'KB')

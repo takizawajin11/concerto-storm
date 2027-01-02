@@ -160,18 +160,22 @@ git add -A && git commit && git push
 
 本体（index.html・src/）とは切り離したページ。`tools/build.py` も翻訳の仕組みも通さず、直接編集する。2本は1本に混ぜない。
 
-**催促係** `pop/saisoku/`（日本語だけ。笑いは訳さず、作るなら書き直す）
+**催促係** `pop/saisoku/`（日 `index.html`＋`data.js`・英 `en/`＋`data.en.js`。英語は訳ではなく書き直し。フランス語はまだない）
 - `data.js`：先生6人（モーツァルト→ロッシーニ→ベートーヴェン→サティ→ブラームス→バッハ）。1人につき3×3×3＝27通り、言い訳40本、結末4つ（S史実・A成功・B一部・C失敗）、自由な返事への返し `re`。会話は創作、S の説明だけは伝わっている話にもとづく。言い訳の並び順はリンク `?c=先生&d=番号` に使うので変えない（足すなら木の形ごと見直す）
+- 言い訳、貸します：自分の締切（企画書など）を入れると、先生の言い訳になって返る。`rt` の `{x}` に入る。画像か文で持ち出せる。`?rent=1` で直接開く。図鑑には数えない
+- 画面の文言は data の `U`（日英で同じ鍵）。`game.js` に日本語を書かない
 - `game.js`：次の先生は、回収1回か催促3回で開く。「自分ならこう返す」は言葉の種類（`TYPES`）で返しを選ぶだけで、どこにも送らない。共有の画像は `chatCard`
 - `music.js`：顔と音楽。be2・br1f・br1a・br1i は `tools/pop_score_saisoku.json` から、ほかは本体の譜面と手書きの短い編曲（『ドン・ジョヴァンニ』『ウィリアム・テル』『泥棒かささぎ』の小太鼓）
 
 **拍手10番勝負** `pop/hakushu/`（日 `index.html`・英 `en/`・仏 `fr/`。ことばは `text.js` に3つ並べる）
-- `scores.js` は自動生成：`python3 -I tools/pop_score.py <Hauptstimmeの場所> <StringQuartetsの場所> pop/hakushu/scores.js`。元は CC0 の譜面（MarkGotham/Hauptstimme、OpenScore String Quartets）。使う小節と速さは `tools/pop_score.json`。速さの変化だけは手で決めた
+- `scores.js` は自動生成：`python3 -I tools/pop_score.py <Hauptstimmeの場所> <StringQuartetsの場所> pop/hakushu/scores.js`。元は CC0 の譜面（MarkGotham/Hauptstimme、OpenScore String Quartets）。使う小節と速さは `tools/pop_score.json`。第2夜の `scores2.js` は最後に `pop_score_2` を付けて作る。速さの変化だけは手で決めた
 - 1問目「冗談」だけは `game.js` の `joke()`（作品33の2終楽章142〜173小節を手で写したもの。休みの長さは楽譜どおり）
 - 結果：win 一番乗り／early・mid 早すぎ／fly 最後の音にかぶった／late 客席に合流。10問の成績は、初めて聴いたときだけを数える。「あと○小節」は本当の小節番号の差（中略もまたぐ）
+- 第2夜（11〜20問）は第1夜を聴き終えると開く。並びは `PIECES`（10曲ずつ）、番号はリンクに使うので途中に足さない
+- 2人で勝負：1台を上下に分けて先に拍手（`duo`）。早すぎたら相手に1点、3点先取。パソコンは A と L。1人の記録には入れない
 - 抜き打ち：曲・始まる小節・速さを変えて、一番乗りが続くかぎり続く。友だちへの挑戦は `?q=問&r=w43`（w秒×100・e残り小節・l・f）
 
 **共通** `pop/snd.js`：音（本体の `snd/` を読む。金管・ティンパニ・小太鼓は合成）、少しずつ予約する再生 `roll`、共有 `share`。録音は約2秒なので、長い音は重ねてつなぐ
-- 記録は localStorage の `popSaisoku2`・`popHakushu2`。確認：`python3 tests/pop.py`（約3分）
+- 記録は localStorage の `popSaisoku2`・`popHakushu2`。確認：`python3 tests/pop.py`（約4分）
 - どちらを育てるかは、人に見せた反応で決める（AI-LINK 案件 AL-20261231-H7Q2）
 

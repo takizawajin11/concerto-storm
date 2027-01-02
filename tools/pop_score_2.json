@@ -1,0 +1,10 @@
+[{"id":"deb","src":"Q","path":"Debussy*/*/*.mxl","segs":[[817,849,300]]},
+{"id":"b8a","src":"H","path":"Beethoven*/Symphony_No.8*/1/*_1.mxl","segs":[[340,374,207]]},
+{"id":"h205","src":"Q","path":"Haydn*/*III35,_Op*/*.mxl","segs":[[506,530,190]]},
+{"id":"rav","src":"Q","path":"Ravel*/*/*.mxl","segs":[[783,808,120]]},
+{"id":"bor","src":"Q","path":"Borodin*/*No.2*/*.mxl","segs":[[1408,1455,216,{"1447":200,"1449":180,"1451":160,"1453":140}]]},
+{"id":"b6f","src":"H","path":"Beethoven*/Symphony_No.6*/5/*_5.mxl","segs":[[250,264,88]]},
+{"id":"b9s","src":"H","path":"Beethoven*/Symphony_No.9*/2/*_2.mxl","segs":[[540,575,232,{"546":200,"547":348,"563":232}]]},
+{"id":"sme","src":"Q","path":"Smetana*/*No.1*/*.mxl","segs":[[881,894,116]]},
+{"id":"men","src":"Q","path":"Mendels*/*No.2*/*.mxl","segs":[[923,939,71,{"927":92}]]},
+{"id":"b2f","src":"H","path":"Beethoven*/Symphony_No.2*/4/*_4.mxl","segs":[[407,443,296]]}]

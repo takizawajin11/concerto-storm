@@ -38,3 +38,4 @@ h1,h2,p,.m{word-break:auto-phrase}h1,h2,#home p{text-wrap:balance}
 
 #home a{text-wrap:balance;word-break:auto-phrase}.mr small{text-wrap:balance;word-break:auto-phrase}
 #ans p{text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:360px}.chips button{border:2px solid #d5dfe5;border-radius:18px;background:#fff;padding:7px 14px;font-size:14px;font-weight:700;color:#2c3b46}#home #in{width:100%;max-width:360px}

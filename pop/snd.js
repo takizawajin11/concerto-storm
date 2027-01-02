@@ -60,7 +60,8 @@ POP.canvas=function(){const c=document.createElement('canvas');c.width=1200;c.he
 POP.blob=c=>new Promise(r=>{try{c.toBlob(r,'image/png');}catch(e){r(null);}});
 POP.svgImg=function(svg){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});};
 /* 折り返して書く。日本語は1字ずつ、欧文は語ごと。行数を返す */
-POP.wrap=function(x,t,px,py,w,lh,max){const u=/[぀-ヿ一-鿿]/.test(t)?[...t]:(t.match(/\S+\s*/g)||[]),L=[];let l='';for(const c of u){if(x.measureText(l+c).width>w&&l&&!/^[、。」』）？！…]/.test(c)){L.push(l);l=c;}else l+=c;}if(l)L.push(l);
+POP.wrap=function(x,t,px,py,w,lh,max,re){const u=/[぀-ヿ一-鿿]/.test(t)?[...t]:(t.match(/\S+\s*/g)||[]),L=[];let l='';for(const c of u){if(x.measureText(l+c).width>w&&l&&!/^[、。」』）？！…]/.test(c)){L.push(l);l=c;}else l+=c;}if(l)L.push(l);
+  if(!re&&L.length>1&&L.length<(max||9)+1&&x.measureText(l).width<w*.2)return POP.wrap(x,t,px,py,w*(L.length>2?.88:.76),lh,max,1);/* 最後の行に1字だけ残さない */
   if(max&&L.length>max){L.length=max;L[max-1]=L[max-1].replace(/.$/,'…');}L.forEach((s,i)=>x.fillText(s.trimEnd(),px,py+i*lh));return L.length;};
 POP.esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 POP.load=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}');}catch(e){return{};}};
