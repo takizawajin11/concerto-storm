@@ -1,7 +1,7 @@
 /* 拍手10番勝負：ことば（日・英・仏）。曲の事実は譜面（scores.js の元）で数えたもの */
 const TEXT={
 ja:{h1:'この満員のホールで、<br>拍手したのは私だけ。',lead:'曲が終わったと思ったら、<b>誰よりも早く</b>拍手。<br>まだ続いていたら、あなたのソロです。',
- snd:'🔊 音が出ます。スマホは消音を切ってください<br>曲名は、終わってから',q:n=>`第${n}問`,go:n=>`第${n}問を聴く`,clap:'👏 拍手する',tune:'調律中…',noaudio:'このブラウザでは音を鳴らせませんでした',
+ snd:'🔊 音が出ます。スマホは消音を切ってください<br>曲名は、終わってから',q:n=>`第${n}問`,go:n=>`第${n}問を聴く`,clap:'👏 拍手する',tune:'調律中…',tapOn:'音の準備ができました',noaudio:'このブラウザでは音を鳴らせませんでした',
  quartet:'弦楽四重奏',orch:'オーケストラ',play:'演奏中',end:'終演',hush:'…………',cut:'（中略）',left:n=>`あと${n}小節ありました`,
  head:{mid:'曲の、途中です。',win:'一番乗り！',late:'全員の拍手に、無事合流',fly:'食い気味ブラボー'},
  alone:['拍手、私だけ。','いまのは、咳払いです。','隣の人が、遠くなった。','手が、勝手に。','プログラムで、顔を隠す。','心が、先に終わりました。','ソロ奏者：私（手）','拍手の練習、終わり。'],
@@ -41,7 +41,7 @@ ja:{h1:'この満員のホールで、<br>拍手したのは私だけ。',lead:'
   men:['弦楽四重奏曲第2番 作品13 終楽章','激しい終楽章のはずが、曲のいちばん初めのゆっくりした歌に戻って、静かに閉じます。'],
   b2f:['交響曲第2番 終楽章','走っては止まり、だまっては走る。止まるたびに、客席をうかがっているようです。']}},
 en:{h1:'A full house.<br>And I was the only one clapping.',lead:'Think the piece is over? Clap <b>before anyone else</b>.<br>If it isn’t over, that was your solo.',
- snd:'🔊 Sound on, please. Take your phone off silent.<br>Titles are revealed afterwards',q:n=>`No. ${n}`,go:n=>`Listen to No. ${n}`,clap:'👏 Clap',tune:'Tuning…',noaudio:'This browser could not play the sound',
+ snd:'🔊 Sound on, please. Take your phone off silent.<br>Titles are revealed afterwards',q:n=>`No. ${n}`,go:n=>`Listen to No. ${n}`,clap:'👏 Clap',tune:'Tuning…',tapOn:'The sound is ready',noaudio:'This browser could not play the sound',
  quartet:'String quartet',orch:'Orchestra',play:'Still playing',end:'The end',hush:'…………',cut:'(skipping ahead)',left:n=>n===1?'1 bar to go':`${n} bars to go`,
  head:{mid:'That was the middle.',win:'First to clap!',late:'Safely joined the crowd',fly:'Trigger-happy bravo'},
  alone:['Just me, then.','That was a cough.','My neighbour has moved.','My hands did it, not me.','Hiding behind the programme.','My heart finished early.','Soloist: me (hands)','Just warming up.'],
@@ -81,7 +81,7 @@ en:{h1:'A full house.<br>And I was the only one clapping.',lead:'Think the piece
   men:['String Quartet No. 2, Op. 13, finale','A stormy finale that ends by going home to the slow song from the very beginning.'],
   b2f:['Symphony No. 2, finale','It runs, stops, falls silent, runs again. Each time it seems to be checking on the audience.']}},
 fr:{h1:'Une salle comble.<br>Et moi, seul à applaudir.',lead:'Le morceau est fini&nbsp;? Applaudissez <b>avant tout le monde</b>.<br>S’il continue, c’était votre solo.',
- snd:'🔊 Avec le son. Désactivez le mode silencieux.<br>Les titres sont révélés après',q:n=>`N° ${n}`,go:n=>`Écouter le n° ${n}`,clap:'👏 Applaudir',tune:'On s’accorde…',noaudio:'Ce navigateur n’a pas pu jouer le son',
+ snd:'🔊 Avec le son. Désactivez le mode silencieux.<br>Les titres sont révélés après',q:n=>`N° ${n}`,go:n=>`Écouter le n° ${n}`,clap:'👏 Applaudir',tune:'On s’accorde…',tapOn:'Le son est prêt',noaudio:'Ce navigateur n’a pas pu jouer le son',
  quartet:'Quatuor à cordes',orch:'Orchestre',play:'Ça joue encore',end:'Fin',hush:'…………',cut:'(on saute un peu)',left:n=>`Encore ${n} mesure${n===1?'':'s'}`,
  head:{mid:'En plein milieu.',win:'Premier à applaudir !',late:'Fondu dans la foule',fly:'Bravo prématuré'},
  alone:['Moi, et personne d’autre.','C’était une toux.','Mon voisin a changé de place.','Ce sont mes mains, pas moi.','Caché derrière le programme.','Mon cœur a fini avant.','Soliste : moi (mains)','Je m’échauffais.'],

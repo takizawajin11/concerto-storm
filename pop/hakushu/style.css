@@ -36,3 +36,7 @@ h1,h2,p{text-wrap:balance;word-break:auto-phrase}
 .half em{font-style:normal;font-weight:900;font-size:46px;line-height:1}.half b{font-size:29px;font-weight:900}.half i{font-style:normal;font-weight:800;font-size:17px;min-height:26px}#d1{transform:rotate(180deg)}
 .half.up{background:#8fd672}.half.dn{background:#5b4a4c;color:#fff}.half:active{filter:brightness(.92)}
 #dmid{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px;text-align:center;font-size:13px;font-weight:700;pointer-events:none}#dmid span{background:rgba(20,12,12,.86);border-radius:9px;padding:6px 12px}#dmid span:empty{display:none}#dmid div{display:flex;gap:8px;width:100%;justify-content:center;pointer-events:auto}#dmid .b{width:auto;padding:13px 20px;font-size:15px}#dmid .b.g{background:rgba(20,12,12,.86)}
+.open,.petal{display:none}.caught .open{display:inline}.caught .shut{display:none}
+.sink{transition:transform 2.6s ease-in .2s}.caught.quiet .sink{transform:translateY(120px)}
+.bravo .petal{display:inline}.petal path{opacity:0;animation:petal 2.6s linear both}@keyframes petal{0%{opacity:0;translate:0 -20px;rotate:0deg}8%{opacity:1}85%{opacity:1}100%{opacity:0;translate:var(--x) 900px;rotate:540deg}}
+@media (prefers-reduced-motion:reduce){.petal{display:none!important}.sink{transition:none}}

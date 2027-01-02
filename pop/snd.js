@@ -4,15 +4,24 @@ POP.base=document.currentScript.src.replace(/[^/]*$/,'');
 POP.SMP={violin:[.42,'A3 A4 A5 A6 C4 C5 C6 E4 E5 E6 G3 G4 G5 G6'],cello:[.55,'A2 A3 A4 C2 C3 C4 C5 Ds2 Ds3 Ds4 Fs3 Fs4'],piano:[.55,'A2 A3 A4 A5 C2 C3 C4 C5 C6 Ds3 Ds4 Ds5 Fs3 Fs4 Fs5'],flute:[.42,'A4 A5 C4 C5 C6 E4 E5 E6']};
 POP.n2m=n=>{const r=n.match(/^([A-G])(s?)(\d)$/);return(+r[3]+1)*12+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[r[1]]+(r[2]?1:0);};
 POP.start=function(insts){
-  if(!POP.ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return Promise.resolve();POP.ac=new C();
-    const c=POP.ac.createDynamicsCompressor();c.connect(POP.ac.destination);POP.out=POP.ac.createGain();POP.out.gain.value=.9;POP.out.connect(c);}
-  if(POP.ac.state==='suspended')POP.ac.resume();
+  if(!POP.ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return Promise.resolve();POP.ac=new C();POP.out=POP.hall(POP.ac);}
+  if(POP.ac.state!=='running')try{POP.ac.resume().catch(()=>{});}catch(e){}
   const jobs=[];for(const k of insts){if(POP.buf[k])continue;POP.buf[k]=[];for(const n of POP.SMP[k][1].split(' '))
     jobs.push(fetch(`${POP.base}../snd/${k}/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((a,z)=>POP.ac.decodeAudioData(b,a,z))).then(b=>POP.buf[k].push({m:POP.n2m(n),b})).catch(()=>{}));}
   return Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,8000))]);
 };
+/* 出口：圧縮＋ホールの残響（短い雑音から作る。沈黙が濁らないよう控えめに） */
+POP.hall=function(ac){
+  const c=ac.createDynamicsCompressor(),o=ac.createGain(),w=ac.createGain(),v=ac.createConvolver(),sr=ac.sampleRate,N=Math.round(sr*1.5),b=ac.createBuffer(2,N,sr);
+  c.threshold.value=-16;c.ratio.value=5;c.connect(ac.destination);o.gain.value=.9;o.connect(c);
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch),p=Math.round(sr*.016);let y=0;for(let i=p;i<N;i++){const t=(i-p)/sr;y+=(Math.random()*2-1-y)*Math.max(.12,.5-t*.5);d[i]=y*Math.exp(-t*4.6);}}
+  v.buffer=b;w.gain.value=.34;o.connect(v);v.connect(w);w.connect(c);return o;};
+/* 席：第1ヴァイオリンは左、チェロは右。つなぎ先は楽器ごとに1つだけ作る */
+POP.SEAT={violin:-.38,vpz:-.38,cello:.36,cpz:.36,flute:.06,brass:.2,timp:-.12};
+POP.to=function(bus,k){const x=POP.SEAT[k];if(!x||!POP.ac.createStereoPanner)return bus;const m=bus.seats||(bus.seats={});if(!m[k]){m[k]=POP.ac.createStereoPanner();m[k].pan.value=x;m[k].connect(bus);}return m[k];};
 POP.bus=function(){const g=POP.ac.createGain();g.connect(POP.out);return g;};
 POP.note=function(bus,t,m,d,k,vol){
+  bus=POP.to(bus,k);if(k==='vpz'||k==='cpz')return POP.pluck(bus,t,m,k==='vpz'?'violin':'cello',vol);
   if(k==='timp')return POP.timp(bus,t,m,vol);if(k==='snare')return POP.clap(bus,t,.9*vol,2600);if(k==='brass')return POP.brass(bus,t,m,d,vol);
   const ac=POP.ac,arr=POP.buf[k]||[],g=ac.createGain();g.connect(bus);let s=null;
   for(const x of arr)if(!s||Math.abs(x.m-m)<Math.abs(s.m-m))s=x;
@@ -26,6 +35,13 @@ POP.note=function(bus,t,m,d,k,vol){
       n.connect(q);q.connect(g);n.start(a,off);n.stop(last?t+L+.15:a+len+.02);if(last)break;p+=Math.max(.3,len-X);first=false;}while(p<L);}
   else{const o=ac.createOscillator();o.type='triangle';o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12*vol,t+.02);g.gain.linearRampToValueAtTime(.0001,t+d+.05);o.connect(g);o.start(t);o.stop(t+d+.1);}
 };
+/* 弦をはじく：同じ録音の頭だけを、すぐ消す */
+POP.pluck=function(bus,t,m,k,vol){const ac=POP.ac,g=ac.createGain();let s=null;for(const x of POP.buf[k]||[])if(!s||Math.abs(x.m-m)<Math.abs(s.m-m))s=x;if(!s)return;
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=s.b;n.playbackRate.value=Math.pow(2,(m-s.m)/12);f.type='lowpass';f.frequency.value=1900;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(POP.SMP[k][0]*vol*2.1,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+.42);n.connect(f);f.connect(g);g.connect(bus);n.start(t,.13);n.stop(t+.45);};
+/* 先に取りにいっておく（鳴らすのは押されてから） */
+POP.warm=function(insts){const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;const go=()=>{for(const k of insts)for(const n of POP.SMP[k][1].split(' '))fetch(`${POP.base}../snd/${k}/${n}.mp3`).catch(()=>{});};window.requestIdleCallback?requestIdleCallback(go,{timeout:2500}):setTimeout(go,900);};
+/* 送受信の小さな音 */
+POP.blip=function(up){const ac=POP.ac;if(!ac||ac.state!=='running')return;const t=ac.currentTime+.01;(up?[660,990]:[880,740]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),a=t+i*.07;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(.05,a+.008);g.gain.exponentialRampToValueAtTime(.0005,a+.11);o.connect(g);g.connect(POP.out);o.start(a);o.stop(a+.13);});};
 /* 金管とティンパニは録音がないので合成（音色の下支え） */
 POP.brass=function(bus,t,m,d,vol){const ac=POP.ac,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain(),h=440*Math.pow(2,(m-69)/12),v=.075*vol;o.type='sawtooth';o.frequency.value=h;f.type='lowpass';f.frequency.setValueAtTime(h*1.5,t);f.frequency.linearRampToValueAtTime(Math.min(3200,h*5),t+.05);
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+Math.max(.03,d*.85));g.gain.linearRampToValueAtTime(.0001,t+d+.07);o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.1);};
@@ -37,7 +53,8 @@ POP.clap=function(bus,t,vol,f){
   const ac=POP.ac;if(!POP.nz){const b=POP.nz=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.014));}
   const n=ac.createBufferSource(),p=ac.createBiquadFilter(),g=ac.createGain();n.buffer=POP.nz;p.type='bandpass';p.frequency.value=f||1300;p.Q.value=.8;g.gain.value=vol;n.connect(p);p.connect(g);g.connect(bus);n.start(t);
 };
-POP.crowd=function(bus,t,sec,vol){const N=Math.round(sec*95);for(let i=0;i<N;i++){const u=Math.random()*sec,e=Math.min(1,u/.9)*Math.min(1,(sec-u)/1.6);POP.clap(bus,t+u,vol*(.25+Math.random()*.75)*e,800+Math.random()*1300);}};
+/* 客席：一人ずつ、自分の速さと手の音でたたく */
+POP.crowd=function(bus,t,sec,vol){const P=46;for(let p=0;p<P;p++){const f=750+Math.random()*1300,d=.17+Math.random()*.12,v=vol*(.35+Math.random()*.65),a=Math.random()*Math.random()*1.3,z=sec-Math.random()*1.7;for(let u=a;u<z;u+=d*(.9+Math.random()*.2))POP.clap(bus,t+u,v*Math.min(1,.45+(u-a))*Math.min(1,(z-u)/.9+.15),f*(.94+Math.random()*.12));}};
 POP.fade=function(bus,s){if(!bus)return;const t=POP.ac.currentTime;bus.gain.cancelScheduledValues(t);bus.gain.setTargetAtTime(0,t,s||.05);setTimeout(()=>{try{bus.disconnect();}catch(e){}},2500);};
 /* ---- 見せる：文と画像。POP.L は文言（ことば別に上書きする） ---- */
 POP.L={copied:'コピーしました',copy:'文をコピー',save:'画像を保存',close:'閉じる',paste:'コピーして送ってください',alt:'結果の画像'};

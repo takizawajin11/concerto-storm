@@ -13,7 +13,7 @@ async def main():
     # ==== 催促係（日・英）：6人×27通りをすべてたどる
     for L,sub in(('ja',''),('en','en/')):
       pg=await mk('saisoku/'+sub);await shot(pg,'s1'+L)
-      d=await pg.evaluate("""(()=>{const all=MASTERS.flatMap(m=>m.ex),r=[];for(const m of MASTERS){const c={};m.k.forEach(a=>a.k.forEach(b=>b.k.forEach(x=>c[x.e]=(c[x.e]||0)+1)));r.push([m.id,m.ex.length,c,['S','A','B','C'].every(k=>MUS[m.end[k][3]]&&m.end[k].length===5),['q','s','p','f','y','g','d'].every(k=>m.re[k].length)&&m.rt.length>=8&&m.rt.every(x=>x.includes('{x}')),!!FACES[m.id]]);}
+      d=await pg.evaluate("""(()=>{const all=MASTERS.flatMap(m=>m.ex),r=[];for(const m of MASTERS){const c={};m.k.forEach(a=>a.k.forEach(b=>b.k.forEach(x=>c[x.e]=(c[x.e]||0)+1)));r.push([m.id,m.ex.length,c,['S','A','B','C'].every(k=>MUS[m.end[k][3]]&&m.end[k].length===5),['q','s','p','f','y','g','d'].every(k=>m.re[k].length)&&m.rt.length>=8&&m.rt.every(x=>x.includes('{x}')),!!FACES[m.id]&&Object.entries(PICAT[m.id]).every(([i,k])=>m.ex[i]&&PICS[k])]);}
         return [r,all.length,new Set(all).size,Object.entries(MUS).filter(([k,v])=>v.some(e=>e.length!==5||e.some(x=>typeof x!=='number'||!isFinite(x))||e[2]<20||e[2]>105)).map(x=>x[0]),Object.keys(U).length]})()""")
       for r in d[0]:need(r[1]==40 and r[2].get('S')==1 and len(r[2])==4 and r[3] and r[4] and r[5],'会話の形 '+L+r[0])
       need(d[1]==d[2],'言い訳の重複 '+L);need(not d[3],'音の値 '+str(d[3]));ks=d[4] if L=='ja' else ks;need(ks==d[4],'文言の数')

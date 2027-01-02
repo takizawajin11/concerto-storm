@@ -3,6 +3,7 @@
    リンク：?c=先生 でその先生から、?c=先生&d=言い訳番号 で「自分ならこう返す」から始まる（まだ開いていない先生でも） */
 const $=s=>document.querySelector(s),KEY=U.key,PUB='https://takizawajin11.github.io/concerto-storm/pop/saisoku/'+U.dir;if(U.L)POP.L=U.L;
 const KN=['violin','cello','flute','brass','timp','piano','snare'],HALF=['ovh','rollh','be2h','gymh','br1i','b147h'];
+const kindOf=e=>e[3]===7?(e[2]<55?'cpz':'vpz'):e[3]===2&&e[2]<60?'cello':KN[e[3]];
 /* 使いやすい形にする。ex＝言い訳の一覧（番号がリンクになるので、並べかえない） */
 const node=a=>a.length===3?{o:a[0],m:a[1],e:a[2]}:{o:a[0],m:a[1],h:a[2],n:a[3],k:a[4].map(node)};
 for(const m of MASTERS){m.k=m.t.map(node);m.ex=[m.m];const w=n=>{m.ex.push(n.m);(n.k||[]).forEach(w);};m.k.forEach(w);}
@@ -16,10 +17,11 @@ const cleared=(o,m)=>{const e=o.e[m.id]||{};return!!(e.S||e.A)||(o.n[m.id]||0)>=
 const isOpen=(o,i)=>i===0||!!o.op[MASTERS[i].id]||cleared(o,MASTERS[i-1])&&isOpen(o,i-1);
 const LINK=(()=>{const u=new URLSearchParams(location.search),m=M(u.get('c')||'');if(!m)return null;const d=u.get('d');return{m,d:/^\d{1,2}$/.test(d||'')&&+d<m.ex.length?+d:-1};})();
 let S=null,BUS=null,ROLL=null;
-const wait=ms=>new Promise(r=>setTimeout(r,window.POP_FAST?3:ms)),flat=s=>s.replace(/　/g,' ');
+/* 会話の間。画面をたたくと、待たずに進む */
+let SKIP=null;const wait=ms=>new Promise(r=>{const t=setTimeout(go,window.POP_FAST?3:ms);function go(){clearTimeout(t);SKIP=null;r();}SKIP=go;}),flat=s=>s.replace(/　/g,' ');
 /* ---------- チャット ---------- */
 function add(cls,h){const d=document.createElement('div');d.className=cls;d.innerHTML=h;$('#log').appendChild(d);$('#log').scrollTop=1e6;return d;}
-const av=m=>`<div class="av">${FACES[m.id]}</div>`,he=h=>add('r',av(S.m)+h),mine=t=>add('r me',`<i></i><div class="m">${POP.esc(t)}</div>`);
+const av=m=>`<div class="av">${FACES[m.id]}</div>`,he=h=>add('r',av(S.m)+h),photo=(m,i)=>{const k=(PICAT[m.id]||{})[i];return k?PICS[k]:null;},mine=t=>add('r me',`<i></i><div class="m">${POP.esc(t)}</div>`);
 function sheet(n){
   const L=y=>[0,1,2,3,4].map(i=>`<line x1="12" x2="308" y1="${y+i*10}" y2="${y+i*10}" stroke="#4b3b2c" stroke-width="1.2"/>`).join('');let s=L(30)+L(100);
   s+='<path d="M27 78c-6 2-9-6-3-8 5-1 7 4 4 7m1 1C36 70 27 46 27 34c0-9 4-15 7-13 4 4-2 14-9 20-8 7-10 12-7 18 4 8 17 6 17-2 0-7-10-9-12-2-1 3 1 5 3 6" fill="none" stroke="#2a1e14" stroke-width="2.4" stroke-linecap="round"/>';
@@ -29,9 +31,9 @@ function sheet(n){
 }
 async function say(txt,n){
   const me=S,m=me.m,d=he('<div class="m dots"><span></span><span></span><span></span></div>');$('#st').textContent=U.typing;await wait(Math.min(1900,700+txt.length*32));if(S!==me)return false;
-  d.innerHTML=`${av(m)}<div class="m">${txt}</div>`;$('#st').textContent=U.online;
+  d.innerHTML=`${av(m)}<div class="m">${txt}</div>`;$('#st').textContent=U.online;POP.blip(0);
   const i=m.ex.indexOf(txt);if(i>=0){const o=store(),x=o.x[m.id]=o.x[m.id]||{};if(!x[i]){x[i]=1;me.nw++;POP.save(KEY,o);}}
-  if(n!=null){await wait(500);if(S!==me)return false;he(`<div class="m pic">${sheet(n)}</div>`);}
+  const ph=photo(m,i)||(n!=null?sheet(n):null);if(ph){await wait(550);if(S!==me)return false;he(`<div class="m pic">${ph}</div>`);}
   $('#log').scrollTop=1e6;return true;
 }
 function clock(h){const c=$('#cd'),m=S.m;c.textContent=typeof h==='number'?U.clock(m,h):h;c.classList.remove('b');void c.offsetWidth;c.classList.add('b');}
@@ -39,10 +41,10 @@ function choices(list){
   const a=$('#ans');a.innerHTML=`<p>${U.ask}</p>`;
   list.forEach(n=>{const b=document.createElement('button');b.className='o';b.textContent=n.o;b.onclick=()=>pickOne(n);a.appendChild(b);});$('#log').scrollTop=1e6;
 }
-async function read(t){const me=S,d=mine(t);await wait(520);if(S!==me)return false;d.querySelector('i').textContent=U.read;await wait(300);return S===me;}
+async function read(t){const me=S,d=mine(t);POP.blip(1);await wait(520);if(S!==me)return false;d.querySelector('i').textContent=U.read;await wait(300);return S===me;}
 async function pickOne(n){
   const me=S;$('#ans').innerHTML='<p>…</p>';if(!await read(n.o)||!await say(n.m,n.e?null:n.n))return;
-  if(n.e){await wait(1100);if(S===me)ending(n);return;}
+  if(n.e){await wait(1300);if(S===me)ending(n);return;}
   await wait(350);if(S!==me)return;clock(n.h);choices(n.k);
 }
 function open(m){
@@ -55,7 +57,7 @@ async function start(m){
 }
 /* ---------- 音楽 ---------- */
 function quiet(){if(ROLL){ROLL();ROLL=null;}if(BUS){POP.fade(BUS);BUS=null;}}
-async function music(k){const me=S;await S.snd;if(S!==me||!POP.ac)return;quiet();BUS=POP.bus();ROLL=POP.roll(BUS,POP.ac.currentTime+.25,MUS[k],e=>KN[e[3]],1);}
+async function music(k){const me=S;await S.snd;if(S!==me||!POP.ac)return;quiet();BUS=POP.bus();ROLL=POP.roll(BUS,POP.ac.currentTime+.25,MUS[k],kindOf,1);}
 /* ---------- 結末 ---------- */
 function ending(n){
   const me=S,m=me.m,e=m.end[n.e],o=store(),was=MASTERS.map((x,i)=>isOpen(o,i));o.n[m.id]=(o.n[m.id]||0)+1;const ec=o.e[m.id]=o.e[m.id]||{};ec[n.e]=(ec[n.e]||0)+1;POP.save(KEY,o);
@@ -129,11 +131,15 @@ async function chatCard(m,ex,re,tag,bar){
   const im=await POP.svgImg(FACES[m.id].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" '));if(im){x.save();x.beginPath();x.arc(112,222,72,0,7);x.fillStyle='#fff';x.fill();x.clip();x.drawImage(im,12,118,200,240);x.restore();}
   const big=bar&&ex!==m.m,F=big?60:44,Z=big?80:60;/* 貸し出しの画像は、言い訳を大きく */
   const bub=(t,y,mine)=>{x.font=`800 ${F}px ${FONT}`;const w=x.measureText(t).width+4,LW=big?880:800,n=Math.min(4,Math.ceil(w/LW+(w>LW?.08:0))),W=(n>1?LW+12:w)+60,X=mine?1160-W:206,H=n*Z+44;x.fillStyle=mine?'#8fd672':'#fff';rr(X,y,W,H,34);x.fillStyle='#1b1613';POP.wrap(x,t,X+30,y+Z+6,LW+8,Z,4);return y+H;};
-  const y=bub(flat(ex),138,false);if(bar&&ex===m.m){const sh=await POP.svgImg(sheet(m.n).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" '));if(sh){x.fillStyle='#fff';rr(206,y+20,444,232,28);x.fillStyle='#f6ecd4';rr(218,y+32,420,208,18);x.drawImage(sh,220,y+32,416,208);}}
+  const y=bub(flat(ex),138,false);const ph=re?null:photo(m,m.ex.indexOf(ex))||(bar&&ex===m.m?sheet(m.n):null);if(ph&&y<262){const g=await POP.svgImg(ph.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="'+(ph.includes('0 320 200')?800:640)+'" '));if(g){const H=y<250?232:220,w=ph.includes('0 320 200')?336:420;x.fillStyle='#fff';rr(206,y+20,w+24,H+2,28);x.save();x.beginPath();x.roundRect?x.roundRect(218,y+32,w,H-22,16):x.rect(218,y+32,w,H-22);x.clip();x.fillStyle='#f6ecd4';x.fillRect(218,y+32,w,H-22);x.drawImage(g,218,y+32,w,w*(ph.includes('0 320 200')?.625:.5));x.restore();}}
   if(!bar)bub(re||U.none,Math.max(y+34,300),true);
   x.fillStyle='#d63b2f';rr(40,520,1120,80,40);x.fillStyle='#fff';x.font='900 38px '+FONT;x.textAlign='center';x.fillText(bar||(re?U.bar1:U.bar0),600,574,1080);
   return POP.blob(c);
 }
+POP.warm(['piano','violin','cello']);
+$('#log').addEventListener('click',()=>{if(SKIP)SKIP();});
+/* 文字を打つとき、キーボードに隠れないように */
+if(window.visualViewport){const f=()=>{const v=visualViewport,on=document.activeElement&&document.activeElement.id==='tx'&&v.height<innerHeight-120;$('#app').style.height=on?v.height+'px':'';if(on){scrollTo(0,0);$('#log').scrollTop=1e6;}};visualViewport.addEventListener('resize',f);document.addEventListener('focusout',()=>setTimeout(f,60));}
 $('#bk').onclick=home;$('#bk').setAttribute('aria-label',U.back);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();});
 home();

@@ -36,13 +36,13 @@ function joke(){
   return{ev:ev.sort((a,b)=>a[0]-b[0]),bars};
 }
 /* 弦楽器・木管・金管・ティンパニ。弦は高さで持ちかえる */
-const KIND=e=>e[3]===4?'timp':e[3]===3?'brass':e[3]===2?(e[2]>=60?'flute':'cello'):e[3]===1||e[2]<55?'cello':'violin';
+const KIND=e=>e[3]===7?(e[2]<55?'cpz':'vpz'):e[3]===4?'timp':e[3]===3?'brass':e[3]===2?(e[2]>=60?'flute':'cello'):e[3]===1||e[2]<55?'cello':'violin';
 const J=(()=>{let c;return()=>c||(c=(()=>{const s=joke();return{ev:s.ev.flatMap(e=>e[2].map(m=>[Math.round(e[0]*1000),Math.round(e[1]*1000),m,m<55&&e[3]>=2?1:0,e[4]*(e[3]===0?1:.62)])),bars:s.bars.map((t,i)=>[Math.round(t*1000),i+1]),cuts:[]};})());})();
 /* who=舞台の人数（4＝四重奏）、crowd=終わってから客席が拍手するまでの秒、vol=全体の音量 */
 const Q=(id,by,who,crowd,vol)=>({id,by,who,crowd,vol,get:()=>id==='joke'?J():SCORES[id]});
-const PIECES=[Q('joke','haydn',4,3.4,1),Q('bra3','bach',12,2.6,.55),Q('ditt','ditt',4,2.6,.9),Q('b7s','bee',12,2.6,.34),Q('h765','haydn',4,2.6,.8),Q('grieg','grieg',4,2.8,.75),Q('b4f','bee',12,2.6,.34),Q('k428','moz',4,2.6,.8),Q('b5f','bee',12,2.6,.3),Q('b8f','bee',12,2.6,.32),
+const PIECES=[Q('joke','haydn',4,3.4,1.24),Q('bra3','bach',12,2.6,.67),Q('ditt','ditt',4,2.6,.91),Q('b7s','bee',12,2.6,.62),Q('h765','haydn',4,2.6,1.49),Q('grieg','grieg',4,2.8,.67),Q('b4f','bee',12,2.6,.51),Q('k428','moz',4,2.6,1.68),Q('b5f','bee',12,2.6,.39),Q('b8f','bee',12,2.6,.53),
 /* 第2夜 */
-Q('deb','deb',4,2.6,.7),Q('b8a','bee',12,2.6,.34),Q('h205','haydn',4,2.6,.85),Q('rav','rav',4,2.6,.7),Q('bor','bor',4,2.8,.75),Q('b6f','bee',12,2.6,.5),Q('b9s','bee',12,2.6,.42),Q('sme','sme',4,2.8,1),Q('men','men',4,2.8,.8),Q('b2f','bee',12,2.6,.34)];
+Q('deb','deb',4,2.6,.88),Q('b8a','bee',12,2.6,.47),Q('h205','haydn',4,2.6,1.13),Q('rav','rav',4,2.6,.88),Q('bor','bor',4,2.8,.73),Q('b6f','bee',12,2.6,.56),Q('b9s','bee',12,2.6,.69),Q('sme','sme',4,2.8,2.08),Q('men','men',4,2.8,.90),Q('b2f','bee',12,2.6,.55)];
 const NIGHT=n=>PIECES.slice(n*10,n*10+10);
 const MARK={win:'👏',early:'😳',mid:'😳',fly:'😳',late:'🪑'},s2=x=>Math.max(0,x).toFixed(2);
 /* ---------- ホールの絵 ---------- */
@@ -51,11 +51,11 @@ function hallArt(n){
   seed=11;let s='<rect width="540" height="960" fill="#1d0f12"/><rect width="540" height="372" fill="#5a1f22"/>';
   for(let i=0;i<14;i++)s+=`<rect x="${i*40}" width="19" height="352" fill="#6d282a"/>`;
   s+='<path d="M45 330H495L540 400H0Z" fill="#c98f4e"/><path d="M0 400H540V414H0Z" fill="#8a5a2a"/>';
-  const pl=(x,y,k,c)=>`<g transform="translate(${x},${y}) scale(${k})"><circle cy="-62" r="17" fill="#efc9a4"/><path d="M-17-66a17 17 0 0 1 34 0z" fill="#33241a"/><path d="M-26 0c0-32 8-44 26-44s26 12 26 44z" fill="#17161a"/><path d="M-5-44h10l-5 16z" fill="#fff"/>${c?'<ellipse cx="2" cy="-10" rx="15" ry="20" fill="#8f4a22"/><rect x="0" y="-54" width="4" height="34" fill="#5a2f14"/><line class="bow" x1="-24" y1="-14" x2="32" y2="-20" stroke="#f3e6c8" stroke-width="3"/>':'<ellipse cx="17" cy="-36" rx="15" ry="8" fill="#a4552a" transform="rotate(-24 17 -36)"/><line class="bow" x1="-14" y1="-22" x2="36" y2="-52" stroke="#f3e6c8" stroke-width="3"/>'}</g>`;
+  const pl=(x,y,k,c)=>`<g transform="translate(${x},${y}) scale(${k})"><circle cy="-62" r="17" fill="#efc9a4"/><path d="M-17-66a17 17 0 0 1 34 0z" fill="#33241a"/><path class="shut" d="M-9-58h6M3-58h6" stroke="#5b3f2b" stroke-width="2.2"/><g class="open"><circle cx="-6" cy="-58" r="2.7" fill="#1b1613"/><circle cx="6" cy="-58" r="2.7" fill="#1b1613"/><path d="M-4-50h8" stroke="#1b1613" stroke-width="2"/></g><path d="M-26 0c0-32 8-44 26-44s26 12 26 44z" fill="#17161a"/><path d="M-5-44h10l-5 16z" fill="#fff"/>${c?'<ellipse cx="2" cy="-10" rx="15" ry="20" fill="#8f4a22"/><rect x="0" y="-54" width="4" height="34" fill="#5a2f14"/><line class="bow" x1="-24" y1="-14" x2="32" y2="-20" stroke="#f3e6c8" stroke-width="3"/>':'<ellipse cx="17" cy="-36" rx="15" ry="8" fill="#a4552a" transform="rotate(-24 17 -36)"/><line class="bow" x1="-14" y1="-22" x2="36" y2="-52" stroke="#f3e6c8" stroke-width="3"/>'}</g>`;
   s+='<path class="spot" d="M270-20 150 800H390Z" fill="#fff3c0" fill-opacity=".25"/>';
   if(n===4)[[140,0],[225,0],[312,0],[400,1]].forEach(([x,c])=>s+=pl(x,384,.95,c));
   else{for(let i=0;i<7;i++)s+=pl(90+i*60,340,.52,0);for(const x of [70,130,190,350,410,470])s+=pl(x,384,.62,x>400);
-    s+='<g transform="translate(270,392)"><g class="cond"><path d="M-15-3c0-26 4-37 15-37s15 11 15 37z" fill="#101014"/><circle cy="-49" r="10" fill="#33241a"/><path d="M-12-33-33-56M12-33 35-59" stroke="#101014" stroke-width="6.5" stroke-linecap="round"/><line x1="35" y1="-59" x2="49" y2="-76" stroke="#fff" stroke-width="2"/></g></g>';}
+    s+='<g transform="translate(270,392)"><g class="cond"><path d="M-15-3c0-26 4-37 15-37s15 11 15 37z" fill="#101014"/><circle cy="-49" r="10" fill="#33241a"/><g class="open"><circle cy="-48" r="10" fill="#efc9a4"/><path d="M-10.3-50a10.3 10.3 0 0 1 20.6 0q-10-5-20.6 0z" fill="#33241a"/><path d="M-6.5-50l4.5 1.6M6.5-50l-4.5 1.6" stroke="#1b1613" stroke-width="1.5"/><circle cx="-3.6" cy="-46.5" r="1.5" fill="#1b1613"/><circle cx="3.6" cy="-46.5" r="1.5" fill="#1b1613"/><path d="M-3-41.5h6" stroke="#1b1613" stroke-width="1.5"/></g><path d="M-12-33-33-56M12-33 35-59" stroke="#101014" stroke-width="6.5" stroke-linecap="round"/><line x1="35" y1="-59" x2="49" y2="-76" stroke="#fff" stroke-width="2"/></g></g>';}
   const H=['#2b1d15','#4a3222','#15110f','#7a7068','#5e3c22','#3a2a20'],C=['#2a3040','#3b2430','#26352e','#40352a'];
   for(const [y,k,dx] of [[478,.46,51],[545,.54,60],[625,.64,72],[718,.76,86]]){
     s+=`<rect y="${y+46*k}" width="540" height="${62*k}" fill="#8d2b30"/><g>`;const m=Math.ceil(290/dx);
@@ -63,7 +63,8 @@ function hallArt(n){
       s+=`<g transform="translate(${x},${y}) scale(${k})"><g class="aud"><path d="M-52 92c0-52 14-66 52-66s52 14 52 66z" fill="${C[Math.floor(rnd()*4)]}"/><circle class="back${near?' t':''}" r="33" fill="${c}"/>${near?`<g class="face"><circle r="33" fill="#efc9a4"/><path d="M-34-3a34 34 0 0 1 68 0q-34-22-68 0z" fill="${c}"/><circle cx="${e-9}" cy="4" r="4" fill="#1b1613"/><circle cx="${e+11}" cy="4" r="4" fill="#1b1613"/><path d="M${e-6} 18h13" stroke="#1b1613" stroke-width="3.5"/></g>`:''}</g></g>`;}
     s+='</g>';}
   s+='<g class="sit" transform="translate(270,716) scale(.9)"><path d="M-58 330c0-274 16-298 58-298s58 24 58 298z" fill="#f2b632"/><circle r="38" fill="#2b1d15"/></g>';
-  s+='<g class="stand" transform="translate(270,650) scale(.95)"><path d="M-62 420C-62 60-44 18 0 18s62 42 62 402z" fill="#f2b632"/><g class="arm"><path d="M-48 58C-92 20-86-52-34-86M48 58C92 20 86-52 34-86" fill="none" stroke="#f2b632" stroke-width="25" stroke-linecap="round"/><ellipse cx="-17" cy="-99" rx="16" ry="21" fill="#efc9a4" transform="rotate(18 -17 -99)"/><ellipse cx="17" cy="-99" rx="16" ry="21" fill="#efc9a4" transform="rotate(-18 17 -99)"/></g><circle cy="-22" r="40" fill="#2b1d15"/></g>';
+  s+='<g class="stand" transform="translate(270,650) scale(.95)"><g class="sink"><path d="M-62 420C-62 60-44 18 0 18s62 42 62 402z" fill="#f2b632"/><g class="arm"><path d="M-48 58C-92 20-86-52-34-86M48 58C92 20 86-52 34-86" fill="none" stroke="#f2b632" stroke-width="25" stroke-linecap="round"/><ellipse cx="-17" cy="-99" rx="16" ry="21" fill="#efc9a4" transform="rotate(18 -17 -99)"/><ellipse cx="17" cy="-99" rx="16" ry="21" fill="#efc9a4" transform="rotate(-18 17 -99)"/></g><circle cy="-22" r="40" fill="#2b1d15"/></g></g>';
+  s+='<g class="petal">';for(let i=0;i<34;i++)s+=`<g transform="translate(${Math.round(70+rnd()*400)},0)"><path d="M-11 0q11-13 22 0q-11 13-22 0z" fill="${['#ffd970','#f7a8a0','#fff','#8fd672'][i%4]}" style="--x:${Math.round(rnd()*80-40)}px;animation-delay:${(rnd()*.9).toFixed(2)}s;animation-duration:${(2+rnd()*1.6).toFixed(2)}s"/></g>`;s+='</g>';
   return s;
 }
 function draw(n){$('#hall').innerHTML=hallArt(n);}
@@ -105,6 +106,7 @@ async function play(i,dare,sv,du){
   pan(du?'':`<p class="big">${T.tune}</p>`);const g=G={i,p,dare,sv,du,tm:[],done:false};if(du){$('.top').classList.add('hide');duMsg(T.tune,T.tune);$('#pan').className='hide';}
   await POP.start(['violin','cello','flute']);if(G!==g)return;
   if(!POP.ac){pan(`<p>${T.noaudio}</p>`);return;}
+  if(POP.ac.state!=='running'){await Promise.race([POP.ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);if(G!==g)return;if(POP.ac.state!=='running'){if(du)$('#duo').classList.add('hide');pan(`<p>${T.tapOn}</p><button class="b y" id="go">${T.svGo}</button>`);on('#go',()=>{if(du)$('#duo').classList.remove('hide');play(i,dare,sv,du);});return;}}
   let sc=p.get();const cut=sv||du;if(cut)sc=slice(sc,cut.from,cut.sp);
   g.ev=sc.ev.map(e=>[e[0]/1000,(e[0]+e[1])/1000]);g.bars=sc.bars;g.cuts=sc.cuts;g.end=Math.max(...g.ev.map(e=>e[1]));g.lastOn=Math.max(...g.ev.map(e=>e[0]));
   g.bus=POP.bus();g.cb=POP.bus();g.t0=POP.ac.currentTime+1.1;g.roll=POP.roll(g.bus,g.t0,sc.ev,KIND,p.vol);
@@ -127,7 +129,7 @@ function tap(){
   const last=t>=g.lastOn;/* もう次の音はない */
   if(t<g.end-.12){
     const mid=g.ev.some(e=>t>=e[0]&&t<e[1]),nx=g.ev.find(e=>e[0]>t+.05),left=leftAt(t),k=last?'fly':mid?'mid':'early';
-    solo(last?5:8);setC('caught');g.tm.push(setTimeout(()=>app.classList.add('quiet'),last?1100:1750));
+    solo(last?5:8);setC('caught');if(navigator.vibrate)navigator.vibrate(last?40:[50,60,50]);g.tm.push(setTimeout(()=>app.classList.add('quiet'),last?1100:1750));
     $('#tR').textContent=T.hush;const w=nx?Math.max(0,nx[0]-t):0;if(!last)g.tm.push(setTimeout(()=>{$('#tR').textContent=T.play;},w*1000));
     g.tm.push(setTimeout(()=>finish(k,t,left),last?Math.max(1800,(g.end-t+.5)*1000):Math.max(2600,(w+2.1)*1000)));
   }else{const d=Math.max(0,t-g.end);solo(6);setC('bravo');g.tm.push(setTimeout(()=>{g.all=true;crowd();},550));g.tm.push(setTimeout(()=>finish('win',d,0),1500));}
@@ -210,7 +212,7 @@ function svEnd(k,v,left){
 const FONT='"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Helvetica Neue",Arial,sans-serif';
 async function sceneCard(who,cls,line,head,tag){
   const c=POP.canvas(),x=c.getContext('2d'),W=600;x.fillStyle='#1d0f12';x.fillRect(0,0,1200,630);
-  const css='.face,.stand,.spot{opacity:0}.caught .face,.caught .stand,.caught .spot,.bravo .stand{opacity:1}.caught .back.t,.caught .sit,.bravo .sit{opacity:0}';
+  const css='.petal,.open{display:none}.caught .open{display:inline}.caught .shut{display:none}.face,.stand,.spot{opacity:0}.caught .face,.caught .stand,.caught .spot,.bravo .stand{opacity:1}.caught .back.t,.caught .sit,.bravo .sit{opacity:0}';
   const im=await POP.svgImg(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1134" viewBox="0 330 540 567"><style>${css}</style><g class="${cls}">${hallArt(who)}</g></svg>`);if(im)x.drawImage(im,0,0,W,630);
   const g=x.createLinearGradient(W-90,0,W,0);g.addColorStop(0,'rgba(29,15,18,0)');g.addColorStop(1,'#1d0f12');x.fillStyle=g;x.fillRect(W-90,0,92,630);
   x.fillStyle='#ffd970';x.font='800 27px '+FONT;x.fillText(T.card.ttl+'　'+tag,636,88,530);
@@ -226,7 +228,7 @@ async function gridCard(r,g,nt){
   x.fillStyle='#ffd970';x.font='900 42px '+FONT;x.fillText(T.rs(r.w,r.t).replace('<br>',' · ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),600,500,1100);x.fillStyle='#fff';x.font='800 32px '+FONT;x.fillText(T.card.ask,600,566);
   return POP.blob(c);
 }
-$('#clap').textContent=T.clap;$('#cut').textContent=T.cut;
+POP.warm(['violin','cello','flute']);$('#clap').textContent=T.clap;$('#cut').textContent=T.cut;
 $('#clap').addEventListener('pointerdown',e=>{e.preventDefault();tap();});
 [0,1].forEach(w=>$('#d'+w).addEventListener('pointerdown',e=>{e.preventDefault();duTap(w);}));
 document.addEventListener('keydown',e=>{if(G&&G.du&&!e.repeat){const k=e.key.toLowerCase();if(k==='a'||k==='l'){e.preventDefault();duTap(k==='a'?0:1);}return;}
