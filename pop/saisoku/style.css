@@ -1,0 +1,40 @@
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#c3d2da;color:#1b1613;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+#app{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:#d9e4ea;position:relative}
+header{background:#2c3b46;color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+header b{font-size:18px;display:block}header small{font-size:12px;opacity:.8}header div{min-width:0}#bk{flex:none;border:0;background:none;color:#fff;font-size:24px;line-height:1;padding:8px 10px 8px 0}
+#cd{margin-left:auto;background:#d63b2f;border-radius:9px;padding:7px 12px;font-weight:900;font-size:16px;white-space:nowrap}#cd.b{animation:b .35s}@keyframes b{40%{transform:scale(1.2)}}
+#log{flex:1;overflow-y:auto;padding:14px 12px 18px;display:flex;flex-direction:column;gap:9px}
+.r{display:flex;gap:8px;align-items:flex-start;animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.r.me{justify-content:flex-end}.r.me i{align-self:flex-end;font-style:normal;font-size:11px;color:#5c6b74}
+.av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#fff}.av svg{width:64px;height:76px;display:block;margin:-14px 0 0 -10px}
+.m{border-radius:17px;padding:11px 15px;font-size:16.5px;line-height:1.55;max-width:78%;background:#fff}.me .m{background:#8fd672}
+.pic{padding:7px}.pic svg{display:block;width:min(56vw,270px);border-radius:9px;background:#f6ecd4}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#90a0a9;margin:0 2px;animation:d 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}@keyframes d{30%{transform:translateY(-5px)}60%{transform:none}}
+.sys{align-self:center;font-size:12px;background:rgba(44,59,70,.14);border-radius:12px;padding:4px 13px;color:#33444f;text-align:center}
+#ans{background:#fff;padding:11px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;min-height:64px}
+#ans p{font-size:12px;color:#5c6b74;text-align:center}
+.o{border:2px solid #2c3b46;border-radius:23px;background:#fff;padding:11px 16px;font-size:16px;font-weight:800;color:#2c3b46;text-align:left}.o:active,.o:hover{background:#eaf1f5}
+.end{align-self:stretch;border-radius:16px;overflow:hidden;color:#fff;text-align:center;background:#3a1518;animation:in .4s;flex:none}
+.end .t{padding:18px 16px 16px;display:flex;flex-direction:column;gap:8px}.end small{opacity:.8;font-size:12px}.end h2{font-size:25px;line-height:1.35}.end p{font-size:14.5px;line-height:1.7}
+.end .ex{background:rgba(255,255,255,.12);border-radius:10px;padding:9px;font-size:14px}
+.end.S{background:#5b430c}.end.A{background:#1f4a33}.end.B{background:#4a4540}.end.C{background:#23365c}
+.k{border:0;border-radius:25px;padding:13px;font-size:16px;font-weight:800;background:#2c3b46;color:#fff}.k.y{background:#d63b2f}.k.g{background:#e4ebef;color:#2c3b46}
+#home,#zk{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:24px;overflow:auto}
+#home h1{font-size:28px;line-height:1.55;font-weight:900}#home p{font-size:15px;line-height:1.75}#home .k,#zk .k{width:100%;max-width:360px}.sm{font-size:12px!important;color:#5c6b74}
+#zk{justify-content:flex-start;gap:10px}#zk ul{list-style:none;padding:0;width:100%;text-align:left}#zk li{padding:9px 4px;border-bottom:1px solid #e1e8ec;font-size:14.5px;line-height:1.5}#zk li.n{color:#a3b0b8}#zk h3{font-size:14px;margin-top:8px;align-self:flex-start}
+.hide{display:none!important}
+#home{justify-content:flex-start;gap:13px;padding:calc(20px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}#home.one{justify-content:center;gap:16px}#home h1{font-size:clamp(21px,6.6vw,28px)}#home.many h1{font-size:21px;line-height:1.5}
+h1,h2,p,.m{word-break:auto-phrase}h1,h2,#home p{text-wrap:balance}
+.ms{width:100%;display:flex;flex-direction:column;gap:9px}.mr{display:flex;align-items:center;gap:12px;border:2px solid #d5dfe5;border-radius:16px;background:#fff;padding:9px 12px;text-align:left;width:100%;color:#1b1613}.mr b{font-size:16.5px;display:block;line-height:1.35}.mr small{font-size:12.5px;color:#5c6b74;line-height:1.5;display:block}.mr .pc{margin-left:auto;flex:none;font-weight:800;font-size:13px;color:#2c3b46;text-align:right}
+.mr.nx{border-color:#d63b2f;background:#fff6f4}.mr:disabled{background:#f2f5f7;cursor:default}.mr:disabled .av{filter:brightness(0) opacity(.28)}.mr:disabled b,.mr:disabled small{color:#8797a1}.mr:focus-visible,.k:focus-visible,.o:focus-visible{outline:3px solid #d63b2f;outline-offset:2px}
+.rk{background:#2c3b46;color:#fff;border-radius:14px;padding:11px 16px;width:100%;font-size:14px;line-height:1.6}.rk b{font-size:18px}
+.two{display:flex;gap:8px}.two .k{flex:1;padding:12px 6px;font-size:14.5px}
+#in{display:flex;gap:8px}#in input{flex:1;min-width:0;border:2px solid #2c3b46;border-radius:23px;padding:11px 15px;font-size:16px;font-family:inherit}#in button{border:0;border-radius:23px;background:#2c3b46;color:#fff;font-weight:800;font-size:16px;padding:0 20px}#in button:disabled{opacity:.4}
+#home a{color:#3f5462;font-size:13px;padding:6px}#zk .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;background:#fff;padding:6px 0;width:100%;z-index:1}#zk .tabs button{border:0;border-radius:14px;padding:7px 12px;font-size:13px;font-weight:800;background:#e4ebef;color:#2c3b46}#zk .tabs .on{background:#2c3b46;color:#fff}#zk{padding-top:calc(16px + env(safe-area-inset-top))}
+.new{align-self:center;background:#d63b2f;color:#fff;border-radius:14px;padding:8px 16px;font-size:14px;font-weight:800;text-align:center;animation:in .3s;flex:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#home a{text-wrap:balance;word-break:auto-phrase}.mr small{text-wrap:balance;word-break:auto-phrase}
+#ans p{text-wrap:balance}

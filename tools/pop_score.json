@@ -1,0 +1,9 @@
+[{"id":"bra3","src":"H","path":"Bach*/Brandenburg_Concerto_No.3*/2/*_2.mxl","segs":[[1,1,38]]},
+{"id":"b7s","src":"H","path":"Beethoven*/Symphony_No.7*/3/*_3.mxl","segs":[[605,661,396,{"653":230,"657":396}]]},
+{"id":"ditt","src":"Q","path":"Dittersdorf*/*Kr.193/*.mxl","segs":[[406,434,180]]},
+{"id":"h765","src":"Q","path":"Haydn*/*Op.76_No.5/*.mxl","segs":[[296,320,176],[516,551,176,{"536":130,"537":176}]]},
+{"id":"b4f","src":"H","path":"Beethoven*/Symphony_No.4*/4/*_4.mxl","segs":[[318,359,156,{"322":90,"323":156,"345":112,"351":64,"352":64,"353":90,"354":56,"355":160}]]},
+{"id":"k428","src":"Q","path":"Mozart*/*No.16*/*.mxl","segs":[[676,710,144]]},
+{"id":"grieg","src":"Q","path":"Grieg*/*/*.mxl","segs":[[1698,1730,290]]},
+{"id":"b8f","src":"H","path":"Beethoven*/Symphony_No.8*/4/*_4.mxl","segs":[[463,503,330]]},
+{"id":"b5f","src":"H","path":"Beethoven*/Symphony_No.5*/4/*_4.mxl","segs":[[400,446,430]]}]
